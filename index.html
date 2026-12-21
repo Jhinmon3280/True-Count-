@@ -719,6 +719,31 @@ h1.logo.tlogo { font-size: clamp(34px, min(8.4vw, 15vh), 92px); letter-spacing: 
 .bossmodal > .center:last-child { background: none !important; }
 body.lobby #app { visibility: hidden; }
 #edges .ec.carry { transform: translateY(3px) scale(1.06); } #edges .ec.drag { z-index: 30; }
+
+/* ---------- dealers ---------- */
+.dlr { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.d-wide, .d-smug, .d-mad, .d-m1, .d-m2, .d-m3 { display: none; }
+.dm-smug .d-eyes, .dm-shock .d-eyes, .dm-mad .d-eyes, .dm-smug .d-m0, .dm-shock .d-m0, .dm-mad .d-m0 { display: none; }
+.dm-smug .d-smug, .dm-smug .d-m1, .dm-shock .d-wide, .dm-shock .d-m2, .dm-mad .d-mad, .dm-mad .d-m3 { display: inline; }
+.talking.open .d-m0, .talking.open .d-m1, .talking.open .d-m2, .talking.open .d-m3 { display: none !important; } .talking .dlr { animation: nod .42s steps(2) infinite; }
+.blink .d-eyes { transform: translateY(1px) scaleY(.2); transform-origin: 10px 9px; transform-box: view-box; }
+#dface { width: 46px; height: 46px; border-radius: 6px; overflow: hidden; background: #1a2a24; display: block; box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); margin: -8px 0 -8px -6px; }
+#dface.dm-shock { animation: nope .3s linear; }
+#dsay { position: absolute; z-index: 6; display: none; background: #f4f0e6; color: #1a1424; border: 3px solid #1a1424; border-radius: 8px; padding: 5px 8px; font: 700 16px/1.1 var(--font); width: max-content; } #dsay.show { display: block; animation: tipin .12s ease-out; } #dsay::after { content: ''; position: absolute; right: -9px; top: 14px; border: 5px solid transparent; border-left-color: #1a1424; border-right: 0; }
+.bface { width: 128px; height: 128px; flex: none; position: relative; border-radius: 10px; background: #2a0f12; border: 3px solid #ff7a6e; overflow: hidden; } .bface i { position: absolute; right: 4px; top: 4px; font-size: 26px; line-height: 1; font-style: normal; } .bface.sm { width: 64px; height: 64px; border-width: 2px; }
+.says.boss { border-color: #ff7a6e; } #wipe .wi svg.dlr { width: min(46vh, 260px); height: min(46vh, 260px); background: #2a0f12; border: 5px solid #ff7a6e; border-radius: 14px; }
+.lesson #dsay { display: none !important; }
+/* ---------- suspense and size of the moment ---------- */
+#felt::after { content: ''; position: absolute; inset: -40px; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.55)); opacity: 0; transition: opacity .35s; } #felt.tense::after { opacity: 1; }
+#banner.huge { color: var(--gold); animation: pulse .35s ease-out; text-shadow: 0 4px 0 rgba(0,0,0,.6), 0 0 14px rgba(255,194,61,.6); }
+.burst { position: fixed; z-index: 95; width: 0; height: 0; pointer-events: none; } .burst .cf { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; border: 3px dashed #fff; background: #d8343a; } .burst .c1 { background: #2f6fd6; } .burst .c2 { background: #2f9e55; } .burst .c3 { background: #1a1424; }
+/* ---------- recap and feats ---------- */
+.lab.ctr { text-align: center; margin-top: 10px; } .carry { --ew: 64px; display: flex; justify-content: center; gap: 16px; margin: 6px 0; } .carry > div { text-align: center; } .carry b { display: block; margin-top: 6px; color: #8fc4ff; font-size: 16px; }
+.feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; } .feats div { display: grid; grid-template-columns: 30px 1fr; align-items: center; background: #1c2629; border: 2px solid #2f4148; border-radius: 8px; padding: 6px 8px; opacity: .75; } .feats span { grid-row: span 2; font-size: 22px; } .feats b { font-size: 16px; line-height: 1; } .feats em { font-style: normal; font-size: 13px; color: var(--dim); } .feats .got { border-color: var(--gold); opacity: 1; background: #2e2712; }
+@media (max-height: 500px) and (orientation: landscape) { #dface { width: 40px; height: 40px; margin: -2px 0 0; } #dsay { font-size: 13px; padding: 3px 6px; border-width: 2px; } .plate .who { max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; } .bface { width: 92px; height: 92px; } .bface i { font-size: 20px; } .carry { --ew: 50px; gap: 12px; margin: 3px 0; } .carry b { font-size: 14px; margin-top: 3px; } .feats em { font-size: 12px; } }
+.recap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; max-width: 860px; margin: 4px auto; } .recap > div:last-child:empty { display: none; } .recap:has(> div:last-child:empty) { grid-template-columns: 1fr; } .recap .lab.ctr { margin-top: 0; } .recap .payout { width: 100%; }
+@media (max-width: 620px) { .recap { grid-template-columns: 1fr; } }
+@media (max-height: 500px) and (orientation: landscape) { .recap .payout { gap: 2px 16px; } .hintline { margin: 3px 0 !important; } .modal .mine { margin-top: 4px; } }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071a17">
@@ -748,11 +773,12 @@ body.lobby #app { visibility: hidden; }
   <main id="table">
     <div id="edges"></div>
     <div id="felt">
-      <div class="row"><div class="plate dealer" data-it="Dealer" data-ib="The dealer hits until 17 or more. If the dealer busts, every hand still standing wins."><span class="who">DEALER</span><span class="val" id="dval">&nbsp;</span></div><div class="cards" id="dealer"></div></div>
+      <div class="row"><div class="plate dealer" data-it="Dealer" data-ib="The dealer hits until 17 or more. If the dealer busts, every hand still standing wins."><span id="dface"></span><span class="who" id="dname">DEALER</span><span class="val" id="dval">&nbsp;</span></div><div class="cards" id="dealer"></div></div>
       <div class="mid"><div id="banner">&nbsp;</div><div id="notes">&nbsp;</div><div class="print">DEALER STANDS ON ALL 17s · BLACKJACK ×1.5 MULT</div></div>
       <div class="row seat"><div class="plate you" data-it="Your hand" data-ib="Get closer to 21 than the dealer without going over. Aces are 1 or 11."><span class="who">YOU</span><span class="val" id="pval">&nbsp;</span></div><div class="cards" id="player"></div></div>
       <div id="burnpile" data-it="Burn pile" data-ib="Cards you burned. They count toward the running count."></div>
       <div id="peek"></div>
+      <div id="dsay"><div class="tx"></div></div>
     </div>
     <div id="controls"></div>
   </main>
@@ -1120,7 +1146,7 @@ body.lobby #app { visibility: hidden; }
   const BASE_CHIPS = 20;
   const BLACKJACK_BONUS = 20;
   // the knobs behind pacing, in one place (see docs/DEVLOG.md for the measurements)
-  const TUNE = { baseMult: 2, loss: 4, hands: 6 };
+  const TUNE = { baseMult: 2, loss: 4, hands: 6, stake: 1, gain: 1 };
   const RESHUFFLE_AT = 0.25;
   const COST = { common: 5, uncommon: 7, rare: 9, legendary: 11 };
   const isFace = (c) => ['J', 'Q', 'K'].includes(c.rank);
@@ -1134,7 +1160,7 @@ body.lobby #app { visibility: hidden; }
   // scale: { by, cap } marks Edges that grow; their state lives in run.edgeState[id].x
   const EDGES = {
     // ---- common ($4)
-    pushYourLuck: { name: 'Push Your Luck', rarity: 'common', desc: 'Pushes score in full instead of half.' },
+    pushYourLuck: { name: 'Push Your Luck', rarity: 'common', desc: 'Ties count as wins.' },
     lowRoller: { name: 'Low Roller', rarity: 'common', desc: '+10 Chips for each 2–6 in a winning hand.',
       chips: (c) => 10 * c.hand.filter((x) => hiLo(x.rank) === 1).length },
     faceCollector: { name: 'Face Collector', rarity: 'common', desc: '+4 Mult for each J, Q, K in a winning hand.',
@@ -1174,26 +1200,26 @@ body.lobby #app { visibility: hidden; }
       xmult: (c) => (c.hand.some((x) => x.rank === 'A') ? 1.5 : 1) },
     hitMan: { name: 'Hit Man', rarity: 'uncommon', desc: '+2 Mult for every card you hit this hand.',
       mult: (c) => 2 * Math.max(0, c.hand.length - 2) },
-    splitDecision: { name: 'Split Decision', rarity: 'uncommon', desc: '×2 Mult on split hands.',
-      xmult: (c) => (c.g.hands.length > 1 ? 2 : 1) },
+    splitDecision: { name: 'Split Decision', rarity: 'uncommon', desc: '×2.5 Mult on split hands.',
+      xmult: (c) => (c.g.hands.length > 1 ? 2.5 : 1) },
     rainMan: { name: 'Rain Man', rarity: 'uncommon', desc: '+1 Mult for every Ace seen this shoe.',
       mult: (c) => c.snap.acesSeen },
     twentyTwo: { name: 'Twenty-Two', rarity: 'uncommon', desc: 'A hand of exactly 22 counts as 21.' },
     doubleTrouble: { name: 'Double Trouble', rarity: 'uncommon', desc: 'Doubled wins score ×3 instead of ×2.' },
     hotHand: { name: 'Hot Hand', rarity: 'uncommon', desc: '×1.5 Mult when the true count is +3 or higher.',
       xmult: (c) => (c.tc >= 3 ? 1.5 : 1) },
-    againstTheGrain: { name: 'Against the Grain', rarity: 'uncommon', desc: '×1.8 Mult when the true count is −2 or lower.',
-      xmult: (c) => (c.tc <= -2 ? 1.8 : 1) },
+    againstTheGrain: { name: 'Against the Grain', rarity: 'uncommon', desc: '×2 Mult when the true count is −1 or lower.',
+      xmult: (c) => (c.tc <= -1 ? 2 : 1) },
     momentum: { name: 'Momentum', rarity: 'uncommon', desc: '×1.5 Mult if the count went up during your hand.',
       xmult: (c) => (c.snap.rc > c.snap.rcAtDeal ? 1.5 : 1) },
     dealersTell: { name: "Dealer's Tell", rarity: 'uncommon', desc: '+3 Mult for each extra card the dealer drew.',
       mult: (c) => 3 * Math.max(0, c.g.dealer.length - 2) },
-    bustInsurance: { name: 'Bust Insurance', rarity: 'uncommon', desc: 'Your first bust each table still scores half.' },
+    bustInsurance: { name: 'Bust Insurance', rarity: 'uncommon', desc: 'Busts score a quarter, like a close loss, and never cost an extra hand.' },
     secondChance: { name: 'Second Chance', rarity: 'uncommon', desc: "Your first bust each table doesn't use up a hand." },
     backdraft: { name: 'Backdraft', rarity: 'uncommon', desc: '×1.8 Mult on your next win after a bust.',
       xmult: (c) => (c.g.afterBust ? 1.8 : 1) },
-    riskTaker: { name: 'Risk Taker', rarity: 'uncommon', desc: '×2 Mult if you hit on hard 16 or more and still win.',
-      xmult: (c) => (c.g.riskyHit ? 2 : 1) },
+    riskTaker: { name: 'Risk Taker', rarity: 'uncommon', desc: '×3 Mult if you hit on hard 15 or more and still win.',
+      xmult: (c) => (c.g.riskyHit ? 3 : 1) },
     wildfire: { name: 'Wildfire', rarity: 'uncommon', desc: '×2 Mult if you burned 2+ cards before or during this hand.',
       xmult: (c) => (c.g.burnsHand >= 2 ? 2 : 1) },
     nightOwl: { name: 'Night Owl', rarity: 'rare', desc: '+1 Hand every table.', tableStart: (g) => { g.handsLeft++; } },
@@ -1203,29 +1229,29 @@ body.lobby #app { visibility: hidden; }
     aftershock: { name: 'Aftershock', rarity: 'uncommon', desc: '×1.5 Mult if the Edge right before it gave ×Mult.', any: true, pos: true,
       xmult: (c) => (c.lastX ? 1.5 : 1) },
     amplifier: { name: 'Amplifier', rarity: 'uncommon', desc: 'The next Edge to its right is 50% stronger.', any: true, pos: true, amplify: 1.5 },
-    openingAct: { name: 'Opening Act', rarity: 'uncommon', desc: '×1.75 Mult when it sits in the first Edge slot.', any: true, pos: true,
-      xmult: (c) => (c.pos === 0 ? 1.75 : 1) },
-    grandFinale: { name: 'Grand Finale', rarity: 'uncommon', desc: '×2 Mult when it sits in the last Edge slot.', any: true, pos: true,
-      xmult: (c) => (c.pos === c.count - 1 ? 2 : 1) },
+    openingAct: { name: 'Opening Act', rarity: 'uncommon', desc: '×1.5 Mult when it sits in the first Edge slot.', any: true, pos: true,
+      xmult: (c) => (c.pos === 0 ? 1.5 : 1) },
+    grandFinale: { name: 'Grand Finale', rarity: 'uncommon', desc: '×1.5 Mult when it sits in the last Edge slot. ×2.5 on your last hand.', any: true, pos: true,
+      xmult: (c) => (c.pos === c.count - 1 ? (c.finalHand ? 2.5 : 1.5) : 1) },
     steadyHand: { name: 'Steady Hand', rarity: 'uncommon', desc: 'Your Burns show the next 3 cards instead of 1.' },
 
     // ---- rare ($8)
     cleanSlate: { name: 'Clean Slate', rarity: 'rare', desc: '×2 Mult on the first hand of every table.',
       xmult: (c) => (c.g.roundsPlayed === 0 ? 2 : 1) },
-    heatSeeker: { name: 'Heat Seeker', rarity: 'rare', desc: '×0.25 more Mult for every point of true count above 0 (×2 at +4).',
-      xmult: (c) => 1 + 0.25 * Math.max(0, Math.floor(c.tc)) },
+    heatSeeker: { name: 'Heat Seeker', rarity: 'rare', desc: '×0.2 more Mult for every point of true count above 0 (×2 at +5).',
+      xmult: (c) => 1 + 0.2 * Math.max(0, Math.floor(c.tc)) },
     echoChamber: { name: 'Echo Chamber', rarity: 'rare', desc: 'Retriggers the Edge to its left.', any: true, pos: true, copy: -1 },
     doubleAgent: { name: 'Double Agent', rarity: 'rare', desc: 'Copies the scoring of the Edge to its right.', any: true, pos: true, copy: 1 },
     countingShoes: { name: 'Counting Shoes', rarity: 'rare', desc: 'The true count gives double Mult.' },
-    fiveCardCharlie: { name: 'Five Card Charlie', rarity: 'rare', desc: '×3 Mult if you win with 5 or more cards.',
-      xmult: (c) => (c.hand.length >= 5 ? 3 : 1) },
+    fiveCardCharlie: { name: 'Five Card Charlie', rarity: 'rare', desc: '×0.5 more Mult for every card past your second (×2.5 with 5 cards).',
+      xmult: (c) => 1 + 0.5 * Math.max(0, c.hand.length - 2) },
     highRoller: { name: 'High Roller', rarity: 'rare', desc: '×2 Mult on doubled wins.', xmult: (c) => (c.g.doubled ? 2 : 1) },
     cardShark: { name: 'Card Shark', rarity: 'rare', desc: '+1 Mult for every 4 ten-value cards seen this shoe.',
       mult: (c) => Math.floor(c.snap.tensSeen / 4) },
     deepDive: { name: 'Deep Dive', rarity: 'rare', desc: '×2 Mult when less than 40% of the shoe is left.', any: true,
       xmult: (c) => (c.snap.shoeLeft < c.g.deck.length * 0.4 ? 2 : 1) },
-    perfectExecution: { name: 'Perfect Execution', rarity: 'rare', desc: '×3 Mult when you double into exactly 21 and win.',
-      xmult: (c) => (c.g.doubled && c.total === 21 ? 3 : 1) },
+    perfectExecution: { name: 'Perfect Execution', rarity: 'rare', desc: '×3 Mult when you hit or double into exactly 21 and win.',
+      xmult: (c) => (c.hand.length > 2 && c.total === 21 ? 3 : 1) },
     rockBottom: { name: 'Rock Bottom', rarity: 'rare', desc: '×3 Mult on your last hand of the table.', any: true,
       xmult: (c) => (c.finalHand ? 3 : 1) },
     allIn: { name: 'All In', rarity: 'rare', desc: '×3 Mult while you hold $0.', any: true,
@@ -1260,7 +1286,7 @@ body.lobby #app { visibility: hidden; }
 
   // what a card face shows: [effect, when]. Always one of +Chips, +Mult, ×Mult, $ or a rule; the full text is a tap away.
   const EDGE_FACE = {
-    pushYourLuck: ['Full score', 'on pushes'],
+    pushYourLuck: ['Tie = win', ''],
     lowRoller: ['+10 Chips', 'per 2–6 in hand'],
     faceCollector: ['+4 Mult', 'per J, Q, K'],
     burnNotice: ['+1 Mult', 'per card burned'],
@@ -1281,36 +1307,36 @@ body.lobby #app { visibility: hidden; }
     luckyStreak: ['+2 Mult', 'per win in a row'],
     aceInTheHole: ['×1.5 Mult', 'hand has an Ace'],
     hitMan: ['+2 Mult', 'per card you hit'],
-    splitDecision: ['×2 Mult', 'split hands'],
+    splitDecision: ['×2.5 Mult', 'split hands'],
     rainMan: ['+1 Mult', 'per Ace seen'],
     twentyTwo: ['22 = 21', ''],
     doubleTrouble: ['Double ×3', 'not ×2'],
     hotHand: ['×1.5 Mult', 'count +3 or more'],
-    againstTheGrain: ['×1.8 Mult', 'count −2 or less'],
+    againstTheGrain: ['×2 Mult', 'count −1 or less'],
     momentum: ['×1.5 Mult', 'count rose this hand'],
     dealersTell: ['+3 Mult', 'per dealer draw'],
-    bustInsurance: ['Half score', 'first bust'],
+    bustInsurance: ['Bust = ¼', 'never a zero'],
     secondChance: ['Hand back', 'first bust'],
     backdraft: ['×1.8 Mult', 'win after a bust'],
-    riskTaker: ['×2 Mult', 'hit hard 16+'],
+    riskTaker: ['×3 Mult', 'hit hard 15+'],
     wildfire: ['×2 Mult', '2+ burns this hand'],
     nightOwl: ['+1 Hand', 'every table'],
     chainReaction: ['+3 Mult', 'per Edge before it'],
     aftershock: ['×1.5 Mult', 'after a ×Mult Edge'],
     amplifier: ['+50%', 'next Edge'],
-    openingAct: ['×1.75 Mult', 'in first slot'],
-    grandFinale: ['×2 Mult', 'in last slot'],
+    openingAct: ['×1.5 Mult', 'in first slot'],
+    grandFinale: ['×1.5 Mult', 'in last slot'],
     steadyHand: ['See 3', 'when you burn'],
     cleanSlate: ['×2 Mult', 'first hand'],
-    heatSeeker: ['×0.25 Mult', 'per count above 0'],
+    heatSeeker: ['×0.2 Mult', 'per count above 0'],
     echoChamber: ['Again!', 'Edge to its left'],
     doubleAgent: ['Copies', 'Edge to its right'],
     countingShoes: ['Count ×2', ''],
-    fiveCardCharlie: ['×3 Mult', '5+ cards'],
+    fiveCardCharlie: ['×0.5 Mult', 'per card you draw'],
     highRoller: ['×2 Mult', 'doubled wins'],
     cardShark: ['+1 Mult', 'per four 10s seen'],
     deepDive: ['×2 Mult', 'shoe under 40%'],
-    perfectExecution: ['×3 Mult', 'double into 21'],
+    perfectExecution: ['×3 Mult', 'drawn 21'],
     rockBottom: ['×3 Mult', 'last hand'],
     allIn: ['×3 Mult', 'at $0'],
     trustFund: ['×0.1 Mult', 'per $5 held'],
@@ -1557,6 +1583,7 @@ body.lobby #app { visibility: hidden; }
     const hv = handValue(hand);
     const ctx = { g, hand, outcome, win, snap, tc: snap.tc, soft: hv.soft, total: playerTotal(g),
       finalHand: g.handsLeft === 1, st: null };
+    const emberIn = g.ember;
     const steps = [];
     let chips = BASE_CHIPS + hand.reduce((s, c) => s + cardChips(c), 0);
     let mult = TUNE.baseMult;
@@ -1626,11 +1653,10 @@ body.lobby #app { visibility: hidden; }
     }
     if (outcome === 'push') {
       if (rule(g, 'collector')) { total = 0; steps.push({ t: 'zero', src: 'boss:collector' }); }
-      else if (has(g, 'pushYourLuck')) steps.push({ t: 'note', src: 'pushYourLuck' });
       else { total = Math.floor(total / 2); steps.push({ t: 'half', src: 'Push' }); }
     }
     if (outcome === 'loss') { total = Math.floor(total / TUNE.loss); steps.push({ t: 'quarter', src: 'Loss' }); }
-    if (outcome === 'saved') { total = Math.floor(total / 2); steps.push({ t: 'half', src: 'bustInsurance' }); }
+    if (outcome === 'saved') { total = Math.floor(total / TUNE.loss); steps.push({ t: 'quarter', src: 'bustInsurance' }); }
     if (win) {
       for (const id of g.edges) {
         const E = EDGES[id];
@@ -1639,6 +1665,11 @@ body.lobby #app { visibility: hidden; }
       for (const c of hand) {
         if (c.enh === 'gold') { g.bonusMoney += 2; g.stats.enhancedScored++; steps.push({ t: 'money', v: 2, src: 'enh:gold' }); }
       }
+    }
+    // what each Edge was worth on this hand: score it again without that Edge
+    if (!g.dry && TUNE.gain && total > 0 && g.edges.length) {
+      const G = g.stats.gain || (g.stats.gain = {});
+      for (const id of g.edges) { const v = total - score({ ...g, dry: true, ember: emberIn, stats: {}, edges: g.edges.filter((x) => x !== id) }, outcome).total; if (v) G[id] = (G[id] || 0) + v; }
     }
     // Glass may shatter after it scores
     for (const c of hand) {
@@ -1709,7 +1740,7 @@ body.lobby #app { visibility: hidden; }
     } else revealHole(g);
     const d = handValue(g.dealer).total;
     const parts = [];
-    let roundTotal = 0, anyBust = false, anyWin = false;
+    let roundTotal = 0, anyBust = false, anyWin = false, extra = 0, splitLost = false;
     const afterBustBefore = g.afterBust;
     const outcomes = g.hands.map((h) => {
       if (natural) return natural;
@@ -1717,6 +1748,7 @@ body.lobby #app { visibility: hidden; }
       const p = playerTotal(g, h.cards);
       return d > 21 || p > d ? 'win' : p === d ? 'push' : 'loss';
     });
+    if (has(g, 'pushYourLuck')) outcomes.forEach((o, i) => { if (o === 'push') outcomes[i] = 'win'; });
     g.roundOutcomes = outcomes.map((o) => (o === 'bust' ? 'loss' : o));
     for (let i = 0; i < g.hands.length; i++) {
       const h = g.hands[i];
@@ -1726,7 +1758,7 @@ body.lobby #app { visibility: hidden; }
       if (outcome === 'bust' && has(g, 'immortal') && !g.immortalUsed) { g.immortalUsed = true; outcome = 'push'; g.roundOutcomes[i] = 'push'; }
       if (outcome === 'bust') {
         anyBust = true;
-        if (has(g, 'bustInsurance') && !g.insuranceUsed) { g.insuranceUsed = true; outcome = 'saved'; }
+        if (has(g, 'bustInsurance')) outcome = 'saved';
         else outcome = 'loss';
       }
       g.afterBust = afterBustBefore; g.handBusted = h.busted;
@@ -1734,8 +1766,10 @@ body.lobby #app { visibility: hidden; }
       s.hand = i;
       parts.push(s);
       roundTotal += s.total;
+      if (outcome === 'loss') { if (h.doubled) extra++; splitLost = true; }
       if (outcome === 'win' || outcome === 'blackjack') { anyWin = true; g.handsWon++; if (h.doubled) g.stats.doubleWins++; }
       if (h.busted) g.stats.busts++;
+      if (outcome === 'blackjack') g.stats.naturals = (g.stats.naturals || 0) + 1;
       g.bestHand = Math.max(g.bestHand, s.total);
     }
     g.score += roundTotal;
@@ -1743,8 +1777,12 @@ body.lobby #app { visibility: hidden; }
     // one table hand per round, split or not
     let consumed = true;
     if (anyBust && has(g, 'secondChance') && !g.secondChanceUsed) { g.secondChanceUsed = true; consumed = false; }
-    if (consumed) g.handsLeft--;
+    // DOUBLE and SPLIT each put up one more hand of the table. Lose and it's gone; win or tie and you keep it.
+    if (g.hands.length > 1 && splitLost) extra++;
+    g.stakeLost = 0;
+    if (consumed) { g.handsLeft--; g.stakeLost = TUNE.stake ? Math.min(extra, g.handsLeft) : 0; g.handsLeft -= g.stakeLost; }
     g.lastScore = parts.length === 1 ? parts[0] : combine(parts);
+    if (g.stakeLost) { g.stats.stakesLost = (g.stats.stakesLost || 0) + g.stakeLost; g.lastScore.stakeLost = g.stakeLost; g.lastScore.notes.push(`The extra hand you put up is gone`); }
     if (!consumed) { g.lastScore.notes.push('Second Chance: hand not used'); g.lastScore.secondChance = true; }
     g.lastScores = parts;
     g.burnsHand = 0;
@@ -1816,7 +1854,7 @@ body.lobby #app { visibility: hidden; }
     g.scouting = false;
     const h = cur(g);
     const hv = handValue(h.cards);
-    if (!hv.soft && hv.total >= 16) h.riskyHit = true;
+    if (!hv.soft && hv.total >= 15) h.riskyHit = true;
     h.cards.push(draw(g, 'p'));
     focus(g, h);
     const t = playerTotal(g, h.cards);
@@ -1980,7 +2018,7 @@ body.lobby #app { visibility: hidden; }
   }
 
   // ---------- the run: antes, tables, money, shop ----------
-  const ANTES = [140, 280, 480, 800, 1300, 2100, 3400, 5600];
+  const ANTES = [130, 240, 390, 620, 950, 1450, 2250, 3400];
   const ANTES_V1 = [20, 50, 105, 190, 310, 490, 750, 1100]; // runs started before the rebalance keep these
   const TABLES = [
     { name: 'Small Table', x: 1, reward: 3 },
@@ -2481,6 +2519,13 @@ body.lobby #app { visibility: hidden; }
     run.stats.handsWon += g.handsWon || 0;
     run.stats.bestHand = Math.max(run.stats.bestHand, g.bestHand || 0);
     for (const k of ['burns', 'busts', 'doubleWins', 'splits']) run.stats[k] = (run.stats[k] || 0) + (g.stats ? g.stats[k] || 0 : 0);
+    const gs = g.stats || {};
+    run.stats.points = (run.stats.points || 0) + g.score;
+    run.stats.gain = run.stats.gain || {};
+    for (const [id, v] of Object.entries(gs.gain || {})) run.stats.gain[id] = (run.stats.gain[id] || 0) + v;
+    run.stats.stakesLost = (run.stats.stakesLost || 0) + (gs.stakesLost || 0);
+    run.stats.naturals = (run.stats.naturals || 0) + (gs.naturals || 0);
+    run.stats.dryTables = g.burnsUsed ? 0 : (run.stats.dryTables || 0) + 1; // tables in a row without a burn
     run.edgeState = g.edgeState;
     run.money -= g.taxPaid || 0;
     run.shoeState = { shoe: g.shoe, count: g.count, acesSeen: g.acesSeen, tensSeen: g.tensSeen, shuffles: g.shuffles, rngState: g.rngState };
@@ -2636,6 +2681,18 @@ body.lobby #app { visibility: hidden; }
     recycler: 'Use 10 Sleights (all runs).',
   };
 
+  // Feats: things worth doing for their own sake. They never change your power.
+  const FEATS = {
+    firstTable: ['House Guest', 'Clear a table.'], firstBoss: ['Not Impressed', 'Beat a boss.'], oneHand: ['One and Done', 'Clear a table with a single hand.'],
+    lastDouble: ['Nothing to Lose', 'Win a double on your last hand of a table.'], bothSplit: ['Double Feature', 'Win both hands of a split.'], six: ['Six Pack', 'Win with 6 or more cards.'],
+    hot: ['Red Hot', 'Win at a true count of +8 or higher.'], cold: ['Cold Comfort', 'Win at a true count of −5 or lower.'], naturals: ['Natural Talent', 'Get 4 blackjacks in one run.'],
+    noBurn: ['Fireproof', 'Clear 3 tables in a row without a Burn.'], saver: ['Nest Egg', 'Hold $50 at once.'], legend: ['Living Legend', 'Take a legendary Edge.'],
+    k1: ['Four Figures', 'Score 1,000 with one hand.'], k10: ['Five Figures', 'Score 10,000 with one hand.'], k100: ['Six Figures', 'Score 100,000 with one hand.'],
+    ante5: ['Halfway House', 'Reach ante 5.'], win: ['House Breaker', 'Beat the casino.'], lean: ['Traveling Light', 'Beat the casino with 4 or fewer Edges.'],
+    silver: ['Raised Stakes', 'Win on Silver stake or higher.'], shoes3: ['Shoe Collector', 'Win with 3 different starting shoes.'], deep: ['Off the Map', 'Reach ante 12 in endless.'],
+  };
+  function feat(p, id, out) { if (!p.feats[id]) { p.feats[id] = Date.now(); out.push({ kind: 'feat', id }); } }
+
   function fresh() {
     return {
       v: 1,
@@ -2644,6 +2701,7 @@ body.lobby #app { visibility: hidden; }
       maxStake: 0,          // highest stake you may pick
       wonStake: {},         // deck id -> highest stake beaten with it
       life: { burns: 0, busts: 0, bust22: 0, haloWins: 0, negWins: 0, sleights: 0, enhanced: 0, runs: 0, wins: 0, bestAnte: 0, hands: 0, bestEndless: 0, bestHand: 0, won: 0, lost: 0, tied: 0 },
+      feats: {},            // feat id -> when it was earned
       seen: {},             // unlock ids already announced
       challenges: {},       // challenge id -> true once beaten
       daily: {},            // daily seed -> { ante, won }
@@ -2657,7 +2715,7 @@ body.lobby #app { visibility: hidden; }
     if (!p || p.v !== 1) return f;
     const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
     return { ...f, ...p, life: { ...f.life, ...(p.life || {}) }, wonStake: { ...(p.wonStake || {}) }, seen: { ...(p.seen || {}) },
-      challenges: obj(p.challenges), daily: obj(p.daily), edgeUse: obj(p.edgeUse), shoeStats: obj(p.shoeStats),
+      challenges: obj(p.challenges), feats: obj(p.feats), daily: obj(p.daily), edgeUse: obj(p.edgeUse), shoeStats: obj(p.shoeStats),
       history: Array.isArray(p.history) ? p.history.slice(0, 30) : [] };
   }
 
@@ -2688,7 +2746,14 @@ body.lobby #app { visibility: hidden; }
         L.hands++;
         if (win) L.won++; else if (s.outcome === 'push') L.tied++; else L.lost++;
         if (h.busted) { L.busts++; if (total === 22) L.bust22++; }
+        L.bestHand = Math.max(L.bestHand || 0, s.total);
+        if (s.total >= 1000) feat(p, 'k1', out); if (s.total >= 10000) feat(p, 'k10', out); if (s.total >= 100000) feat(p, 'k100', out);
         if (!win) return;
+        if (h.cards.length >= 6) feat(p, 'six', out);
+        if (s.tc >= 8) feat(p, 'hot', out);
+        if (s.tc <= -5) feat(p, 'cold', out);
+        if (h.doubled && ev.lastHand) feat(p, 'lastDouble', out);
+        if (i === 1 && ['win', 'blackjack'].includes(parts[0].outcome)) feat(p, 'bothSplit', out);
         if (h.cards.length >= 5) unlock(p, 'edge', 'fiveCardCharlie', out);
         if (h.doubled && total === 21) unlock(p, 'edge', 'perfectExecution', out);
         if (s.tc >= 5) unlock(p, 'edge', 'countDracula', out);
@@ -2712,6 +2777,14 @@ body.lobby #app { visibility: hidden; }
       if (run.ante >= 5) unlock(p, 'edge', 'countingShoes', out);
       L.bestAnte = Math.max(L.bestAnte, run.ante);
     }
+    if (ev.type === 'legendary') feat(p, 'legend', out);
+    if (ev.type === 'tableEnd' && g && run && g.phase === 'won') {
+      feat(p, 'firstTable', out); if (ev.boss) feat(p, 'firstBoss', out);
+      if (g.roundsPlayed === 1) feat(p, 'oneHand', out);
+      if (!g.burnsUsed && (run.stats.dryTables || 0) >= 2) feat(p, 'noBurn', out);
+    }
+    if (ev.type === 'tableEnd' && run && (run.stats.naturals || 0) + ((g && g.stats && g.stats.naturals) || 0) >= 4) feat(p, 'naturals', out);
+    if (ev.type === 'tableStart' && run) { if (run.money >= 50) feat(p, 'saver', out); if (run.ante >= 5) feat(p, 'ante5', out); if (run.endless && run.ante >= 12) feat(p, 'deep', out); }
     if (ev.type === 'tableEnd' && g) {
       if (g.phase === 'won' && g.handsLeft === 0) unlock(p, 'edge', 'rockBottom', out);
       if (run && run.money >= 25) unlock(p, 'edge', 'trustFund', out);
@@ -2743,7 +2816,9 @@ body.lobby #app { visibility: hidden; }
       if (ev.victory && run.challenge) p.challenges[run.challenge] = true;
       if (ev.victory) {
         L.wins++;
+        feat(p, 'win', out); if (run.edges.length <= 4) feat(p, 'lean', out); if ((run.stake || 0) >= 2) feat(p, 'silver', out);
         p.wonStake[run.deckType] = Math.max(p.wonStake[run.deckType] ?? -1, run.stake || 0);
+        if (Object.keys(p.wonStake).length >= 3) feat(p, 'shoes3', out);
         if ((run.stake || 0) >= p.maxStake && p.maxStake < 6) { p.maxStake = (run.stake || 0) + 1; out.push({ kind: 'stake', id: p.maxStake }); }
       }
     }
@@ -2777,7 +2852,7 @@ body.lobby #app { visibility: hidden; }
     return m ? `${Math.min(m[0], m[1])}/${m[1]}` : '';
   }
 
-  const API = { LOCKED_EDGES, LOCKED_DECKS, fresh, normalize, edgePool, edgeUnlocked, deckUnlocked, record, progress };
+  const API = { FEATS, LOCKED_EDGES, LOCKED_DECKS, fresh, normalize, edgePool, edgeUnlocked, deckUnlocked, record, progress };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.TCMeta = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -2786,7 +2861,8 @@ body.lobby #app { visibility: hidden; }
 // Everything is synthesized in Web Audio, so there's nothing to license.
 (function () {
   'use strict';
-  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  let shift = 0, bossOn = false;
+  const hz = (n) => 440 * Math.pow(2, (n + shift - 69) / 12);
 
   // ---------- songs ----------
   // Each bar: { b: bass notes on quarters, c: chord voicing, hits: comp hits as 8th-slot indexes }
@@ -3007,6 +3083,8 @@ body.lobby #app { visibility: hidden; }
       for (let e = 0; e < 8; e++) noise(at(e), 0.05, 'highpass', 8000, e % 2 ? 0.025 : 0.04);
       for (let i = 0; i < 6; i++) noise(t0 + Math.random() * beat8 * 8, 0.01, 'highpass', 3000, 0.02); // vinyl crackle
     }
+    // boss tables: same song, three steps lower, with a pulse underneath
+    if (bossOn) for (let e = 0; e < 8; e++) { if (e % 2 === 0) kick(at(e), e % 4 ? 0.12 : 0.22); noise(at(e), 0.03, 'highpass', 7000, e % 2 ? 0.05 : 0.02); if (e % 2) bass(bar.b[0], at(e), beat8 * 0.5, 0.35); }
     if (heat >= 3) for (let e = 1; e < 8; e += 2) noise(at(e), 0.04, 'highpass', 9000, 0.03);
 
     // melody plays on alternating passes so it doesn't get tiring
@@ -3051,6 +3129,7 @@ body.lobby #app { visibility: hidden; }
     heat = count;
     if (ctx) mFilter.frequency.setTargetAtTime(2600 + Math.max(0, Math.min(8, count)) * 500, ctx.currentTime, 0.5);
   }
+  function setBoss(on) { bossOn = !!on; shift = on ? -3 : 0; }
   function duck(on) { ducked = on; applyMusicGain(0.15); }
 
   function set(key, value) {
@@ -3063,14 +3142,14 @@ body.lobby #app { visibility: hidden; }
   }
 
   // Deuce's voice blip, routed through the voice volume
-  function blip(ch) {
+  function blip(ch, base = 140) {
     try {
       init();
       if (ctx.state === 'suspended') ctx.resume();
       if (settings.voice <= 0) return;
       const o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'square';
-      o.frequency.value = 140 + (ch.charCodeAt(0) % 5) * 14;
+      o.frequency.value = base * (1 + (ch.charCodeAt(0) % 5) * 0.1);
       const t = ctx.currentTime;
       g.gain.setValueAtTime(0.13, t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
@@ -3143,6 +3222,8 @@ body.lobby #app { visibility: hidden; }
     call: (t) => { tone(880, t, 0.1, 'square', 0.06); tone(1175, t + 0.08, 0.16, 'square', 0.06); },
     callMade: (t) => { [784, 988, 1175, 1568].forEach((f, k) => tone(f, t + k * 0.05, 0.2, 'triangle', 0.08)); },
     intro: (t) => { [349, 440, 523, 659, 784].forEach((f, k) => { tone(f, t + k * 0.055, 1.1, 'triangle', 0.09); tone(f * 2, t + k * 0.055, 0.5, 'sine', 0.04); }); tone(87, t, 0.9, 'sine', 0.22); for (let k = 0; k < 7; k++) tone(2100 + k * 260, t + 0.32 + k * 0.045, 0.2, 'sine', 0.03); },
+    tense: (t) => { tone(62, t, 0.16, 'sine', 0.4); tone(58, t + 0.15, 0.2, 'sine', 0.28); },
+    best: (t) => { [659, 784, 988, 1319, 1568].forEach((f, k) => tone(f, t + k * 0.06, 0.32, 'triangle', 0.09)); },
     pickup: (t) => { tone(520, t, 0.06, 'triangle', 0.1); tone(780, t + 0.04, 0.07, 'triangle', 0.08); },
     drop: (t) => { burst(t, 0.05, 'bandpass', 1400, 0.2, 1.2); tone(240, t, 0.08, 'triangle', 0.12); },
     fire: (t) => { burst(t, 0.8, 'lowpass', 900, 0.12); for (let k = 0; k < 10; k++) burst(t + k * 0.06, 0.04, 'highpass', 3000, 0.08); },
@@ -3157,7 +3238,7 @@ body.lobby #app { visibility: hidden; }
   }
 
   window.TCMusic = {
-    SONGS, start, stop, setHeat, duck, blip, set, sfx,
+    SONGS, start, stop, setHeat, setBoss, duck, blip, set, sfx,
     get settings() { return settings; },
     get playing() { return playing; },
   };
@@ -3336,7 +3417,7 @@ void main(){
   const line = (kind) => pick(LINES[kind][1]);
   const moodOf = (kind) => (LINES[kind] ? LINES[kind][0] : 'neutral');
 
-  const blip = (ch) => window.TCMusic && TCMusic.blip(ch);
+  const blip = (ch, base) => window.TCMusic && TCMusic.blip(ch, base);
   const duck = (on) => window.TCMusic && TCMusic.duck(on);
   const MOODS = ['neutral', 'happy', 'sly', 'worry', 'shock'];
   function setMood(host, mood) { MOODS.forEach((m) => host.classList.toggle('mood-' + m, m === mood)); }
@@ -3352,13 +3433,13 @@ void main(){
     rest.textContent = text;
     setMood(host, opts.mood || 'neutral');
     host.classList.remove('done', 'more');
-    host.classList.add('talking');
+    host.classList.add('talking'); if (opts.face) opts.face.classList.add('talking');
     duck(true);
     let i = 0, timer = null, done = false;
     const me = { host, text };
     const end = () => {
       done = true; clearTimeout(timer);
-      host.classList.remove('talking', 'open');
+      host.classList.remove('talking', 'open'); if (opts.face) opts.face.classList.remove('talking', 'open');
       host.classList.add('done');
       if (cur === me) { cur = null; duck(false); }
     };
@@ -3369,8 +3450,8 @@ void main(){
       if (holding) { timer = setTimeout(me.tick, 120); return; }
       const ch = text[i++];
       said.textContent = text.slice(0, i); rest.textContent = text.slice(i);
-      host.classList.toggle('open', i % 2 === 0 && /[a-z0-9]/i.test(ch));
-      if (/[a-z0-9]/i.test(ch) && i % 2) blip(ch);
+      host.classList.toggle('open', i % 2 === 0 && /[a-z0-9]/i.test(ch)); if (opts.face) opts.face.classList.toggle('open', i % 2 === 0);
+      if (/[a-z0-9]/i.test(ch) && i % 2) blip(ch, opts.voice);
       if (i >= text.length) return me.finish();
       const stop = /[.!?]/.test(ch) && text[i] !== '.' ? 190 : /[,:]/.test(ch) ? 110 : ch === '.' ? 90 : 27;
       timer = setTimeout(me.tick, stop);
@@ -3385,9 +3466,9 @@ void main(){
   // ---------- his box inside a screen ----------
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   // pages: a line, or several to tap through
-  function box(pages, mood = 'neutral', cls = '') {
+  function box(pages, mood = 'neutral', cls = '', who = null) { // who: { face: svg, voice: Hz } for a dealer
     const list = [].concat(pages);
-    return `<div class="says ${cls}" data-pages="${esc(JSON.stringify(list))}" data-mood="${mood}"><div class="pf">${PORTRAIT}</div><div class="tx"></div><i class="cue">▼</i></div>`;
+    return `<div class="says ${cls}" data-pages="${esc(JSON.stringify(list))}" data-mood="${mood}"${who ? ` data-voice="${who.voice}"` : ''}><div class="pf">${who ? who.face : PORTRAIT}</div><div class="tx"></div><i class="cue">▼</i></div>`;
   }
   const says = (kind) => box(line(kind), moodOf(kind));
   // start every box in a freshly drawn screen
@@ -3396,7 +3477,7 @@ void main(){
   }
   function run(el, pages, mood) {
     let p = 0;
-    const next = () => speak(el, pages[p], { mood, onEnd: () => el.classList.toggle('more', p < pages.length - 1) });
+    const next = () => speak(el, pages[p], { mood, voice: +el.dataset.voice || undefined, onEnd: () => el.classList.toggle('more', p < pages.length - 1) });
     el.onclick = (e) => {
       e.stopPropagation();
       if (cur && cur.host === el) return cur.finish();
@@ -3442,6 +3523,55 @@ void main(){
   setInterval(() => { document.body.classList.add('blink'); setTimeout(() => document.body.classList.remove('blink'), 140); }, 3200);
 
   window.TCDeuce = { PORTRAIT, LINES, line, moodOf, speak, hold, box, says, play, sayIn, tip, quip, hush, get talking() { return cur; }, get tipUp() { return tipUp; } };
+})();
+</script>
+<script>// TRUE COUNT — the dealers. Six regulars who work the small and big tables, and a face for every boss.
+// All original. Each portrait is a shared 20x20 head plus a few colored rectangles; moods swap the brows, eyes and mouth.
+(function () {
+  'use strict';
+  const K = '#1b1420', W = '#f4f1e8';
+  // [x, y, w, h, color]
+  const D = {
+    // ---- regulars
+    mabel: { name: 'Mabel', skin: '#f0c49c', voice: 260, under: [[3, 3, 14, 11, '#b9a7d6'], [4, 1, 12, 4, '#d3c4ea'], [6, 0, 8, 2, '#d3c4ea']], over: [[6, 8, 3, 1, '#ffd24a'], [11, 8, 3, 1, '#ffd24a'], [9, 8, 2, 1, '#ffd24a']], coat: '#8a2f4a', shirt: '#f7d3dc', eyes: K, lines: { win: ['house wins, sugar.', 'oh, bless your heart.'], bust: ['well, shoot.', 'butterfingers!'], lose: ['good for you, hon.'] } },
+    otis: { name: 'Otis', skin: '#7a4b2c', voice: 120, under: [[5, 3, 10, 3, '#241712']], over: [[7, 12, 6, 1, '#241712'], [6, 13, 1, 2, '#241712'], [13, 13, 1, 2, '#241712']], coat: '#1f3a5a', shirt: W, eyes: K, lines: { win: ['smooth.', 'house takes it.'], bust: ['mm. too many.', 'that happens.'], lose: ['nicely played.'] } },
+    vera: { name: 'Vera', skin: '#e8b48a', voice: 230, under: [[3, 3, 14, 13, '#1b1420'], [4, 2, 12, 3, '#1b1420']], over: [[5, 5, 10, 2, '#1b1420']], coat: '#1b1420', shirt: '#d8343a', lip: '#d8343a', eyes: '#2f7a4a', lines: { win: ['predictable.', 'next.'], bust: ['tch.', 'cards. honestly.'], lose: ['enjoy it.'] } },
+    ziggy: { name: 'Ziggy', skin: '#d99a6c', voice: 300, under: [[4, 0, 3, 5, '#ff7ab8'], [7, 1, 3, 4, '#ff9ad0'], [10, 0, 3, 5, '#ff7ab8'], [13, 1, 3, 4, '#ff9ad0']], over: [[4, 10, 1, 2, '#ffd24a']], coat: '#2f9e8a', shirt: '#ffd24a', eyes: K, lines: { win: ['zap!', 'house party!'], bust: ['whoops!', 'aw, noodles.'], lose: ['yo, nice!'] } },
+    nan: { name: 'Nan', skin: '#c98d66', voice: 200, under: [[4, 2, 12, 5, '#e8e2d4'], [3, 5, 2, 7, '#e8e2d4'], [15, 5, 2, 7, '#e8e2d4'], [8, 0, 4, 3, '#e8e2d4']], over: [], coat: '#4a6a3a', shirt: '#e8d8a8', eyes: K, lines: { win: ['nan always wins, dear.'], bust: ['oh, fiddlesticks.'], lose: ['have a biscuit.'] } },
+    hugo: { name: 'Hugo', skin: '#f2c8a8', voice: 145, under: [[5, 4, 10, 2, '#a0522d']], over: [[6, 12, 3, 1, '#a0522d'], [11, 12, 3, 1, '#a0522d'], [5, 11, 1, 1, '#a0522d'], [14, 11, 1, 1, '#a0522d']], coat: '#5a1f1f', shirt: W, eyes: '#2a5f9e', lines: { win: ['the house thanks you.'], bust: ['how undignified.'], lose: ['well struck.'] } },
+    // ---- bosses
+    pitBoss: { name: 'The Pit Boss', skin: '#e0a884', voice: 95, under: [[4, 2, 12, 3, '#2a2a34'], [2, 5, 16, 1, '#15151c'], [4, 4, 12, 1, '#8e2219']], over: [[6, 12, 8, 1, '#3a2418'], [13, 9, 1, 3, '#b87a5a']], coat: '#15151c', shirt: '#8e2219', eyes: K, lines: { open: ["you're costing me money."], win: ['pay up.'], bust: ['somebody shuffle that.'], lose: ["i'm watching you."] } },
+    machine: { name: 'The Machine', skin: '#9fb0bb', voice: 80, robot: 1, under: [[4, 4, 12, 12, '#6b7c88'], [9, 1, 2, 3, '#6b7c88'], [9, 0, 2, 1, '#ff4b3e']], over: [[5, 5, 1, 1, '#4a5862'], [14, 5, 1, 1, '#4a5862'], [3, 8, 1, 3, '#ffc23d'], [16, 8, 1, 3, '#ffc23d']], coat: '#4a5862', shirt: '#2f8cff', eyes: '#ff4b3e', lines: { open: ['SHUFFLING. ALWAYS SHUFFLING.'], win: ['OUTCOME: OPTIMAL.'], bust: ['ERROR 22.'], lose: ['RECALCULATING.'] } },
+    taxman: { name: 'The Taxman', skin: '#e3c7a4', voice: 170, under: [[4, 4, 12, 2, '#2f9e55'], [3, 5, 14, 1, '#1f7a45'], [5, 2, 10, 2, '#cfcfcf']], over: [[6, 8, 3, 1, K], [11, 8, 3, 1, K], [9, 8, 2, 1, K]], coat: '#5d6670', shirt: W, eyes: K, lines: { open: ['every burn is a taxable event.'], win: ['i will need a receipt.'], bust: ['a write-off.'], lose: ["i'll remember this in april."] } },
+    collector: { name: 'The Collector', skin: '#d9b594', voice: 135, under: [[5, 1, 10, 4, '#3a2a5a'], [3, 5, 14, 1, '#2a1c44']], over: [[8, 14, 4, 2, '#5a4030'], [11, 8, 3, 1, '#ffd24a'], [14, 9, 1, 4, '#ffd24a']], coat: '#3a2a5a', shirt: '#c9b3ff', eyes: K, lines: { open: ["i'll take your ties. all of them."], win: ['one for the shelf.'], bust: ['damaged goods.'], lose: ['priceless.'] } },
+    coldDeck: { name: 'Cold Deck', skin: '#bfe6f5', voice: 210, under: [[4, 1, 2, 5, '#eafaff'], [7, 0, 2, 5, '#eafaff'], [11, 0, 2, 5, '#eafaff'], [14, 1, 2, 5, '#eafaff'], [4, 4, 12, 2, '#eafaff']], over: [[7, 15, 1, 2, '#eafaff'], [10, 15, 1, 3, '#eafaff'], [12, 15, 1, 2, '#eafaff']], coat: '#2a5f9e', shirt: '#eafaff', eyes: '#1f4a8a', lines: { open: ['your count means less here.'], win: ['chilly.'], bust: ['i slipped.'], lose: ['ice to lose to you.'] } },
+    clock: { name: 'The Clock', skin: '#f7efd8', voice: 185, round: 1, under: [[4, 4, 12, 12, '#c28a1e'], [7, 2, 2, 2, '#c28a1e'], [11, 2, 2, 2, '#c28a1e']], over: [[10, 5, 1, 1, K], [5, 10, 1, 1, K], [14, 10, 1, 1, K]], coat: '#6b4a10', shirt: '#ffd24a', eyes: K, lines: { open: ['tick. tock.'], win: ['time is up.'], bust: ['cuckoo.'], lose: ['you made good time.'] } },
+    gambit: { name: 'The Gambit', skin: '#efe6d6', voice: 220, under: [[5, 2, 10, 3, '#d8d0c0'], [6, 0, 2, 3, '#d8d0c0'], [9, 0, 2, 3, '#d8d0c0'], [12, 0, 2, 3, '#d8d0c0']], over: [[5, 6, 10, 1, '#b8ae9a']], coat: '#262b33', shirt: '#efe6d6', eyes: K, lines: { open: ['nine, ten, eleven. choose.'], win: ['check.'], bust: ['a sacrifice.'], lose: ['you saw that coming.'] } },
+    soft17: { name: 'Soft 17', skin: '#f6cfd6', voice: 240, under: [[3, 2, 14, 7, '#ff9ad0'], [5, 1, 10, 2, '#ffc0e0']], over: [[5, 11, 2, 1, '#ff8ab0'], [13, 11, 2, 1, '#ff8ab0']], coat: '#c65a8a', shirt: '#ffe0ee', eyes: K, lines: { open: ['one more card, just for me.'], win: ['aw. there there.'], bust: ['i got greedy!'], lose: ['you big meanie.'] } },
+    wall: { name: 'The Wall', skin: '#b0603f', voice: 70, under: [[3, 3, 14, 13, '#8e4a2e']], over: [[5, 6, 10, 1, '#8e4a2e'], [5, 11, 2, 1, '#8e4a2e'], [13, 11, 2, 1, '#8e4a2e'], [8, 5, 1, 1, '#8e4a2e'], [12, 5, 1, 1, '#8e4a2e']], coat: '#6e3822', shirt: '#b0603f', eyes: '#ffd24a', lines: { open: ['blackjack. no.'], win: ['wall.'], bust: ['crack.'], lose: ['hm.'] } },
+    hook: { name: 'The Hook', skin: '#c98d5e', voice: 110, under: [[3, 3, 14, 3, '#1b1420'], [5, 1, 10, 3, '#1b1420'], [9, 2, 2, 1, W]], over: [[11, 7, 4, 3, K], [5, 6, 10, 1, K], [6, 13, 8, 3, '#3a2418']], coat: '#8e2219', shirt: '#ffd24a', eyes: K, lines: { open: ['burn all ye like. count stays put.'], win: ['yer chips be mine.'], bust: ['blast!'], lose: ['arr. fair.'] } },
+    needle: { name: 'The Needle', skin: '#ece6f0', voice: 270, under: [[4, 2, 12, 4, '#b4bcc6'], [8, 0, 4, 2, '#b4bcc6'], [2, 1, 1, 5, '#e8e8f0'], [17, 1, 1, 5, '#e8e8f0'], [3, 1, 14, 1, '#e8e8f0']], over: [], coat: '#5d6670', shirt: '#ece6f0', eyes: '#8e2219', lines: { open: ['three hands. be precise.'], win: ['just a pinch.'], bust: ['ow.'], lose: ['sharp.'] } },
+    flint: { name: 'The Flint', skin: '#a89a86', voice: 90, under: [[4, 2, 12, 4, '#6a5a48'], [3, 4, 3, 3, '#6a5a48']], over: [[6, 13, 8, 3, '#6a5a48'], [8, 13, 4, 1, '#8a2f1f']], coat: '#4a3a2a', shirt: '#a89a86', eyes: K, lines: { open: ['half. you get half.'], win: ['rock beats you.'], bust: ['spark.'], lose: ['hrm. solid.'] } },
+    mirror: { name: 'The Mirror', skin: '#cfe8f2', voice: 215, under: [[3, 2, 14, 15, '#ffd24a'], [4, 3, 12, 13, '#8fb8c8']], over: [[6, 5, 1, 4, '#ffffff'], [7, 5, 1, 2, '#ffffff']], coat: '#8a6a1e', shirt: '#cfe8f2', eyes: '#2a4a5a', lines: { open: ['.dloc si toh'], win: ['.esol uoy'], bust: ['.spoo'], lose: ['.enod llew'] } },
+    velvetRope: { name: 'The Velvet Rope', skin: '#8a5a3a', voice: 88, under: [[5, 4, 10, 1, '#241712']], over: [[6, 8, 3, 2, K], [11, 8, 3, 2, K], [9, 8, 2, 1, K], [4, 9, 1, 3, '#dfe6ea']], coat: '#1b1420', shirt: '#b0202a', eyes: K, lines: { open: ['your first and last? not on the list.'], win: ['step aside.'], bust: ['nobody saw that.'], lose: ['go on in.'] } },
+    house: { name: 'The House', skin: '#e8d8a8', voice: 65, under: [[3, 4, 14, 12, '#c28a1e'], [4, 2, 2, 3, '#ffd24a'], [7, 1, 2, 4, '#ffd24a'], [11, 1, 2, 4, '#ffd24a'], [14, 2, 2, 3, '#ffd24a'], [4, 4, 12, 1, '#ffd24a'], [9, 2, 2, 1, '#d8343a']], over: [], coat: '#8e2219', shirt: '#ffd24a', eyes: '#d8343a', lines: { open: ['i always win. ask anyone.'], win: ['naturally.'], bust: ['impossible.'], lose: ['who let you in here?'] } },
+  };
+  const R = (a) => a.map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('');
+  const REG = ['mabel', 'otis', 'vera', 'ziggy', 'nan', 'hugo'];
+  function svg(id) {
+    const d = D[id] || D.mabel, m = d.lip || '#6b2f2a', shade = 'rgba(0,0,0,.18)';
+    return `<svg viewBox="0 0 20 20" shape-rendering="crispEdges" class="dlr">${R(d.under)}<rect x="5" y="5" width="10" height="10" fill="${d.skin}"/><rect x="7" y="15" width="6" height="1" fill="${d.skin}"/><rect x="14" y="6" width="1" height="9" fill="${shade}"/>
+      <rect x="3" y="16" width="14" height="4" fill="${d.coat}"/><rect x="8" y="16" width="4" height="4" fill="${d.shirt}"/><rect x="9" y="16" width="2" height="1" fill="${K}"/>
+      <g class="d-eyes">${R([[7, 9, 2, 1, d.eyes], [11, 9, 2, 1, d.eyes]])}</g><g class="d-wide">${R([[7, 8, 2, 2, W], [11, 8, 2, 2, W], [7, 9, 1, 1, K], [12, 9, 1, 1, K]])}</g>
+      <g class="d-smug">${R([[7, 9, 2, 1, d.eyes], [11, 9, 2, 1, d.eyes], [6, 8, 3, 1, shade], [11, 8, 3, 1, shade]])}</g><g class="d-mad">${R([[7, 9, 2, 1, d.eyes], [11, 9, 2, 1, d.eyes], [6, 7, 2, 1, K], [8, 8, 1, 1, K], [12, 7, 2, 1, K], [11, 8, 1, 1, K]])}</g>
+      ${R(d.over)}<rect x="10" y="10" width="1" height="2" fill="${shade}"/>
+      <g class="d-m0">${R([[8, 13, 4, 1, m]])}</g><g class="d-m1">${R([[8, 13, 4, 1, m], [12, 12, 1, 1, m]])}</g><g class="d-m2">${R([[9, 12, 2, 2, m]])}</g><g class="d-m3">${R([[8, 12, 4, 1, m], [7, 13, 1, 1, m], [12, 13, 1, 1, m]])}</g><g class="m-open">${R([[8, 12, 4, 2, m]])}</g></svg>`;
+  }
+  // who works this table: bosses are themselves, the rest rotate through the regulars
+  const forTable = (run, info) => (info && info.boss ? info.bossId : run ? REG[(run.ante * 2 + run.table + (run.rngSeedless || (run.seed ? run.seed.charCodeAt(0) : 0))) % REG.length] : 'mabel');
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const say = (id, kind) => { const l = D[id] && D[id].lines[kind]; return l ? pick(l) : ''; };
+  window.TCDealers = { svg, forTable, say, name: (id) => (D[id] ? D[id].name : 'Dealer'), voice: (id) => (D[id] ? D[id].voice : 160), ids: Object.keys(D), REG };
 })();
 </script>
 <script>// TRUE COUNT — moving between screens: the opening, the card wipe, and the end-of-table stamp.
@@ -3501,6 +3631,19 @@ void main(){
   const skip = () => { if (skipBeat) { skipBeat(); return true; } return false; };
   document.addEventListener('pointerdown', (e) => { if (skipBeat) { e.preventDefault(); skip(); } }, true);
 
+  // chips flying out of a point: x, y in page pixels, or the middle of host
+  function burst(host, n, x, y) {
+    if (calm() || !k()) return;
+    let el = host;
+    if (!el) { el = document.createElement('div'); el.className = 'burst'; el.style.left = x + 'px'; el.style.top = y + 'px'; document.body.appendChild(el); setTimeout(() => el.remove(), 1300); }
+    const z = host ? 1.7 : 1;
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('u'); c.className = 'cf c' + (i % 4); el.appendChild(c);
+      const a = (i / n) * Math.PI * 2, d = (90 + (i % 5) * 34) * (host ? 1 : 0.62);
+      anim(c, [{ transform: 'translate(0,0) scale(.4)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d * z}px, ${Math.sin(a) * d - 40}px) scale(1)`, opacity: 1, offset: 0.55 }, { transform: `translate(${Math.cos(a) * d * z * 1.1}px, ${Math.sin(a) * d + 130}px) scale(.8)`, opacity: 0 }], { duration: 950, delay: host ? 180 : 0, easing: 'ease-out' });
+    }
+  }
+
   // ---------- end of a table: a rubber stamp over the felt, chips flying to the score ----------
   async function stamp(title, sub, kind) {
     const el = document.createElement('div');
@@ -3509,11 +3652,7 @@ void main(){
     document.body.appendChild(el);
     if (!calm()) {
       anim(el.firstChild, [{ transform: 'rotate(-4deg) scale(2.6)', opacity: 0 }, { transform: 'rotate(-4deg) scale(.94)', opacity: 1, offset: 0.7 }, { transform: 'rotate(-4deg) scale(1)', opacity: 1 }], { duration: 300, easing: 'ease-in' });
-      if (kind !== 'lost') for (let i = 0; i < 16; i++) {
-        const c = document.createElement('u'); c.className = 'cf c' + (i % 4); el.appendChild(c);
-        const a = (i / 16) * Math.PI * 2, d = 90 + (i % 5) * 34;
-        anim(c, [{ transform: 'translate(0,0) scale(.4)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d * 1.7}px, ${Math.sin(a) * d - 40}px) scale(1)`, opacity: 1, offset: 0.55 }, { transform: `translate(${Math.cos(a) * d * 1.9}px, ${Math.sin(a) * d + 130}px) scale(.8)`, opacity: 0 }], { duration: 950, delay: 180, easing: 'ease-out' });
-      }
+      if (kind !== 'lost') burst(el, 16);
     }
     await beat(kind === 'lost' ? 1100 : 1150);
     return () => el.remove();
@@ -3558,7 +3697,7 @@ void main(){
     });
   }
 
-  window.TCScenes = { wipe, beat, skip, stamp, intro, introOn: null, get locked() { return locked > 0; }, calm };
+  window.TCScenes = { wipe, burst, beat, skip, stamp, intro, introOn: null, get locked() { return locked > 0; }, calm };
 })();
 </script>
 <script>// TRUE COUNT — UI layer. Reads/writes engine state (window.TC), animates it from the
@@ -3628,7 +3767,7 @@ void main(){
   const STAKECOL = ['#2fa95f', '#c27a1f', '#b9c4cc', '#ffc23d', '#7fd6ff', '#333', '#9b4bd6'];
   const CONFIG = { target: 400, hands: 6, burns: 3 };
   const OUTCOME = { win: 'WIN', blackjack: 'BLACKJACK!', push: 'PUSH', loss: 'CLOSE LOSS', saved: 'BUST… INSURED!' };
-  const DEUCE = window.TCDeuce, SCENE = window.TCScenes;
+  const DEUCE = window.TCDeuce, SCENE = window.TCScenes, DLR = window.TCDealers;
 
   let g = null;
   let run = null; // null = practice table / tutorial
@@ -3718,8 +3857,8 @@ void main(){
     saveProfile();
     got.forEach((u) => { runUnlocks.push(u); toast(u); });
   }
-  const unlockName = (u) => u.kind === 'edge' ? TC.EDGES[u.id].name : u.kind === 'deck' ? TC.DECKS_LIST[u.id].name : TC.STAKES[u.id].name + ' Stake';
-  const unlockKind = (u) => u.kind === 'edge' ? `New ${TC.EDGES[u.id].rarity} Edge in shops` : u.kind === 'deck' ? 'New starting shoe' : 'New difficulty';
+  const unlockName = (u) => u.kind === 'feat' ? META.FEATS[u.id][0] : u.kind === 'edge' ? TC.EDGES[u.id].name : u.kind === 'deck' ? TC.DECKS_LIST[u.id].name : TC.STAKES[u.id].name + ' Stake';
+  const unlockKind = (u) => u.kind === 'feat' ? META.FEATS[u.id][1] : u.kind === 'edge' ? `New ${TC.EDGES[u.id].rarity} Edge in shops` : u.kind === 'deck' ? 'New starting shoe' : 'New difficulty';
   function toastMsg(icon, title, text) {
     let box = $('toasts');
     if (!box) { box = document.createElement('div'); box.id = 'toasts'; document.body.appendChild(box); }
@@ -3734,7 +3873,7 @@ void main(){
     const t = document.createElement('div');
     t.className = 'toast';
     const ic = u.kind === 'edge' ? ICON[u.id] : u.kind === 'deck' ? DICON[u.id] : MICON.star;
-    t.innerHTML = `<div class="ti">${ic || MICON.unlock}</div><div><b>UNLOCKED · ${unlockName(u)}</b><span>${unlockKind(u)}</span></div>`;
+    t.innerHTML = `<div class="ti">${ic || MICON.unlock}</div><div><b>${u.kind === 'feat' ? 'FEAT' : 'UNLOCKED'} · ${unlockName(u)}</b><span>${unlockKind(u)}</span></div>`;
     box.appendChild(t);
     sfx('unlock');
     setTimeout(() => t.classList.add('out'), 3600);
@@ -3747,7 +3886,8 @@ void main(){
     burn2: "that BURN button? it shows you the next card. toss it, or keep it. your call.",
     scout: "there's your next card. TOSS IT, or just play on and it's yours.",
     loss: "lost, but you didn't bust. so you still keep a quarter of the points.",
-    split: "a pair! SPLIT it and play two hands for the price of one.",
+    double: "good spot for a DOUBLE. one card, twice the points. but you put up another hand, and a loss takes it.",
+    split: "a pair! SPLIT makes it two hands. you put up one more, and you lose it if either one goes down.",
     run: "three tables a round. small, big, then a boss. hit each target before your hands run out.",
     favor: "new trick: you can skip a small or big table for a favor. but no cash and no shop.",
     boss: "boss table next. they bend one rule. read it, then plan around it.",
@@ -3878,7 +4018,33 @@ void main(){
     for (const el of [pe, de]) el.classList.toggle('many', el.querySelectorAll('.card').length > 5);
   }
 
+  // ---------- the dealer: a face, a mood and the odd remark ----------
+  let dealerId = '', dsayT = null;
+  function seatDealer() {
+    const id = DLR.forTable(run, run ? TC.tableInfo(run) : null);
+    if (id === dealerId && $('dface').firstChild) return;
+    dealerId = id;
+    $('dface').innerHTML = DLR.svg(id);
+    $('dname').textContent = DLR.name(id).replace('The ', '').toUpperCase();
+    dealerMood(''); hushDealer();
+  }
+  function dealerMood(m) { const f = $('dface'); ['smug', 'shock', 'mad'].forEach((x) => f.classList.toggle('dm-' + x, x === m)); }
+  function hushDealer() { clearTimeout(dsayT); $('dsay').classList.remove('show'); }
+  function dealerSays(kind) {
+    const text = DLR.say(dealerId, kind);
+    if (!text || S().quips === false || DEUCE.talking || DEUCE.tipUp || tutOn()) return false;
+    const el = $('dsay'), felt = $('felt').getBoundingClientRect(), pl = $('dface').parentElement.getBoundingClientRect();
+    const room = px(pl.left - felt.left) - 14;
+    if (room < 84) return false;
+    el.style.maxWidth = Math.min(190, room) + 'px'; el.style.right = px(felt.right - pl.left) + 10 + 'px'; el.style.top = Math.max(0, px(pl.top - felt.top)) + 'px';
+    clearTimeout(dsayT); el.classList.add('show');
+    const f = $('dface');
+    DEUCE.speak(el, text, { voice: DLR.voice(dealerId), face: f, onEnd: () => { dsayT = setTimeout(hushDealer, 1700); } });
+    return true;
+  }
+
   function renderSide() {
+    seatDealer();
     const info = run ? TC.tableInfo(run) : null;
     $('target').textContent = g.target;
     setInfo($('target').parentElement, info && info.boss ? info.name + ' (boss)' : 'Table target', info && info.boss ? `${info.bossDesc}<br>Score ${g.target} before your hands run out.` : `Score ${g.target} before your hands run out to clear this table.`);
@@ -4069,8 +4235,9 @@ void main(){
       const bc = S().odds === false ? null : bustChance();
       add('HIT', 'blue', TC.hit, true, bc == null ? 'take a card' : bc ? `${bc}% bust` : 'safe', ['Hit', 'Take a card. The number is the chance that it busts you, counting every card you haven\'t seen.']);
       add('STAND', 'orange', TC.stand, true, 'end your turn', ['Stand', 'Keep this hand. The dealer plays next.']);
-      add('DOUBLE', 'green', TC.double, TC.canDouble(g), '1 card, ×2', ['Double', 'Take exactly one card, then stand. A win scores ×2. First two cards only.']);
-      if (TC.canSplit(g)) add('SPLIT', 'purple', TC.split, true, 'two hands', ['Split', 'Play the pair as two hands. Together they use up one hand of the table.']);
+      const spare = g.handsLeft > 1;
+      add('DOUBLE', 'green', TC.double, TC.canDouble(g), spare ? '×2, risks a hand' : '×2, no risk', ['Double', 'Take exactly one card, then stand. A win scores ×2. You put up one more hand of the table: lose and it\'s gone. On your last hand there\'s nothing left to take.']);
+      if (TC.canSplit(g)) add('SPLIT', 'purple', TC.split, true, spare ? 'risks a hand' : 'no risk', ['Split', 'Play the pair as two hands. You put up one more hand of the table: if either one loses, it\'s gone.']);
     } else add('DEAL', 'blue', TC.deal, g.phase === 'betting' || g.phase === 'result', `${g.handsLeft} hand${g.handsLeft === 1 ? '' : 's'} left`);
   }
 
@@ -4084,7 +4251,7 @@ void main(){
     const badge = TC.edgeBadge(run ? run.edgeState : g.edgeState, id);
     const canMove = (!g || g.phase !== 'player' || (run && run.phase !== 'table')) && !tutOn();
     showOverlay(`
-      <div class="inspect">${ec(id, { ed, badge, noInfo: true })}<div class="itx"><h2>${E.name}</h2><p>${E.desc}</p>${badge ? `<p><b class="gold">Now ${badge}</b></p>` : ''}${edLine(ed)}
+      <div class="inspect">${ec(id, { ed, badge, noInfo: true })}<div class="itx"><h2>${E.name}</h2><p>${E.desc}</p>${badge ? `<p><b class="gold">Now ${badge}</b></p>` : ''}${gained(id) ? `<p class="gold">+${Math.round(gained(id)).toLocaleString()} points this run</p>` : ''}${edLine(ed)}
       <p class="dimtxt">${E.rarity} · slot ${i + 1} of ${list.length} · Edges score left to right${E.pos ? ', and this one cares where it sits' : ''}</p></div></div>
       <div class="center">
         <button class="btn grey" id="mvl" ${canMove && i > 0 ? '' : 'disabled'}>◀ MOVE</button>
@@ -4117,6 +4284,7 @@ void main(){
     document.body.appendChild(f);
     setTimeout(() => f.remove(), 950);
   }
+  const chipsFrom = (el, n) => { const r = el.getBoundingClientRect(); SCENE.burst(null, n, px(r.left + r.width / 2), px(r.top + r.height / 2)); };
   function pulse(el) { if (!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
   function flashEdge(id, text, cls) {
     const el = document.querySelector(`.edge[data-edge="${id}"]`);
@@ -4135,6 +4303,7 @@ void main(){
   }
 
   // ---------- turn animation: replay the engine's draw log ----------
+  let tense = false; // the next cards decide the table
   async function animate() {
     const STEP = 280;
     for (let i = Math.max(0, view.ln - g.logStart); i < g.log.length; i++) {
@@ -4153,8 +4322,10 @@ void main(){
         renderAll();
         if (!e.hidden && !e.nc) { const c = findCard(e.id); if (c) countStep(c); }
         renderSide();
+        if (tense && e.to === 'd' && !e.hidden && !view.hole) { sfx('tense'); await wait(330); }
         await wait(e.to === 'd' ? STEP + 60 : STEP);
       } else if (e.t === 'reveal') {
+        if (tense) { $('felt').classList.add('tense'); sfx('tense'); await wait(520); }
         sfx('flip');
         view.hole = false;
         view.newIds.add(e.id + '');
@@ -4190,7 +4361,8 @@ void main(){
     $('banner').textContent = label;
     $('banner').className = win ? 'win' : s.outcome === 'push' ? 'push' : 'loss';
     const chipsEl = $('chips'), multEl = $('mult');
-    if (s.outcome === 'blackjack') { sfx('blackjack'); shake(2); rumble(120, 0.5); }
+    dealerMood(s.outcome === 'push' ? '' : !win ? 'smug' : TC.handValue(g.dealer).total > 21 ? 'shock' : 'mad');
+    if (s.outcome === 'blackjack') { sfx('blackjack'); shake(2); rumble(120, 0.5); chipsFrom($('player'), 10); }
     else if (s.outcome === 'loss' || s.outcome === 'saved') { sfx(h.busted ? 'bust' : 'lose'); if (h.busted) { shake(1); rumble(80, 0.3); } }
     else if (s.outcome === 'push') sfx('push');
     else sfx('win');
@@ -4235,7 +4407,7 @@ void main(){
       else if (st.t === 'xm') { m *= st.v; multEl.textContent = fmt(m); pulse(multEl); floatText(multEl, '×' + st.v, 'g'); note(`${name} ×${st.v} Mult`); }
       else if (st.t === 'xt') { floatText(multEl, (st.src === 'Double' ? 'DOUBLE ' : name.toUpperCase() + ' ') + '×' + st.v, 'g'); note(`${name} ×${st.v} score`); }
       else if (st.t === 'half') { floatText(multEl, '½', 'm'); note(st.src === 'Push' ? 'Push: half score' : `${name}: half score`); }
-      else if (st.t === 'quarter') { floatText(multEl, '¼', 'm'); note('You didn\'t bust: a quarter of the score'); }
+      else if (st.t === 'quarter') { floatText(multEl, '¼', 'm'); note(st.src === 'Loss' ? 'You didn\'t bust: a quarter of the score' : 'Bust Insurance: a quarter of the score'); }
       else if (st.t === 'zero') { floatText(multEl, '×0', 'm'); note(`${name}: pushes score nothing`); }
       else if (st.t === 'money') { floatText($('money') || multEl, '+$' + st.v, 'g'); note(`${name} +$${st.v}`); }
       else if (st.t === 'grow') { note(`${name} +${st.v} Chips for good`); }
@@ -4250,7 +4422,9 @@ void main(){
     // a single hand that clears the whole table sets the score on fire
     const onFire = s.total > 0 && s.total >= g.target;
     $('banner').classList.toggle('onfire', onFire);
-    if (onFire) { sfx('fire'); shake(3); rumble(220, 0.9); }
+    $('banner').classList.toggle('huge', !onFire && s.total >= g.target * 0.5);
+    if (!onFire && s.total >= g.target * 0.5 && s.outcome !== 'loss') { chipsFrom($('banner'), 8); shake(1); }
+    if (onFire) { chipsFrom($('banner'), 14); sfx('fire'); shake(3); rumble(220, 0.9); }
     floatText($('banner'), multi ? `HAND ${idx + 1}` : s.outcome === 'loss' ? '¼ SCORE' : OUTCOME[s.outcome], 'g');
     const start = view.score, end = view.score + s.total, t0 = performance.now(), dur = Math.max(1, 600 * speedK());
     while (true) {
@@ -4294,9 +4468,13 @@ void main(){
     const before = { rounds: g.roundsPlayed, shuffles: g.shuffles, tc: TC.trueCount(g), afterBust: g.afterBust, burn: false, burns: g.burnsUsed };
     const sig = () => [g.phase, g.handsLeft, g.burnsLeft, g.logN, g.hi, g.hands.length, g.peek, !!g.scouting].join();
     const sigBefore = sig();
+    const pv = g.phase === 'player' ? TC.previewScore(g).total * (fn === TC.double ? 2 : 1) : 0;
+    before.best = profile.life.bestHand || 0; before.last = g.handsLeft === 1;
+    tense = pv > 0 && (before.last || g.score + pv >= g.target);
     fn(g);
     if (sig() === sigBefore) { renderAll(); return; } // action not allowed: no-op
     if (fname === 'deal' && !DEUCE.tipUp) DEUCE.hush();
+    if (fn === TC.deal) { dealerMood(''); hushDealer(); }
     if (fn === TC.deal) { view.shown = new Set(g.burned.map((c) => c.id)); view.hole = true; $('banner').textContent = '\u00a0'; $('notes').textContent = '\u00a0'; }
     const tossed = g.burnsUsed > before.burns, looked = fname === 'burn' && !tossed;
     before.burn = tossed;
@@ -4308,11 +4486,15 @@ void main(){
       if (looked) { sfx('flip'); $('notes').textContent = 'Toss it, or play on and it\'s yours'; }
       if (tossed) meta({ type: 'burn', g, run });
       if (g.roundsPlayed !== before.rounds) {
-        meta({ type: 'round', g, run, afterBust: before.afterBust });
+        meta({ type: 'round', g, run, afterBust: before.afterBust, lastHand: before.last });
+        $('felt').classList.remove('tense');
         await scoreAnim(g.lastScores || [g.lastScore]);
         document.querySelectorAll('.hgroup').forEach((el) => el.classList.remove('scoringhand'));
+        const top = Math.max(...(g.lastScores || [g.lastScore]).map((x) => x.total));
+        if (run && top > before.best && top >= 200) { sfx('best'); $('banner').textContent = 'YOUR BEST HAND EVER'; $('banner').className = 'win'; chipsFrom($('banner'), 12); await wait(700); }
+        if (g.stakeLost) { pulse($('hands')); floatText($('hands'), '−' + (g.stakeLost + 1), 'm'); $('notes').textContent = 'You lose the extra hand you put up'; sfx('lose'); await wait(450); }
       }
-    } finally { busy = false; }
+    } finally { busy = false; tense = false; $('felt').classList.remove('tense'); }
     renderAll();
     saveGame();
     window.dispatchEvent(new CustomEvent('tc:action', { detail: { name: fname, phase: g.phase } }));
@@ -4322,9 +4504,12 @@ void main(){
     const tipped = tableTip([
       ['scout', looked],
       ['split', g.phase === 'player' && TC.canSplit(g)],
+      ['double', g.phase === 'player' && TC.canDouble(g) && [9, 10, 11].includes(TC.handValue(g.hands[g.hi].cards).total)],
       ['loss', g.phase === 'result' && L && L.outcome === 'loss' && !L.busted],
       ['burn2', g.phase === 'result' && g.burnsLeft > 0 && !g.burnsUsed && !looked],
     ]);
+    const dk = L && g.phase === 'result' ? (['win', 'blackjack'].includes(L.outcome) ? (TC.handValue(g.dealer).total > 21 ? 'bust' : 'lose') : L.outcome === 'loss' ? 'win' : '') : '';
+    if (!tipped && dk && Math.random() < 0.3 && dealerSays(dk)) return;
     if (!tipped) { const q = quipKind(fn, before); if (q) window.dispatchEvent(new CustomEvent('tc:quip', { detail: q })); }
   }
 
@@ -4503,7 +4688,7 @@ void main(){
 
   // change screens behind the card wipe
   const go = (swap, kind, icon) => SCENE.wipe(swap, { kind, icon });
-  const NEWS = ["new house rules since last time. BURN shows you the card first, and a close loss still scores a quarter.", "calls are gone. targets are tougher. and you can drag your edges around now. try it."];
+  const NEWS = ["new house rules. DOUBLE and SPLIT put up another hand now, and a loss takes it. pick your spots.", "and the dealers have faces. be nice. i owe some of 'em money."];
   function titleScreen() {
     setTimeout(() => titleFx(true), 0);
     fxMood(0, false);
@@ -4512,8 +4697,8 @@ void main(){
     const rookie = !L.runs && !save;
     const broken = !save && saveBroken && backups().length;
     let news = '';
-    if (L.runs && !seenTip('news5')) { news = DEUCE.box(NEWS, 'happy'); markTip('news5'); }
-    else if (!seenTip('news5')) markTip('news5');
+    if (L.runs && !seenTip('news6')) { news = DEUCE.box(NEWS, 'happy'); markTip('news6'); }
+    else if (!seenTip('news6')) markTip('news6');
     showOverlay(`
       <h1 class="logo tlogo">${'TRUE COUNT'.split('').map((ch, i) => ch === ' ' ? '<s></s>' : `<span class="${i % 2 ? 'r' : ''}" style="--i:${i}">${ch}</span>`).join('')}</h1>
       <p class="tag">Beat the dealer. Count the cards. Break the house.${L.bestAnte ? `<br><small>Best run: ante ${Math.min(8, L.bestAnte)}${L.wins ? ` · ${L.wins} win${L.wins > 1 ? 's' : ''}` : ''}</small>` : ''}</p>
@@ -4699,7 +4884,7 @@ void main(){
   }
 
   function startFx() { if (window.TCFx) TCFx.start(S().bgfx !== false, motionOK()); }
-  const fxMood = (heat, boss) => { if (window.TCFx) { TCFx.setHeat(heat); TCFx.setBoss(boss); } };
+  const fxMood = (heat, boss) => { if (window.TCFx) { TCFx.setHeat(heat); TCFx.setBoss(boss); } if (TCMusic.setBoss) TCMusic.setBoss(boss); };
   // your Edges as a row you can drag, used on the table-select screen
   const edgeRow = () => run.edges.map((id, i) => ec(id, { ed: myEd(id), badge: TC.edgeBadge(run.edgeState, id), cls: 'edge', attrs: `data-n="${i}"` })).join('');
   function selectScreen() {
@@ -4737,7 +4922,7 @@ void main(){
         <div class="center"><button class="btn blue" id="favok">NICE</button></div>`, 'fav');
       $('favok').onclick = selectScreen;
     };
-    $('sit').onclick = () => { const info = TC.tableInfo(run); if (info.boss) go(bossIntro, 'boss', BICON[info.bossId]); else go(startRunTableUI); };
+    $('sit').onclick = () => { const info = TC.tableInfo(run); if (info.boss) go(bossIntro, 'boss', DLR.svg(info.bossId)); else go(startRunTableUI); };
     $('menu2').onclick = () => { saveGame(); go(titleScreen); };
     $('shoebtn').onclick = () => shoeScreen(selectScreen);
   }
@@ -4799,9 +4984,9 @@ void main(){
     const info = TC.tableInfo(run);
     fxMood(0, true);
     showOverlay(`
-      <div class="bossintro"><div class="bi">${BICON[info.bossId]}</div><div><div class="label">BOSS TABLE · ANTE ${run.ante}</div>
+      <div class="bossintro"><div class="bface">${DLR.svg(info.bossId)}<i>${BICON[info.bossId]}</i></div><div><div class="label">BOSS TABLE · ANTE ${run.ante}</div>
       <h2>${info.name}</h2><p class="bossrule">${info.bossDesc}</p><p>Target <b>${info.target.toLocaleString()}</b> · Reward <b class="gold">$${info.reward}</b></p></div></div>
-      ${DEUCE.says('boss')}
+      ${DEUCE.box(DLR.say(info.bossId, 'open'), 'neutral', 'boss', { face: DLR.svg(info.bossId), voice: DLR.voice(info.bossId) })}
       <div class="center"><button class="btn red" id="bring">BRING IT ON</button></div>`, 'boss', 'bossmodal');
     $('bring').onclick = () => go(startRunTableUI);
   }
@@ -4833,7 +5018,7 @@ void main(){
     let pay;
     try {
       const won = g.phase === 'won';
-      meta({ type: 'tableEnd', run, g });
+      meta({ type: 'tableEnd', run, g, boss: !!beatInfo.boss });
       pay = TC.endRunTable(run, g);
       if (run.phase === 'over' || run.phase === 'victory') meta({ type: 'runEnd', run, victory: run.phase === 'victory' });
       saveGame();
@@ -4893,7 +5078,7 @@ void main(){
     if (po) { const c = TC.privCost(run), V = TC.PRIVILEGES[po.id];
       sale.push({ k: 'priv:0', sold: po.sold && 'CLAIMED', cost: c, ok: ok(c), card: () => xc('priv', VICON[po.id], V.name, 'All run'), title: V.name, kind: 'House Privilege · one per ante', body: V.desc + '<br>Lasts the whole run.', btn: 'CLAIM', act: () => TC.buyPrivilege(run) }); }
     const mine = run.edges.map((id, i) => { const ed = myEd(id), badge = TC.edgeBadge(run.edgeState, id), E = TC.EDGES[id];
-      return { k: 'mine:' + i, card: () => ec(id, { ed, badge, noInfo: true, cls: 'edge sitem', attrs: `data-n="${i}" data-s="mine:${i}"` }), title: E.name, kind: `${E.rarity} Edge · slot ${i + 1}`, body: edgeBody(id, ed, badge), sell: TC.sellValue(id, run), act: () => TC.sell(run, id) }; });
+      return { k: 'mine:' + i, card: () => ec(id, { ed, badge, noInfo: true, cls: 'edge sitem', attrs: `data-n="${i}" data-s="mine:${i}"` }), title: E.name, kind: `${E.rarity} Edge · slot ${i + 1}`, body: edgeBody(id, ed, badge) + (gained(id) ? `<br><span class="c">+${Math.round(gained(id)).toLocaleString()} points this run</span>` : ''), sell: TC.sellValue(id, run), act: () => TC.sell(run, id) }; });
     const kit = []; for (let i = 0; i < run.sleightSlots; i++) { const id = run.sleights[i]; if (id) kit.push({ k: 'kit:' + i, i, id, title: TC.SLEIGHTS[id].name, kind: 'Your Sleight · one use', body: TC.SLEIGHTS[id].desc + (TC.SLEIGHTS[id].kind === 'deck' ? '' : '<br>Use it at the table.'), use: TC.SLEIGHTS[id].kind === 'deck', sell: 1, act: () => TC.sellSleight(run, i) }); }
     return { sale, mine, kit, full };
   }
@@ -5007,12 +5192,23 @@ void main(){
   const unlockList = () => runUnlocks.length
     ? `<p class="label" style="margin-top:10px">Unlocked this run</p><div class="mine">${runUnlocks.map((u) => `<span class="chip-edge unl">${MICON.unlock} ${unlockName(u)}</span>`).join('')}</div>` : '';
 
+  // which Edges did the work: points each one added, measured by scoring every hand again without it
+  const gained = (id) => (run && run.stats.gain && run.stats.gain[id]) || 0;
+  function carried() {
+    const top = Object.entries((run.stats && run.stats.gain) || {}).filter(([id, v]) => v > 0 && TC.EDGES[id]).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    if (!top.length) return '';
+    return `<div class="lab ctr">WHAT YOUR EDGES ADDED</div><div class="carry">${top.map(([id, v]) => `<div>${ec(id)}<b>+${Math.round(v).toLocaleString()}</b></div>`).join('')}</div>`;
+  }
   // what went wrong and what would help, from the last table itself
   function lesson() {
-    const pct = Math.round((100 * g.score) / g.target), st = g.stats || {};
+    const pct = Math.round((100 * g.score) / g.target), lost = run.stats.stakesLost || 0;
+    const idle = run.edges.find((id) => run.stats.gain && !run.stats.gain[id] && (TC.EDGES[id].mult || TC.EDGES[id].xmult || TC.EDGES[id].chips));
+    if (g.stats && g.stats.stakesLost >= 2) return `Doubles and splits cost you ${g.stats.stakesLost} extra hands at this table. They pay best when the dealer shows 4, 5 or 6.`;
     if (g.burnsLeft >= 2) return `You had ${g.burnsLeft} Burns left. They let you see a card before you commit.`;
     if (run.edges.length < 3) return 'More Edges early makes the later tables much easier.';
     if (run.money >= 10) return `You were holding $${run.money}. Past $25 it stops earning interest, so spend it.`;
+    if (idle) return `${TC.EDGES[idle].name} never added a point this run. Swap out what your build can't use.`;
+    if (lost >= 5) return `Doubles and splits cost you ${lost} extra hands this run. Save them for a hot count.`;
     if (pct >= 75) return `So close: ${pct}% of the target.`;
     return 'Look for a ×Mult Edge, and put it last in the row.';
   }
@@ -5021,12 +5217,12 @@ void main(){
     showOverlay(`
       <h2 style="color:#ff7a6e">${run.endless ? 'ENDLESS RUN OVER' : 'RUN OVER'}</h2>
       <p>${run.endless ? `You beat the casino, then reached <b>ante ${run.ante}</b>. ` : ''}${info.name}, ante ${run.ante}: <b>${g.score.toLocaleString()}</b> of ${g.target.toLocaleString()}.</p>
-      <div class="payout two"><div><span>Tables cleared</span><b>${st.tablesBeaten}</b></div><div><span>Hands won</span><b>${st.handsWon}</b></div><div><span>Best hand</span><b>${st.bestHand.toLocaleString()}</b></div><div><span>Best run</span><b>ante ${Math.min(8, profile.life.bestAnte)}</b></div></div>
+      ${deuceBox([['unlocks', true]], 'tableLost')}
+      <div class="recap"><div class="payout two"><div><span>Tables cleared</span><b>${st.tablesBeaten}</b></div><div><span>Hands won</span><b>${st.handsWon}</b></div><div><span>Best hand</span><b>${st.bestHand.toLocaleString()}</b></div><div><span>Best run</span><b>ante ${Math.min(8, profile.life.bestAnte)}</b></div></div><div>${carried()}</div></div>
       <p class="hintline">${lesson()}</p>
       ${unlockList()}
-      ${deuceBox([['unlocks', true]], 'tableLost')}
       ${run.seed ? `<p class="seedshow">Seed <code>${run.seed}</code></p>` : ''}
-      <div class="center"><button class="btn grey" id="totitle" data-back>TITLE</button><button class="btn blue" id="again">NEW RUN</button></div>`, 'over');
+      <div class="center"><button class="btn grey" id="totitle" data-back>TITLE</button><button class="btn blue" id="again">NEW RUN</button></div>`, 'over', 'wide');
     $('again').onclick = runSetupScreen;
     $('totitle').onclick = () => { run = null; go(titleScreen); };
   }
@@ -5037,6 +5233,7 @@ void main(){
       <h2 class="gold" style="font-size:34px">YOU BEAT THE CASINO!</h2>
       <p>All 8 antes on ${TC.STAKES[run.stake || 0].name} with the ${TC.DECKS_LIST[run.deckType].name}.${run.challenge ? ` Challenge beaten: <b>${TC.CHALLENGES[run.challenge].name}</b>.` : ''}</p>
       <div class="payout two"><div><span>Tables cleared</span><b>${st.tablesBeaten}</b></div><div><span>Hands won</span><b>${st.handsWon}</b></div><div><span>Best hand</span><b>${st.bestHand.toLocaleString()}</b></div></div>
+      ${carried()}
       ${unlockList()}
       ${DEUCE.says('victory')}
       ${run.seed ? `<p class="seedshow">Seed <code>${run.seed}</code></p>` : ''}
@@ -5047,7 +5244,7 @@ void main(){
 
   // ---------- collection ----------
   function collectionScreen(tab) {
-    const tabs = [['edges', 'Edges'], ['shoes', 'Shoes'], ['stakes', 'Stakes'], ['bosses', 'Bosses'], ['favors', 'Favors'], ['sleights', 'Sleights'], ['cards', 'Cards'], ['techs', 'Techniques'], ['packs', 'Packs'], ['privs', 'Privileges']];
+    const tabs = [['edges', 'Edges'], ['feats', `Feats ${Object.keys(profile.feats).length}/${Object.keys(META.FEATS).length}`], ['shoes', 'Shoes'], ['stakes', 'Stakes'], ['bosses', 'Bosses'], ['favors', 'Favors'], ['sleights', 'Sleights'], ['cards', 'Cards'], ['techs', 'Techniques'], ['packs', 'Packs'], ['privs', 'Privileges']];
     let body = '';
     if (tab === 'edges') {
       const ids = Object.keys(TC.EDGES);
@@ -5057,6 +5254,8 @@ void main(){
         const pr = META.progress(profile, 'edge', id);
         return xc('lockedc', MICON.lock, TC.EDGES[id].name, pr || 'Locked', { title: TC.EDGES[id].name + ' (locked)', body: META.LOCKED_EDGES[id] });
       }).join('')}</div>`;
+    } else if (tab === 'feats') {
+      body = `<p>For bragging only. Feats never change your odds.</p><div class="feats">${Object.entries(META.FEATS).map(([id, [n, d]]) => `<div class="${profile.feats[id] ? 'got' : ''}"><span>${profile.feats[id] ? MICON.star : MICON.lock}</span><b>${n}</b><em>${d}</em></div>`).join('')}</div>`;
     } else if (tab === 'shoes') {
       body = `<div class="pick coll">${Object.keys(TC.DECKS_LIST).map((id) => {
         const D = TC.DECKS_LIST[id]; const open = META.deckUnlocked(profile, id); const won = profile.wonStake[id];
@@ -5067,7 +5266,7 @@ void main(){
       body = `<div class="stakelist">${TC.STAKES.map((st, i) => `<div class="${i <= profile.maxStake ? '' : 'lockedrow'}"><span class="chip" style="background:${STAKECOL[i]}"></span><b>${st.name}</b><span>${st.desc}</span><em>${i <= profile.maxStake ? 'unlocked' : 'win on ' + TC.STAKES[i - 1].name}</em></div>`).join('')}</div>
         <p class="dimtxt">Each stake also includes every stake below it.</p>`;
     } else if (tab === 'bosses') {
-      body = `<div class="pick coll">${Object.keys(TC.BOSSES).map((id) => `<div class="pickcard bosspc"><div class="ico">${BICON[id]}</div><div class="n">${TC.BOSSES[id].name}</div><div class="d">${TC.BOSSES[id].desc}</div><div class="r">${TC.BOSSES[id].final ? 'ante 8' : TC.BOSSES[id].mild ? 'any ante' : 'ante 3+'}</div></div>`).join('')}</div>`;
+      body = `<div class="pick coll">${Object.keys(TC.BOSSES).map((id) => `<div class="pickcard bosspc"><div class="bface sm">${DLR.svg(id)}</div><div class="n">${TC.BOSSES[id].name}</div><div class="d">${TC.BOSSES[id].desc}</div><div class="r">${TC.BOSSES[id].final ? 'ante 8' : TC.BOSSES[id].mild ? 'any ante' : 'ante 3+'}</div></div>`).join('')}</div>`;
     } else if (tab === 'favors') {
       body = `<div class="pick coll">${Object.keys(TC.FAVORS).map((id) => `<div class="pickcard favpc"><div class="ico">${FICON[id]}</div><div class="n">${TC.FAVORS[id].name}</div><div class="d">${TC.FAVORS[id].desc}</div></div>`).join('')}</div>`;
     } else if (tab === 'sleights') {
@@ -5189,7 +5388,7 @@ void main(){
     $('setQuips').onchange = (e) => TCMusic.set('quips', e.target.checked);
     $('setTags').onchange = (e) => { TCMusic.set('tags', e.target.checked); document.body.classList.toggle('hidetags', !e.target.checked); };
     $('setOdds').onchange = (e) => TCMusic.set('odds', e.target.checked);
-    $('setTips').onchange = (e) => { TCMusic.set('tips', e.target.checked); if (e.target.checked) { profile.tips = { news5: true }; saveProfile(); } };
+    $('setTips').onchange = (e) => { TCMusic.set('tips', e.target.checked); if (e.target.checked) { profile.tips = { news6: true }; saveProfile(); } };
     $('setFour').onchange = (e) => { TCMusic.set('fourColor', e.target.checked); document.body.classList.toggle('fourcolor', e.target.checked); };
     document.querySelectorAll('.songbtn').forEach((b) => b.onclick = () => {
       TCMusic.set('track', b.dataset.song); TCMusic.start();
@@ -5232,7 +5431,7 @@ void main(){
   const GUIDE = {
     Basics: `<h3>The goal</h3><p>Score the <b>target</b> before you run out of <b>hands</b>. You score by beating the dealer.</p>
       <h3>Blackjack in four lines</h3><ul><li>Get closer to <b>21</b> than the dealer. Go over and you <b>bust</b>.</li><li>2–10 count as their number. J, Q, K are 10. An Ace is 11, or 1 if 11 is too many.</li><li>The dealer has no choices: they draw until 17 or more, then stop.</li><li>An Ace and a 10-card on the deal is a <b>blackjack</b>: +20 Chips and ×1.5 Mult.</li></ul>
-      <h3>Your moves</h3><ul><li><span class="k blue">HIT</span> Take a card.</li><li><span class="k orange">STAND</span> Keep your hand.</li><li><span class="k green">DOUBLE</span> One card, then stand. A win scores ×2.</li><li><span class="k purple">SPLIT</span> Play a pair as two hands. Uses up one hand.</li><li><span class="k red">BURN</span> See the next card. Toss it, or play on and it stays on top.</li></ul>
+      <h3>Your moves</h3><ul><li><span class="k blue">HIT</span> Take a card.</li><li><span class="k orange">STAND</span> Keep your hand.</li><li><span class="k green">DOUBLE</span> One card, then stand. A win scores ×2, but you put up one more hand: lose and it's gone.</li><li><span class="k purple">SPLIT</span> Play a pair as two hands. You put up one more: lose either and it's gone.</li><li><span class="k red">BURN</span> See the next card. Toss it, or play on and it stays on top.</li></ul>
       <h3>Is it fair?</h3><p>Yes. The shoe is two shuffled decks, and nothing changes its order after the shuffle. Even perfect play loses more hands than it wins (about 48 to 43 in 100), so you win tables with big hands, not with most hands.</p>`,
     Scoring: `<h3>Chips × Mult</h3><ul><li><span class="c">Chips</span>: 20, plus your cards' value.</li><li><span class="m">Mult</span>: 2, plus the true count when it's above 0.</li><li>Then your Edges add theirs, left to right.</li></ul>
       <h3>How much of it you keep</h3><ul><li><b>Win:</b> all of it.</li><li><b>Tie:</b> half.</li><li><b>Close loss</b> (you didn't bust): a quarter.</li><li><b>Bust:</b> nothing.</li></ul>

@@ -758,6 +758,28 @@ body.lobby #app { visibility: hidden; }
 @media (max-height: 500px) and (orientation: landscape) { .track { padding: 5px 12px; } .track b { font-size: 16px; } .track span { font-size: 12px; } .tracks { gap: 5px; margin: 5px 0; } .player { padding: 6px 12px; margin: 2px 0 6px; } .npname { font-size: 19px; } .pbtns .btn { min-height: 40px; padding: 4px 10px; } #nowplay { font-size: 13px; padding: 3px 10px; } }
 #dtalk { position: sticky; top: -2px; z-index: 3; background: #10191c; padding: 2px 0 4px; }
 @media (max-height: 500px) and (orientation: landscape) { .tracks { grid-template-columns: repeat(4, 1fr); } .track { padding: 7px 9px; min-height: 62px; } .track span { display: block; line-height: 1.1; } }
+
+/* ---------- the story: Board, people, questions, things ---------- */
+.nb { text-decoration: none; background: var(--gold); color: #1a1424; border-radius: 7px; padding: 0 6px; font-size: .85em; }
+.pinned { font-size: 14px; color: var(--dim); margin: 4px 0; } .pinned b { color: var(--gold); } .pinned .px { width: 16px; height: 16px; vertical-align: -3px; }
+.says.story { border-color: var(--gold); }
+.find { display: flex; gap: 12px; align-items: center; text-align: left; background: #efe4c8; color: #2a2018; border: 3px solid #1a1424; border-radius: 6px; padding: 8px 14px 8px 8px; margin: 8px auto; max-width: 600px; } .find i { flex: none; width: 60px; height: 60px; } .find i .px { width: 100%; height: 100%; } .find b { font-size: 17px; color: #8e2219; } .find p { margin: 2px 0 0; font-size: 16px; line-height: 1.15; color: #2a2018; text-align: left; }
+.finds { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; } .finds .find { margin: 0; max-width: none; }
+.cork { position: relative; height: clamp(250px, 58vh, 520px); margin: 6px 0; background: #6b4526; border: 4px solid #3a2414; border-radius: 8px; background-image: radial-gradient(#7d5430 15%, transparent 16%), radial-gradient(#5a381d 15%, transparent 16%); background-size: 9px 9px, 13px 13px; background-position: 0 0, 5px 6px; }
+.cork svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; } .cork line { stroke: #e8483a; stroke-width: 2; opacity: .85; }
+.bnode { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; font: 700 13px/1 var(--font); color: #fff; cursor: pointer; width: 11.5%; min-width: 44px; } .bnode i { width: clamp(38px, 9vh, 70px); height: clamp(38px, 9vh, 70px); background: #1a2a24; border: 2px solid #f4f1e8; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-style: normal; } .bnode i svg { width: 100%; height: 100%; } .bnode span { background: #1a1424; padding: 1px 5px; border-radius: 3px; margin-top: -3px; white-space: nowrap; position: relative; }
+.bnode.new i { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); } .bnode.unk { cursor: default; } .bnode.unk i { background: rgba(26,20,36,.45); border: 2px dashed rgba(244,241,232,.3); font-size: 20px; color: rgba(244,241,232,.4); } .youq { font-size: 15px; color: var(--gold); }
+.qlist { display: grid; gap: 8px; text-align: left; } .qcard { background: #1c2629; border: 2px solid #3d555c; border-radius: 10px; padding: 8px 14px; } .qcard > b { font-size: 19px; line-height: 1.1; } .qcard p { margin: 3px 0; text-align: left; font-size: 15px; } .qcard ul { margin: 5px 0 8px; padding-left: 18px; font-size: 15px; line-height: 1.2; color: var(--dim); } .qcard.open { border-color: var(--gold); } .qcard.done { border-color: #2f9e55; } .qcard .ans { color: #7be0a0; } .qcard .ans.no { color: #ff9a8e; } .qcard.lock { opacity: .6; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .opts .btn { min-height: 44px; font-size: 15px; line-height: 1.05; padding: 6px 10px; margin: 0; white-space: normal; }
+.tielist { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px; margin: 8px 0; } .tielist > div { display: flex; align-items: center; gap: 8px; background: #2a1214; border: 2px solid #8e2f28; border-radius: 8px; padding: 4px; font-size: 15px; line-height: 1.1; } .tielist span { flex: 1; } .tielist i { flex: none; width: 34px; height: 34px; background: #1a2a24; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-style: normal; } .tielist i svg { width: 100%; height: 100%; } .tielist .youq { font-size: 11px; }
+.notes { display: grid; gap: 5px; } .note { text-align: left; font: 700 16px/1.15 var(--font); color: #2a2018; background: #efe4c8; border: 0; border-left: 5px solid #e8483a; border-radius: 4px; padding: 8px 12px; cursor: pointer; } .note.new { border-left-color: var(--gold); background: #fff4cf; } .note.other { cursor: default; background: #cfc6ae; border-left-color: #6a5a48; } .note.more { cursor: default; background: none; color: var(--dim); border-left-color: #3d555c; }
+#btalk { position: sticky; top: -2px; z-index: 3; } #btalk .says { margin: 4px auto; }
+.bossintro .bface .youq { margin: auto; }
+@media (max-height: 500px) and (orientation: landscape) { .find { padding: 4px 10px 4px 4px; margin: 4px auto; } .find i { width: 44px; height: 44px; } .find b { font-size: 14px; } .find p { font-size: 13px; } .bnode { font-size: 11px; } .cork { height: 250px; } .note { font-size: 14px; padding: 6px 10px; } .qcard > b { font-size: 16px; } .qcard ul, .qcard p { font-size: 13px; } .pinned { font-size: 12px; margin: 2px 0; } }
+.phead { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; } .phead h2 { margin: 0; text-align: left; } .phead p { margin: 2px 0; text-align: left; } .phead .bface { flex: none; }
+@media (max-height: 500px) and (orientation: landscape) { #overlay[data-screen="board"] h2 { display: none; } .cork { height: 222px; margin: 4px 0; } .bnode i { width: 36px; height: 36px; } .phead .bface { width: 60px; height: 60px; } }
+.midnight { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 0; } .midnight .says { width: 100%; min-height: 60px; } .clockface { font: 700 84px/1 var(--font); color: #5d6670; letter-spacing: 4px; } .clockface.struck { color: var(--gold); text-shadow: 0 0 24px rgba(255,210,74,.7); animation: strike .5s steps(5); } @keyframes strike { 0% { transform: scale(1.6); } 100% { transform: scale(1); } }
+.bface .youq { width: 100%; text-align: center; align-self: center; }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071a17">
@@ -808,6 +830,14 @@ body.lobby #app { visibility: hidden; }
     n: '#a0693a', N: '#5e3b1d', h: '#f2c29b', m: '#ff7ab8',
   };
   const SPR = {
+    photo: ['............', 'kkkkkkkkkkkk', 'kwwwwwwwwwwk', 'kwNNNNNNNNwk', 'kwNhNNhNhNwk', 'kwNbNrhNSNwk', 'kwNbNGGNSNwk', 'kwNkNGGNkNwk', 'kwNNNNNNNNwk', 'kwwwwwwwwwwk', 'kkkkkkkkkkkk', '............'],
+    sheet: ['..kkkkkkkk..', '..kwwwwwwk..', '..kSSSSSSk..', '..kwwwkkwk..', '..kwwwkwwk..', '..kSkkkSSk..', '..kwkkwwwk..', '..kSSSSSSk..', '..kwwwwrwk..', '..kwwwwwwk..', '..kkkkkkkk..', '............'],
+    book: ['............', '.kkkkkkkkkk.', '.kRRRRRRRRk.', '.kRyyyyyyRk.', '.kRRRRRRRRk.', '.kRRyyyyRRk.', '.kRRRRRRRRk.', '.kRRRRRRRRk.', '.kRRRRRRRRk.', '.kwwwwwwwwk.', '.kkkkkkkkkk.', '............'],
+    postcard: ['............', 'kkkkkkkkkkkk', 'kcccccccyyck', 'kcccccccyyck', 'kccwwcccccck', 'kbbbbbbbbbbk', 'kbwwbbbbwwbk', 'kBBBBBBBBBBk', 'kBBBwwBBBBBk', 'kyyyyyyyyyyk', 'kkkkkkkkkkkk', '............'],
+    napkin: ['............', '.kkkkkkkkkk.', '.kwwwwwwwwk.', '.kwbbbwwwwk.', '.kwwwbwwrwk.', '.kwwwbbbrwk.', '.kwwwwwwwwk.', '.kwkwkwwbwk.', '.kwwkwwwwwk.', '.kwkwkwwssk.', '.kkkkkkkkk..', '............'],
+    news: ['............', 'kkkkkkkkkkk.', 'kwwwwwwwwwk.', 'kwkkkkkkkwk.', 'kwwwwwwwwwk.', 'kwSSSwSSSwk.', 'kwSSSwwwwwk.', 'kwSSSwSSSwk.', 'kwwwwwwwwwk.', 'kwSSSSSSSwk.', 'kkkkkkkkkkk.', '............'],
+    paper: ['............', '..kkkkkkk...', '..kwwwwwkk..', '..kwSSSwwk..', '..kwwwwwwk..', '..kwSSSSwk..', '..kwwwwwwk..', '..kwSSSSwk..', '..kwwwwwwk..', '..kwwrrrwk..', '..kkkkkkkk..', '............'],
+    pin: ['............', '.....rr.....', '....rrrr....', '....rwrr....', '....rrrr....', '.....RR.....', '...RRRRRR...', '.....SS.....', '.....SS.....', '.....SS.....', '.....S......', '............'],
     shoe: ['............', '............', '............', '...kkkk.....', '...kwwk.....', '...kwwkkkk..', '..kkwwwwwwk.', '.kbbbbbbbbbk', '.kbbbwbbwbbk', '.kkkkkkkkkkk', '.kwwwwwwwwwk', '..kkkkkkkkk.'],
     brain: ['............', '...kkkkkk...', '..kmmmkmmmk.', '.kmmkmmkmmmk', '.kmmmmkmmkmk', '.kmkmmkmmmmk', '.kmmkmmkmkmk', '.kmmmmkmmmmk', '..kmmkmmmkk.', '...kkkkkkk..', '.....kmk....', '.....kkk....'],
     die: ['............', '.kkkkkkkkkk.', '.kwwwwwwwwkS', '.kwrrwwwwwkS', '.kwrrwwwwwkS', '.kwwwrrwwwkS', '.kwwwrrwwwkS', '.kwwwwwrrwkS', '.kwwwwwrrwkS', '.kwwwwwwwwkS', '.kkkkkkkkkkS', '..SSSSSSSSSS'],
@@ -2697,6 +2727,7 @@ body.lobby #app { visibility: hidden; }
 
   // Feats: things worth doing for their own sake. They never change your power.
   const FEATS = {
+    board: ['Red String', 'Answer every question on the Board.'], midnight: ['Happy New Year', 'Beat the House after solving the Board.'],
     firstTable: ['House Guest', 'Clear a table.'], firstBoss: ['Not Impressed', 'Beat a boss.'], oneHand: ['One and Done', 'Clear a table with a single hand.'],
     lastDouble: ['Nothing to Lose', 'Win a double on your last hand of a table.'], bothSplit: ['Double Feature', 'Win both hands of a split.'], six: ['Six Pack', 'Win with 6 or more cards.'],
     hot: ['Red Hot', 'Win at a true count of +8 or higher.'], cold: ['Cold Comfort', 'Win at a true count of −5 or lower.'], naturals: ['Natural Talent', 'Get 4 blackjacks in one run.'],
@@ -2749,6 +2780,7 @@ body.lobby #app { visibility: hidden; }
   // ev.type: 'round' (after a hand resolves), 'burn', 'tableStart', 'tableEnd', 'sleight', 'runEnd'
   function record(p, ev) {
     const out = [];
+    if (ev.type === 'story') { feat(p, ev.feat, out); return out; }
     const L = p.life;
     const g = ev.g, run = ev.run;
     if (ev.type === 'round' && g) {
@@ -2916,6 +2948,15 @@ body.lobby #app { visibility: hidden; }
       B: { bars: 'Fm9|Bb13|Ebmaj9|Abmaj9|Dm7b5|G7b9|Cm9|G7#5', mel: '0G#4/4 4C5/4 8G5/4|0G5/8 8F5/4|0D5/4 4F5/4 8A#4/4|0C5/8 8A#4/4|0G#4/4 4C5/4 8F5/4|0D5/4 4B4/4 8G#4/4|0G4/12|0D#5/4 4B4/4 8F4/4' },
       form: ['A k', 'A kbdl', 'B kbdl', 'A kbd', 'B kbdmp', 'A kbdm', 'A kbdp', 'B kbdl', 'A kbdlp', 'B kbdp', 'A kbdl', 'A kl'],
     },
+    // earned by solving the Board: Last Call with its missing last chorus, turned to the major. The melody is the laugh, over and over
+    june: {
+      name: 'Last Call (June\'s Chorus)', earned: 1, trim: 1.05, about: 'The chorus that was never sung.', bpm: 104, swing: 0.6, grid: 8, steps: 12, key: 3, minor: false,
+      inst: { keys: 'piano', lead: 'vibes', lead2: 'mute', bass: 'upright', pad: 'strings' }, mix: { k: 0.95, b: 0.9, d: 0.6, l: 1, p: 0.6 },
+      drums: { ride: 'x...x.o.x...', kick: 'o...........' }, bass: ['R-------5---', 'R-----------'], comp: ['x-----------', '....x---o---'],
+      A: { bars: 'Cm9|F13|Bbmaj9|Ebmaj9|Am7b5|D7b9|Gm9|Bb13', mel: '0G4/4 4A#4/4 8D5/4|0D5/8 8C5/4|0F4/4 4A4/4 8C5/4|0D5/6 6A#4/2 8G4/4|0D#5/4 4C5/4 8A4/4|0F#4/4 4A4/4 8C5/4|0A#4/8 8D5/4|0D5/8 8C5/4' },
+      B: { bars: 'Ebmaj9|Abmaj9|Fm9|Bb13|Gm7|Cm9|Fm9|Ebmaj9', mel: '0D#5/2 2F5/2 4G5/4 8D5/4|0C5/2 2D#5/2 4G5/4 8D#5/4|0G#4/2 2C5/2 4D#5/4 8C5/4|0D5/8 8C5/4|0A#4/2 2D5/2 4F5/4 8D5/4|0G4/2 2C5/2 4D#5/4 8D5/4|0C5/4 4D#5/4 8G5/4|0D#5/12' },
+      form: ['A kl', 'B kbl', 'A kbd', 'B kbdlp', 'A kbdm', 'B kbdmp', 'B kbdlp', 'B kl'],
+    },
     neon: {
       name: 'Neon Dice', trim: 1.75, about: 'Signs humming on a wet street.', bpm: 88, swing: 0.5, grid: 16, key: 6, minor: true,
       inst: { keys: 'warmkeys', lead: 'glass', lead2: 'mute', bass: 'sub', pad: 'warm', arp: 'synth' }, mix: { k: 0.6, b: 1, d: 0.8, l: 0.9, p: 1, a: 0.8 },
@@ -2973,7 +3014,8 @@ body.lobby #app { visibility: hidden; }
 (function () {
   'use strict';
   const { SONGS, COLORS } = window.TCSongs;
-  const IDS = Object.keys(SONGS);
+  const IDS = Object.keys(SONGS).filter((id) => !SONGS[id].earned);
+  const unlock = (id) => { if (SONGS[id] && !IDS.includes(id)) IDS.push(id); };
   const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
   // ---------- settings ----------
@@ -3368,7 +3410,7 @@ body.lobby #app { visibility: hidden; }
   }
 
   window.TCMusic = {
-    SONGS, IDS, COLORS, start, stop, setHeat, setBoss, setMood, duck, blip, set, sfx, select, next, prev, render,
+    SONGS, IDS, COLORS, start, stop, setHeat, setBoss, setMood, duck, blip, set, sfx, select, next, prev, render, unlock,
     get settings() { return settings; }, get playing() { return playing; }, get track() { return settings.track; }, get mood() { return mood; }, get deck() { return now; }, get decks() { return decks; },
   };
 })();
@@ -4088,6 +4130,259 @@ void main(){
   if (typeof module !== 'undefined') module.exports = api; else window.TCLines = api;
 })();
 </script>
+<script>// TRUE COUNT — the story under the game. Spoilers for everything below.
+//
+// THE TRUTH, in order:
+//   1931  Ace, Nan's father, sits down for one hand. He stays so long he becomes the building: the House. Nan is six.
+//   1948  Nan has a daughter, June, with a partner who later limps and runs the floor: the Pit Boss.
+//   1962  Nan teaches Deuce, 18, to count.
+//   1974  New Year's Eve. The job: Nan's crew robs the House to get her father out. The House already knows (a stacked deck).
+//         Deuce trades: he takes the stool for good, and June, who is carrying his child, walks out. The Clock stops at 11:59,
+//         because every debt in the room is due at midnight. Everyone helped June get away. Everyone thinks they did it alone,
+//         and that the job failed because of them.
+//   1975  Trey is born at sea. 1983: the House sends the Gambit after them. He loses to an eight-year-old and lets them go.
+//   Later June is too old to come. She sends two grandchildren: Ziggy, to find Deuce, and you, who can count.
+//
+// PIECES come out one at a time. act: how deep the player has to be before it can appear. note: what goes on the Board.
+// tie: strings it adds to the Board, [a, b, label], read as "a label b" (% puts b inside the label). QUESTIONS are answered by the player. Nothing here changes the odds.
+(function () {
+  'use strict';
+  const PIECES = [], add = (who) => (act, text, note, ...tie) => PIECES.push({ id: who + (PIECES.filter((p) => p.who === who).length + 1), who, act, note, tie,
+    pages: text.split('|').map((t) => (t.startsWith('D: ') ? { who: 'deuce', t: t.slice(3) } : { who, t })) });
+  let p;
+
+  p = add('mabel');
+  p(1, `see that dryer, third from the end? that was june's chair. nobody sits there.|D: mabel.|what? i only said nobody sits there.`, `Nobody is allowed to sit in June's chair at Mabel's old salon.`, ['mabel', 'june', `cut %'s hair`]);
+  p(1, `new year's eve, 1974. i did nineteen heads that night, sugar.|eighteen wanted to look pretty. one wanted to look like somebody else.`, `New Year's Eve, 1974: one of Mabel's customers wanted to look like somebody else.`);
+  p(2, `i cut june's hair to here and made it red. she looked in the glass and said "that girl's never been in trouble in her life."|then i told one person, sugar. ONE. under the dryer, over the noise.`, `Mabel disguised June that night. Then she told one person.`);
+  p(3, `i told soft 17. she told her husband. and if the wall knows, honey, the building knows.|so it was me. fifty years i been talkin' so nobody'd notice what i wasn't sayin'.`, `Mabel told Soft 17, who told The Wall. Mabel thinks the job went wrong because of her.`, ['mabel', 'soft17', 'told a secret to']);
+  p(4, `ziggy's no nephew of mine. he walked in with a soda in each hand and june's laugh.|i said "you're my nephew" before anybody else could do the math.`, `Ziggy has June's laugh. Mabel calls him her nephew to hide it.`, ['mabel', 'ziggy', `pretends to be %'s aunt`], ['ziggy', 'june', `has %'s laugh`]);
+
+  p = add('otis');
+  p(1, `we were a four-piece. bass, horn, sticks.|D: that's three, otis.|...mm. so it is.`, `Otis says the band had four people. He only names three.`, ['otis', 'deuce', 'played in a band with']);
+  p(1, `best song i ever wrote, we played one time. new year's eve.|got as far as the last chorus. she never came in.|D: deal the cards, otis.`, `The band's last song stopped before the last chorus. "She" never came in to sing it.`);
+  p(2, `song's called last call. i wrote it for june. everybody did everything for june.|she only had eyes for the drummer. can't even keep time, that man.`, `Otis wrote "Last Call" for June. June loved the drummer.`, ['otis', 'june', 'wrote a song for'], ['deuce', 'june', 'fell in love with']);
+  p(3, `my part was easy. play loud from eleven-forty on. cover the diggin'.|then she didn't come in. i figure she never got out. i been hearin' that quiet for fifty years.`, `Otis played loud to cover the sound of digging. He believes June never made it out.`);
+  p(4, `big man at the rope finally told me. she got out. he's known the whole time.|i wasn't even mad. i went and got the bass out of the closet.|D: ...i found the sticks.`, `The Velvet Rope told Otis the truth: June got out.`, ['velvetRope', 'otis', 'told the truth to']);
+
+  p = add('vera');
+  p(1, `hugo brought my breakfast for eleven years. then one morning he couldn't look at the tray.|january the first. i remember it well. there was no january the second.`, `Hugo couldn't face Vera one January 1st. She says there was no January 2nd.`, ['hugo', 'vera', `was %'s butler`]);
+  p(1, `you'll notice nobody here asks the time.|it's rude to ask about a thing everyone is avoiding.`, `Everyone in the casino avoids asking what time it is.`);
+  p(2, `i was married to this floor once. he had a limp and a ledger.|i preferred the ledger.`, `Vera used to be married to the man who runs the floor. He has a limp.`, ['vera', 'pitBoss', 'used to be married to']);
+  p(3, `hugo believes he stole my key. i moved it from the safe to the sugar bowl myself. i labelled it.|i've let him carry that for fifty years. it is the cruelest thing i own.`, `Vera left her key out on purpose. She never told Hugo.`);
+  p(4, `he told me today. about the key. he wept on the good linen.|i said "hugo, who do you think kept filling the sugar bowl?" ...we had toast.`, `Hugo and Vera finally told each other about the key. They had toast.`);
+
+  p = add('ziggy');
+  p(1, `wanna know a secret? i can go OUTSIDE! that's where the sodas are!|nobody else can! i asked hugo to come and he dropped a tray!`, `Ziggy goes outside for soda. Nobody else who works here ever leaves.`);
+  p(1, `aunt mabel says i have to say she's my aunt! so! she's my aunt!|D: ziggy. soda. now.`, `Ziggy was told to say that Mabel is his aunt.`);
+  p(2, `there's always a postcard in the soda box! i give 'em to hook!|he can't read but he likes the BLUE!`, `Postcards arrive with Ziggy's soda. He gives them to The Hook.`, ['ziggy', 'hook', 'brings postcards to']);
+  p(3, `my grandma says never sign anything in here! not even for a package! so i didn't!|that's why the door works for me! did i say grandma? i didn't say grandma! SODA!`, `Ziggy's grandma warned him not to sign anything here. That's why he can leave.`);
+  p(4, `ok ok ok. i wasn't HIRED for a weekend. i was SENT. find the guy on the stool, she said! then wait!|for who? for whoever can count! i can't! i get to nine and i get excited! so she sent, um. hi!`, `Ziggy's grandma sent him to find Deuce and wait for someone who can count. You.`, ['ziggy', 'you', 'was waiting for']);
+
+  p = add('nan');
+  p(1, `i had a little girl once, dear. she could hear a wrong note through two walls.|sang like a getaway car. all go and no brakes.`, `Nan had a daughter who sang.`);
+  p(1, `this scar? a husband. reno, 1962. he wanted to go left. i went right.|he limps now. we don't discuss it.`, `Nan's ex-husband has had a limp since a job in Reno in 1962.`);
+  p(2, `a good job needs a tunnel, a key, a tailor, a door, a band, a boat, and a boy who can count.|and one secret, pet. we had about eleven.`, `Nan planned a job here. She needed a tunnel, a key, a tailor, a door, a band, a boat and a counter.`, ['nan', 'deuce', 'taught counting to'], ['nan', 'flint', 'hired'], ['nan', 'hook', 'hired']);
+  p(3, `june was mine. i put my own girl in the middle of it, because she was the best i ever saw.|she walked in at nine with a song, and i never saw her walk out.|D: nan...|deal, dear.`, `June was Nan's daughter. Nan never saw her leave that night.`, ['nan', 'june', `is %'s mother`]);
+  p(4, `they all think i wanted the money. pet. my papa went in there for one hand when i was six.|that was 1931. i've been breaking in ever since, to get him out.`, `Nan's father came here for one hand in 1931 and never came out. The job was to rescue him.`, ['nan', 'ace', `is %'s daughter`]);
+
+  p = add('hugo');
+  p(1, `one is often asked why one irons the cards.|on a certain night, one found a brand new card in a very old deck. one has checked every card since.`, `On a certain night, Hugo found a brand new card in an old deck.`);
+  p(1, `madam kept a key in the sugar bowl. i mention it only because i don't take sugar.|...anymore.`, `Vera kept a key in the sugar bowl. Hugo knew.`);
+  p(2, `one's task was a key, a tray, and eleven steps down the hall to miss nan.|one has not cared for the number eleven since.`, `Hugo took Vera's key and carried it to Nan.`, ['hugo', 'nan', 'brought a key to']);
+  p(3, `the new card. i found it at eleven-fifty. somebody had swapped the deck.|i could have shouted. one does not shout. i have been meaning to shout ever since.`, `At 11:50 Hugo knew the deck had been swapped. He told nobody, and blames himself.`);
+  p(4, `at eleven fifty-nine the young lady ran past me in the hall. i gave her my coat.|one assumed one was the only person who had helped. how very like all of us.`, `Hugo gave June his coat as she ran. He thought he was the only one who helped.`, ['hugo', 'june', 'gave a coat to']);
+
+  p = add('pitBoss');
+  p(1, `people ask why i took the clocks down. i say batteries.|they were plug-in clocks, kid.`, `The Pit Boss lied about why he took down the clocks.`);
+  p(2, `my ex-wife hit me with a car in reno. best driver i ever worked with.|D: she says you wanted to go left.|LEFT WAS THE EXIT.`, `The Pit Boss was the husband in Reno.`, ['pitBoss', 'nan', 'used to be married to']);
+  p(3, `june was my kid, okay? write that in your little book. i don't care.|i saw the red hair. i knew that walk. so i told the whole floor to go look at a chessboard. and i looked at the ceiling.`, `June was the Pit Boss's daughter. He recognized her, and looked away.`, ['pitBoss', 'june', `is %'s father`]);
+  p(4, `take down every clock, and nobody asks what time it is. not even him upstairs.|midnight can't come if nobody checks.`, `The Pit Boss took the clocks down so the House wouldn't notice that midnight never came.`);
+
+  p = add('machine');
+  p(1, `I WAS INSTALLED WITH OLD SECURITY TAPES. 12-31-74 IS MY FAVORITE.|IT IS ONE MINUTE SHORT. I HAVE LOOKED FOR THE MINUTE EVERYWHERE.`, `The security tape from New Year's Eve, 1974 is missing its last minute.`);
+  p(2, `TAPE 12-31-74, 11:41 PM. SEVEN PEOPLE DO SEVEN THINGS AT THE SAME TIME.|STATISTICALLY, THIS IS A BAND OR A CRIME.|D: what if it's both, pal.`, `On the 1974 tape, seven people move at exactly the same time.`, ['machine', 'june', 'has % on tape']);
+  p(4, `I COMPARED YOUR FACE TO ALL TAPES. 25 PERCENT MATCH WITH THE MAN ON THE STOOL.|25 PERCENT IS NOT MUCH. I ROUNDED IT UP TO FAMILY.`, `The Machine says you are a 25 percent match with Deuce.`, ['machine', 'you', 'recognized']);
+
+  p = add('taxman');
+  p(1, `people assume i came for millions. the books here are perfect. every year, to the penny.|except one night. new year's eve, 1974. eleven dollars.|D: boy, look at the time.|there is no time here, mr. deuce. i've asked.`, `Exactly $11 went missing on New Year's Eve, 1974. The Taxman thinks Deuce knows why.`, ['taxman', 'deuce', 'wants $11 from']);
+  p(3, `i found the receipt in 1988. a taxi. eleven dollars, one passenger, no luggage.|if i file it, the case closes and i go home. so i misplace it. every year. on purpose.`, `The $11 paid for a taxi. The Taxman has known since 1988 and keeps "losing" the receipt.`, ['taxman', 'june', `hides %'s taxi receipt`]);
+
+  p = add('collector');
+  p(1, `the lucky chip is only half a chip, you know. cut clean down the middle.|D: you said you'd keep that to yourself.|i keep everything. that's different.`, `Deuce's lucky chip is cut in half. Somebody else has the other half.`, ['collector', 'deuce', `keeps %'s half of a chip`]);
+  p(2, `he left his half with me to keep it safe. "somebody'll come with the other one," he said.|i check everyone's pockets. professionally.`, `Deuce is waiting for somebody to walk in with the other half of his chip.`);
+  p(4, `forgive me. i looked in your coat while you were playing.|it fits. i tried it three times. then i put yours back. i have never put anything back.`, `You are carrying the other half of Deuce's chip.`, ['collector', 'you', 'searched']);
+
+  p = add('coldDeck');
+  p(1, `someone hid in my freezer once... an hour. maybe a winter.|her breath made little ghosts. she gave them names.`, `Somebody hid in Cold Deck's freezer. She named the ghosts her breath made.`);
+  p(2, `i was warm, once. they took me off the table, and stacked me, card by card, for one night.|i was the trap. i'm sorry. it was so cold in there.`, `The House stacked Cold Deck as a trap for that one night.`, ['house', 'coldDeck', 'turned % into a trap']);
+  p(3, `she said "i'll be right back"... and left the door open.|they've tried to close it. i won't let them. how would she get in?`, `Cold Deck keeps the freezer open in case June comes back.`, ['coldDeck', 'june', 'hid']);
+
+  p = add('clock');
+  p(1, `do you know how hard it is to be right only twice a day?! EVERY day?!|eleven fifty-nine! i'm very good at it! i have to be!`, `The Clock always says 11:59. It says it has to.`);
+  p(3, `he asked me to hold it! one minute, he said! just till she's clear!|and nobody ever came back to tell me i could stop.`, `Deuce asked The Clock to hold at 11:59 until June got away. Nobody ever told it to stop.`, ['clock', 'deuce', 'holds the time for %']);
+
+  p = add('gambit');
+  p(1, `you've heard that he knocked over the board. he was winning, you know. mate in two.|he looked at the clock, said sorry, and swept the table. everyone turned to look. that was the point.`, `Deuce wrecked a chess game he was winning in 1974, so that everyone would look at him.`, ['deuce', 'gambit', 'owes a rematch to']);
+  p(3, `in '83 the house let me out, once. to find a woman on a ship and bring her back.|her child was eight. we played for it. i lost.|D: you don't lose, gambit.|no. i don't.`, `In 1983 The Gambit was sent to bring June back. He lost to her child on purpose.`, ['gambit', 'trey', 'lost on purpose to'], ['june', 'trey', `is %'s mother`]);
+
+  p = add('soft17');
+  p(1, `june sang at our wedding! i cried so much the cake got salty!|i asked her for one more song. i always ask for one more. i... hm. snacks?`, `June sang at Soft 17 and The Wall's wedding.`, ['june', 'soft17', `sang at %'s wedding`], ['soft17', 'wall', 'is married to']);
+  p(3, `she had her coat on. and i said ONE more song, please please please. and she stayed.|she was supposed to go at eleven-thirty. i made her late. i only wanted one more.`, `Soft 17 begged June for one more song and made her late. She blames herself.`);
+
+  p = add('wall');
+  p(1, `walls hear.|D: wall.|...heard nothing.`, `The Wall hears everything. He says he heard nothing.`);
+  p(4, `never move. that is the job. not moving.|moved once. this much. she fit.`, `The Wall moved once in his life, to let June through.`, ['wall', 'june', 'moved for']);
+
+  p = add('hook');
+  p(1, `every year a picture o' the sea comes for me. no name on it.|just "sorry."`, `Every year The Hook gets a postcard of the sea. It says "sorry."`);
+  p(2, `i had the boat ready! down in the tunnel, where the water gets in! i was to row her clear to the sea!|nobody came. i'm STILL bloody waitin'!`, `The Hook was meant to row June to the sea that night. She never came to the boat.`, ['hook', 'june', 'waited with a boat for']);
+
+  p = add('needle');
+  p(1, `i never forget a measurement. there was a singer. a green dress.|i let it out in october, and again in december. nobody asked me why. so. nobody asked.`, `In the fall of 1974, The Needle had to let out a singer's green dress. Twice.`, ['needle', 'june', `made %'s dress`]);
+  p(3, `there is something in the lining of deuce's jacket. i sewed it in that night. by hand, in a hurry.|D: drop it, needle.|paper. folded four times. signed once.`, `A signed paper is sewn inside Deuce's jacket.`, ['needle', 'deuce', `sewed a paper into %'s jacket`]);
+
+  p = add('flint');
+  p(1, `forty years diggin', and the dang tunnel comes up ten foot wrong.|she said left at the pipe! i went left at the pipe! she meant HER left!`, `The Flint's tunnel was for somebody else's plan. It came up in the wrong place.`);
+  p(2, `that spoon's got a letter on it. an A. somebody was diggin' DOWN from up top, long before me.|D: i said it's my spoon.|your name start with A?`, `Someone tried to dig out from under the stool with a spoon marked "A." Deuce says it's his.`);
+  p(3, `tunnel weren't for gold. i says to nan, what's in there? she says "my father."|all i found was the bottom of a bar stool. bolted clean through to bedrock.`, `Nan told The Flint they were digging for her father. He found the bottom of the stool.`, ['flint', 'ace', `found %'s spoon`]);
+
+  p = add('mirror');
+  p(1, `i never saw a girl in a green dress. she never stopped in front of me. she wasn't crying.|D: he does that. flip it over, kid.`, `The Mirror says the opposite of what he means. He "never saw" a crying girl in a green dress.`);
+  p(3, `she didn't turn around at the door. he didn't nod at her.|and the drummer wasn't smiling, like a man who hadn't just lost everything.`, `Flip it: June turned around at the door. Deuce nodded and smiled, like a man who'd just lost everything.`, ['mirror', 'june', 'saw % say goodbye']);
+
+  p = add('velvetRope');
+  p(1, `i used to play horn. people don't know that. big hands, small horn.|band had a singer. i had the door that night, too. that's all i'm sayin'.`, `The Velvet Rope played horn in the band, and worked the door on the last night.`, ['velvetRope', 'otis', 'played in a band with']);
+  p(2, `one in, one out. that's the rule on a rope.|he looked at me from all the way across the floor. he sat down. so i opened it.`, `The Velvet Rope opened the door for June the moment Deuce sat down.`, ['velvetRope', 'june', 'opened the door for']);
+  p(3, `i never told otis she made it. i promised the drummer.|you know what it is, hummin' a man's own song at him for fifty years?`, `Deuce made The Velvet Rope promise not to tell Otis that June got out.`);
+
+  p = add('house');
+  p(1, `deuce tells you he's been on that stool for ninety years. he hasn't.|the stool has. you sit down, you get all of them.`, `The stool has been here ninety years. Whoever sits on it gets all of its memories.`);
+  p(2, `a man came to us at eleven-fifty and told us everything. names. tunnel. key.|we knew already. we are the walls. but nobody had ever made us an offer before.`, `At 11:50 a man told the House the whole plan, and made it an offer.`, ['house', 'deuce', 'made a deal with']);
+  p(3, `we were a man, once. we only meant to play one hand. we had a daughter. she was six.|you sit long enough and the chair stops being under you. it starts being you.`, `The House used to be a man with a six-year-old daughter.`, ['house', 'ace', 'used to be']);
+  p(4, `ace. deuce. we sent for trey, and trey said no.|what comes after trey, little one?`, `The House wants somebody new on the stool. Ace, Deuce... Trey refused.`, ['house', 'you', 'wants to keep']);
+
+  p = add('deuce');
+  p(1, `you ever notice nobody in here's got a calendar?|huh. me neither. forget i said it.`, `There are no calendars in the casino.`);
+  p(1, `i used to hit things for a livin'. drums. mostly drums.|had a gig one new year's eve. good crowd. didn't finish.`, `Deuce was the band's drummer.`);
+  p(1, `hey. if a guy in a gray suit asks about eleven bucks, you never met me.|...it went to a good cause. that's all anybody's gettin'.`, `Deuce took the $11. He says it went to a good cause.`);
+  p(2, `nan taught me the count in sixty-two. i was eighteen, dumb as a boot.|yeah, i know. ninety years on the stool. do the math. everybody says do the math, till you do the math.`, `Deuce learned to count in 1962, at 18. So he can't have been on the stool since 1931.`);
+  p(2, `june had this laugh. three steps up and one down, like somebody missin' a stair.|otis put it in the song. then he put it in all of 'em. go on. listen.`, `June's laugh, three steps up and one down, is hidden in every song the casino plays.`);
+  p(2, `fifty-one cards. i counted twice. you feel a missin' card like a missin' tooth.|somebody'd swapped the deck on us. they knew, kid. before we ever sat down.`, `Deuce saw that the deck was swapped. The House knew about the job before it started.`);
+  p(3, `everybody in this joint thinks it was them. mabel talked. hugo kept quiet. flint dug crooked.|i let 'em think it. worst thing i ever did, and i did it by shuttin' up.`, `Everyone blames themselves for that night. Deuce knows they're wrong and never said so.`);
+  p(3, `you know how you win a hand you can't win? you don't play it.|you offer the dealer somethin' he wants more.`, `Deuce couldn't win that night, so he offered the House something it wanted more.`);
+  p(4, `i don't get up 'cause i can't get up. i get up, the seat goes cold. seat goes cold, the clock starts.|and at midnight, everybody pays.`, `If Deuce stands up, the clock starts. At midnight, everyone's debt is due.`);
+  p(4, `first night you sat down, you tapped your cards twice before you looked. nobody taught you that.|only knew one other person who did that. ...anyway. deal.`, `You tap your cards twice before you look. Deuce once knew somebody who did that.`);
+
+  // things you find. Shown instead of a conversation
+  const F = (id, act, icon, title, text, note, ...tie) => PIECES.push({ id, who: 'found', act, icon, title, text, note, tie });
+  F('photo', 1, 'photo', 'BAND PHOTO', `Four people on a tiny stage: a bass, a horn, a drum kit, and a woman in a green dress, laughing. On the back: "Otis, the big guy, me, June."`, `A photo of the band: Otis, "the big guy," Deuce and June.`, ['deuce', 'velvetRope', 'played in a band with']);
+  F('sheet', 1, 'sheet', 'SHEET MUSIC', `"Last Call," for bass, horn, drums and voice. The last chorus has no words written in. Just a pencil note: "she knows it."`, `The sheet music for "Last Call" has no words for the last chorus: "She knows it."`);
+  F('book', 2, 'book', `MABEL'S APPOINTMENTS`, `December 31, 1974. 8:15 pm: June. Cut and color. Under "price," in pencil: "no charge. good luck honey."`, `June was Mabel's 8:15 on New Year's Eve, 1974. No charge.`);
+  F('card1', 2, 'postcard', 'A POSTCARD', `A very blue sea. "Sorry about the wait at the boat. It really is this big. You'd hate the gulls. J."`, `The Hook's postcards are signed "J," and she's sorry he had to wait.`, ['june', 'hook', 'sends postcards to']);
+  F('napkin', 2, 'napkin', 'A NAPKIN', `A drawing: a tunnel, a boat, a sugar bowl, a chessboard with an arrow. At the bottom: "D counts. J sings. Nobody gets hurt."`, `A plan on a napkin: a tunnel, a boat, a sugar bowl, a chessboard. "D counts. J sings."`);
+  F('taxi', 3, 'receipt', 'TAXI RECEIPT', `$11.00. December 31, 1974, 11:59 pm. One passenger. Going to: "anywhere." Paid by: "the drummer."`, `A taxi left at 11:59 with one passenger. The drummer paid the $11.`);
+  F('news', 3, 'news', 'A NEWSPAPER CLIPPING', `April 1975. "Born at sea to a ship's singer: Trey, seven pounds, loud. The father could not attend. He is working nights."`, `A singer had a baby named Trey at sea in April 1975. The father was "working nights."`, ['deuce', 'trey', `is %'s father`]);
+  F('guest', 3, 'book', 'GUEST BOOK, 1931', `The first page, the first name, in careful handwriting: "Ace. Just the one hand, then home to Nan."`, `The first guest, in 1931, was Ace. He meant to go "home to Nan."`, ['ace', 'nan', `is %'s father`]);
+  F('marker', 4, 'paper', 'PAPER FROM A LINING', `"IOU: everybody who was on this floor tonight. Due at midnight." Below that: "One seat, kept warm, until then. Signed, Deuce."`, `Deuce signed for everybody's debt. It's due at midnight, and he has to keep the seat warm.`);
+  F('card2', 4, 'postcard', 'THE LAST POSTCARD', `"I'm too old for that door now, so I'm sending the grandkids. The loud one will find you. The other one can count. Save me a dance. J."`, `June's last postcard: she sent two grandchildren. A loud one, and one who can count.`);
+  F('invite', 4, 'paper', 'YOUR INVITATION', `You forgot it was in your pocket. "One night only. Ask for the man on the stool. Bring the chip." You know this handwriting. It's on the postcards.`, `Your own invitation is in the same handwriting as the postcards.`, ['june', 'you', 'sent for']);
+
+  // how many pieces open each act
+  const ACTS = [0, 0, 9, 24, 40];
+  const ACT_NAMES = ['', 'The Band', 'The Job', 'The Trade', 'The Stool'];
+
+  // Questions the player answers on the Board. clues: pieces that bear on it. need: how many before it can be asked. a: the right option
+  const QUESTIONS = [
+    { id: 'june', q: 'Who was June?', clues: ['mabel1', 'otis1', 'otis2', 'otis3', 'nan1', 'soft171', 'velvetRope1', 'photo', 'sheet', 'needle1'], need: 3, a: 1,
+      o: ['The casino\'s first owner', 'The singer in Deuce\'s band', 'Mabel\'s sister', 'The name of a boat'],
+      yes: [`yeah. june. she sang like she was gettin' away with somethin'.`, `she usually was.`] },
+    { id: 'job', q: 'What were they all really doing on New Year\'s Eve, 1974?', clues: ['nan3', 'hugo3', 'mabel3', 'otis4', 'machine2', 'gambit1', 'hook2', 'flint1', 'flint3', 'napkin'], need: 3, a: 2,
+      o: ['Playing one last show', 'Throwing a surprise wedding', 'Robbing the House', 'Burning the place down'],
+      yes: [`okay, okay, keep your voice down. yeah. it was a robbery.`, `it was a good one, too. you should've seen the napkin.`] },
+    { id: 'parents', q: 'Who were June\'s parents?', clues: ['nan1', 'nan2', 'nan4', 'vera3', 'pitBoss2', 'pitBoss3'], need: 3, a: 0,
+      o: ['Nan and the Pit Boss', 'Mabel and Otis', 'Vera and Hugo', 'Nan and The Flint'],
+      yes: [`nan and the pit boss. yep. holidays were a nightmare.`, `why d'you think he yells so much? he's got a kid he can't ask about.`] },
+    { id: 'eleven', q: 'Where did the eleven dollars go?', clues: ['taxman1', 'taxman2', 'deuce3', 'taxi', 'hugo5'], need: 2, a: 3,
+      o: ['Drumsticks', 'A bribe for the Taxman', 'Ziggy\'s soda', 'A taxi for June'],
+      yes: [`eleven bucks. flat fare. i took it out of the till and i'd do it again.`, `don't tell the gray suit. ...he knows, doesn't he. aw, he's known for years.`] },
+    { id: 'told', q: 'Who told the House about the job?', clues: ['mabel4', 'hugo4', 'deuce6', 'deuce7', 'deuce8', 'coldDeck2', 'soft172', 'house2', 'marker'], need: 3, a: 3,
+      o: ['Mabel, by gossiping', 'Hugo, by keeping quiet', 'The Wall', 'Deuce himself'],
+      yes: [`...yeah. it was me.`, `they already had us, kid. bad deck, fifty-one cards. i could get caught with everybody, or i could walk up there and make a trade.`, `so i told it everything, and i asked for one thing. let her out the front.`] },
+    { id: 'out', q: 'Who helped June get away?', clues: ['mabel3', 'vera4', 'hugo5', 'pitBoss3', 'coldDeck3', 'wall2', 'velvetRope2', 'mirror2', 'gambit2', 'clock2', 'taxman2', 'otis5'], need: 4, a: 2,
+      o: ['Only Deuce', 'Only the Velvet Rope', 'All of them, each thinking they were the only one', 'Nobody. She never got out'],
+      yes: [`all of 'em? the rope, hugo, the taxman, the BOSS? every one of 'em?`, `fifty years i been sittin' here thinkin' i did it alone.`, `...gimme a minute, kid.`] },
+    { id: 'house', q: 'Who had the stool before Deuce?', clues: ['nan5', 'deuce4', 'flint2', 'flint3', 'house1', 'house3', 'guest'], need: 3, a: 1,
+      o: ['The Pit Boss', 'Nan\'s father, who became the House', 'Nobody. Deuce was first', 'Otis'],
+      yes: [`ace. nan's old man. he sat down for one hand in '31 and the place grew around him.`, `i'm the second. deuce. what, you thought it was a nickname?`] },
+    { id: 'stool', q: 'Why won\'t Deuce ever get up?', clues: ['deuce9', 'marker', 'clock1', 'clock2', 'pitBoss1', 'pitBoss4', 'vera1', 'vera2', 'velvetRope2'], need: 3, act: 4, a: 0,
+      o: ['If he does, midnight comes and everyone has to pay', 'He\'s too tired', 'He\'s waiting for a drink', 'He\'s glued to it'],
+      yes: [`now you know why i don't dance.`, `long as i sit, it's 11:59. long as it's 11:59, nobody owes nothin'. her included.`] },
+    { id: 'you', q: 'So who are you?', clues: ['invite', 'card2', 'news', 'deuce10', 'ziggy5', 'mabel5', 'ziggy4', 'machine3', 'collector3', 'house4'], need: 4, act: 4, a: 2,
+      o: ['A stranger who got lucky', 'Trey', 'June and Deuce\'s grandchild', 'The Taxman\'s boss'],
+      yes: [`...`, `you got june's eyes. you got nan's hands. you got my luck. sorry about that one.`, `hi, kid. i'm your grandpa. i been tryin' to say that since the tutorial.`] },
+  ];
+  const NOPE = [`nah. cold. go talk to somebody.`, `that's a theory. it's a bad one, but it's a theory.`, `ha! no. ...no.`, `i'd bet against that, and i lose every bet.`];
+
+  // beating the House once every question is answered
+  const ENDING = [['house', `that was the last hand. the debt is paid. we'd forgotten it could be.`], ['clock', `is it... can i? can i STOP?`], ['deuce', `yeah, clocky. go ahead.`], ['clock', `TWELVE! IT'S TWELVE! HAPPY NEW YEAR! OH, MY SPRINGS!`],
+    ['velvetRope', `door's open. everybody's on the list.`], ['hook', `which way's the sea?!`], ['ziggy', `LEFT! no! MY left!`], ['nan', `hello, papa.`], ['house', `...nan. you got tall.`],
+    ['otis', `we never did finish that song.`], ['taxman', `there is a taxi outside. eleven dollars. ...i'll cover it.`], ['deuce', `hey. look at that. legs.`], ['deuce', `c'mon, kid. somebody's been savin' me a dance.`]].map(([who, t]) => ({ who, t }));
+
+  // Deuce, once he knows that you know
+  const AFTER = {
+    kin: ['happy', [`alright, grandkid. eight antes. make an old man nervous.`, `your grandma'd hit on that. just sayin'.`, `family discount on the stool's off the table. nobody sits here but me.`, `you want advice from your grandpa? eat somethin'. then double.`, `beat the house, kid. i wanna see what midnight looks like.`]],
+    free: ['happy', [`yeah, i came back. the door's open now. that's the whole difference.`, `june says hi. she says you hit on sixteen too much.`, `took hook to the beach. he cried. gerald's real, by the way.`, `stool's just a stool now. still comfy, though.`, `otis finished the song. i came in late. so did she. it was perfect.`, `clocky says it's twelve-oh-four. he's so proud.`]],
+  };
+  const NAMES = { june: 'June', ace: 'Ace', trey: 'Trey', you: 'You', deuce: 'Deuce' };
+
+  // ---------- state: { got: [ids], solved: [ids], wrong: { q: pieces found when it was missed }, end: 1 } ----------
+  const byId = Object.fromEntries(PIECES.map((x) => [x.id, x]));
+  function state(profile) {
+    const s = profile.story && typeof profile.story === 'object' ? profile.story : {}, arr = (a, ok) => [...new Set((Array.isArray(a) ? a : []).filter(ok))];
+    s.got = arr(s.got, (x) => byId[x]); s.solved = arr(s.solved, (x) => QUESTIONS.some((q) => q.id === x)); s.wrong = s.wrong && typeof s.wrong === 'object' ? s.wrong : {}; s.fresh = arr(s.fresh, (x) => byId[x]);
+    return (profile.story = s);
+  }
+  const act = (s) => { let a = 1; while (ACTS[a + 1] != null && s.got.length >= ACTS[a + 1]) a++; return a; };
+  // the next thing this character has to say, in their own order
+  const nextFrom = (s, who) => { const x = PIECES.find((q) => q.who === who && !s.got.includes(q.id)); return x && x.act <= act(s) ? x : null; };
+  function give(s, x) { if (!x || s.got.includes(x.id)) return null; s.got.push(x.id); s.fresh.push(x.id); return x; }
+  // after a table is cleared. ctx: { who, boss, found: pieces already found this run, level }. Returns a piece or null
+  function afterTable(s, ctx, rnd = Math.random) {
+    const talk = nextFrom(s, ctx.who), thing = nextFrom(s, 'found');
+    const late = ctx.found >= 4 ? 0.4 : 1; // a long run shouldn't tell the whole story
+    const pTalk = !ctx.found ? 1 : (ctx.boss ? 0.8 : 0.22) * late, pThing = !ctx.found && !talk ? 1 : (ctx.boss ? 0.4 : 0.1) * late;
+    if (talk && rnd() < pTalk) return give(s, talk);
+    if (thing && rnd() < pThing) return give(s, thing);
+    return null;
+  }
+  // when a run ends, Deuce lets something slip: always if the run turned up nothing, otherwise usually
+  const afterRun = (s, found, rnd = Math.random) => (rnd() < (found ? 0.65 : 1) ? give(s, nextFrom(s, 'deuce') || (found ? null : nextFrom(s, 'found'))) : null);
+  const cluesFor = (s, q) => q.clues.filter((c) => s.got.includes(c));
+  // 'solved' | 'open' | 'wait' (missed: find one more piece first) | 'locked'
+  function status(s, q) {
+    if (s.solved.includes(q.id)) return 'solved';
+    if (cluesFor(s, q).length < q.need || act(s) < (q.act || 1)) return 'locked';
+    if (s.wrong[q.id] != null && s.got.length <= s.wrong[q.id] && s.got.length < PIECES.length) return 'wait';
+    return 'open';
+  }
+  function answer(s, id, i) {
+    const q = QUESTIONS.find((x) => x.id === id);
+    if (!q || status(s, q) !== 'open') return null;
+    if (i === q.a) { s.solved.push(id); delete s.wrong[id]; return true; }
+    s.wrong[id] = s.got.length; return false;
+  }
+  const allSolved = (s) => s.solved.length === QUESTIONS.length;
+  // strings the player has uncovered, one per pair (newest label wins)
+  function ties(s) { const m = {}; for (const id of s.got) for (const [a, b, label] of byId[id].tie) m[[a, b].sort().join()] = [a, b, label]; return Object.values(m); }
+  // who is on the Board so far
+  const known = (s) => { const k = new Set(['deuce']); for (const id of s.got) { if (byId[id].who !== 'found') k.add(byId[id].who); for (const [a, b] of byId[id].tie) { k.add(a); k.add(b); } } return k; };
+
+  if (typeof window !== 'undefined' && window.TCLines) Object.assign(window.TCLines.DEUCE, AFTER);
+  const api = { PIECES, QUESTIONS, ACTS, ACT_NAMES, NOPE, ENDING, AFTER, NAMES, byId, state, act, nextFrom, afterTable, afterRun, cluesFor, status, answer, allSolved, ties, known };
+  if (typeof module !== 'undefined') module.exports = api; else window.TCStory = api;
+})();
+</script>
 <script>// TRUE COUNT — the dialogue director. The game tells it what just happened; it decides who speaks, if anyone.
 // Lines live in lines.js. Here: priorities, chances, cooldowns, no repeats (even across runs), and everyone's voice.
 (function () {
@@ -4233,10 +4528,16 @@ void main(){
     velvetRope: { name: 'The Velvet Rope', skin: '#8a5a3a', under: [[5, 4, 10, 1, '#241712']], over: [[6, 8, 3, 2, K], [11, 8, 3, 2, K], [9, 8, 2, 1, K], [4, 9, 1, 3, '#dfe6ea']], coat: '#1b1420', shirt: '#b0202a', eyes: K },
     house: { name: 'The House', skin: '#e8d8a8', under: [[3, 4, 14, 12, '#c28a1e'], [4, 2, 2, 3, '#ffd24a'], [7, 1, 2, 4, '#ffd24a'], [11, 1, 2, 4, '#ffd24a'], [14, 2, 2, 3, '#ffd24a'], [4, 4, 12, 1, '#ffd24a'], [9, 2, 2, 1, '#d8343a']], over: [], coat: '#8e2219', shirt: '#ffd24a', eyes: '#d8343a' },
   };
+  // people from the story (story.js). They never deal, so they're not in ids
+  const EXTRA = {
+    june: { name: 'June', skin: '#eab48c', under: [[3, 3, 14, 12, '#5a3420'], [4, 1, 12, 3, '#6e4228'], [5, 0, 9, 2, '#6e4228']], over: [[5, 5, 10, 1, '#5a3420'], [13, 3, 3, 3, '#ff7ab8'], [14, 4, 1, 1, '#ffd24a'], [4, 11, 1, 2, '#ffd24a'], [15, 11, 1, 2, '#ffd24a']], coat: '#1f9a5a', shirt: '#eab48c', lip: '#d8343a', eyes: K },
+    ace: { name: 'Ace', skin: '#d8b088', under: [[4, 2, 12, 3, '#8a8478'], [2, 5, 16, 1, '#6a655c'], [4, 4, 12, 1, '#3a372f']], over: [[7, 12, 6, 1, '#cfc8b8']], coat: '#6a5a48', shirt: '#e8e0cc', eyes: '#2a5f9e' },
+    trey: { name: 'Trey', skin: '#e6b08a', under: [[4, 2, 12, 3, '#2a5f9e'], [2, 5, 9, 1, '#1f4a7a']], over: [[6, 11, 1, 1, '#c98a62'], [13, 11, 1, 1, '#c98a62']], coat: '#f4f1e8', shirt: '#2a5f9e', eyes: K },
+  };
   const R = (a) => a.map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('');
   const REG = ['mabel', 'otis', 'vera', 'ziggy', 'nan', 'hugo'];
   function svg(id) {
-    const d = D[id] || D.mabel, m = d.lip || '#6b2f2a', shade = 'rgba(0,0,0,.18)';
+    const d = D[id] || EXTRA[id] || D.mabel, m = d.lip || '#6b2f2a', shade = 'rgba(0,0,0,.18)';
     return `<svg viewBox="0 0 20 20" shape-rendering="crispEdges" class="dlr">${R(d.under)}<rect x="5" y="5" width="10" height="10" fill="${d.skin}"/><rect x="7" y="15" width="6" height="1" fill="${d.skin}"/><rect x="14" y="6" width="1" height="9" fill="${shade}"/>
       <rect x="3" y="16" width="14" height="4" fill="${d.coat}"/><rect x="8" y="16" width="4" height="4" fill="${d.shirt}"/><rect x="9" y="16" width="2" height="1" fill="${K}"/>
       <g class="d-eyes">${R([[7, 9, 2, 1, d.eyes], [11, 9, 2, 1, d.eyes]])}</g><g class="d-wide">${R([[7, 8, 2, 2, W], [11, 8, 2, 2, W], [7, 9, 1, 1, K], [12, 9, 1, 1, K]])}</g>
@@ -4246,7 +4547,7 @@ void main(){
   }
   // who works this table: bosses are themselves, the rest rotate through the regulars
   const forTable = (run, info) => (info && info.boss ? info.bossId : run ? REG[(run.ante * 2 + run.table + (run.rngSeedless || (run.seed ? run.seed.charCodeAt(0) : 0))) % REG.length] : 'mabel');
-  window.TCDealers = { svg, forTable, name: (id) => (D[id] ? D[id].name : 'Dealer'), ids: Object.keys(D), REG };
+  window.TCDealers = { svg, forTable, name: (id) => ((D[id] || EXTRA[id] || {}).name || 'Dealer'), ids: Object.keys(D), REG };
 })();
 </script>
 <script>// TRUE COUNT — moving between screens: the opening, the card wipe, and the end-of-table stamp.
@@ -4442,7 +4743,7 @@ void main(){
   const STAKECOL = ['#2fa95f', '#c27a1f', '#b9c4cc', '#ffc23d', '#7fd6ff', '#333', '#9b4bd6'];
   const CONFIG = { target: 400, hands: 6, burns: 3 };
   const OUTCOME = { win: 'WIN', blackjack: 'BLACKJACK!', push: 'PUSH', loss: 'CLOSE LOSS', saved: 'BUST… INSURED!' };
-  const DEUCE = window.TCDeuce, SCENE = window.TCScenes, DLR = window.TCDealers, TALK = window.TCTalk;
+  const DEUCE = window.TCDeuce, SCENE = window.TCScenes, DLR = window.TCDealers, TALK = window.TCTalk, STORY = window.TCStory;
 
   let g = null;
   let run = null; // null = practice table / tutorial
@@ -5371,7 +5672,7 @@ void main(){
 
   // change screens behind the card wipe
   const go = (swap, kind, icon) => SCENE.wipe(swap, { kind, icon });
-  const NEWS = ["we got a real band now. eight tunes. hit MUSIC to pick one, or let 'em play.", "and the dealers learned to talk. a lot. they remember you, too. so play nice."];
+  const NEWS = ["hey, uh. if the dealers start tellin' you stuff about me? it's nothin'. don't write it down.", "...you're gonna write it down, aren't you."];
   function titleScreen() {
     setTimeout(() => titleFx(true), 0);
     fxMood(0, false);
@@ -5380,8 +5681,8 @@ void main(){
     const rookie = !L.runs && !save;
     const broken = !save && saveBroken && backups().length;
     let news = '';
-    if (L.runs && !seenTip('news7')) { news = DEUCE.box(NEWS, 'happy'); markTip('news7'); }
-    else if (!seenTip('news7')) markTip('news7');
+    if (L.runs && !seenTip('news8')) { news = DEUCE.box(NEWS, 'happy'); markTip('news8'); }
+    else if (!seenTip('news8')) markTip('news8');
     showOverlay(`
       <h1 class="logo tlogo">${'TRUE COUNT'.split('').map((ch, i) => ch === ' ' ? '<s></s>' : `<span class="${i % 2 ? 'r' : ''}" style="--i:${i}">${ch}</span>`).join('')}</h1>
       <p class="tag">Beat the dealer. Count the cards. Break the house.${L.bestAnte ? `<br><small>Best run: ante ${Math.min(8, L.bestAnte)}${L.wins ? ` · ${L.wins} win${L.wins > 1 ? 's' : ''}` : ''}</small>` : ''}</p>
@@ -5398,6 +5699,7 @@ void main(){
         <button class="btn grey" id="coll">COLLECTION</button>
         <button class="btn grey" id="stats">STATS</button>
         <button class="btn grey" id="music">MUSIC</button>
+        ${STORY.state(profile).got.length ? `<button class="btn ${boardNews() ? 'red' : 'grey'}" id="board">THE BOARD${boardNews() ? ` <u class="nb">${boardNews()}</u>` : ''}</button>` : ''}
         <button class="btn grey" id="rules">GUIDE</button>
         <button class="btn grey" id="set">SETTINGS</button>
         ${canFullscreen() ? '<button class="btn grey" id="fs">FULL SCREEN</button>' : ''}
@@ -5416,6 +5718,7 @@ void main(){
     if ($('modes')) $('modes').onclick = () => { startMusic(); modesScreen(); };
     $('stats').onclick = () => statsScreen();
     $('music').onclick = () => { startMusic(); musicScreen(titleScreen); };
+    if ($('board')) $('board').onclick = () => { startMusic(); boardScreen(titleScreen); };
   }
   function startTutorial() { startMusic(); run = null; go(() => { hideOverlay(); window.TCTutorial.start(); }); }
   function firstTime() {
@@ -5577,7 +5880,7 @@ void main(){
     const at = run.runId + ':' + run.ante + ':' + run.table;
     if (talkLevel() === 'off' || selSaid === at) return '';
     selSaid = at;
-    if (run.ante === 1 && run.table === 0) return DEUCE.says('start');
+    if (run.ante === 1 && run.table === 0) { const st = STORY.state(profile); return DEUCE.says(Math.random() < 0.6 ? (st.end ? 'free' : st.solved.includes('you') ? 'kin' : 'start') : 'start'); }
     if (run.table === 2 && Math.random() < 0.6) return DEUCE.says('boss');
     const b = TALK.build(run.edges); if (b && b !== run.buildSaid && Math.random() < 0.4) { run.buildSaid = b; return DEUCE.says(b); }
     return '';
@@ -5681,7 +5984,7 @@ void main(){
     showOverlay(`
       <div class="bossintro"><div class="bface">${DLR.svg(info.bossId)}<i>${BICON[info.bossId]}</i></div><div><div class="label">BOSS TABLE · ANTE ${run.ante}</div>
       <h2>${info.name}</h2><p class="bossrule">${info.bossDesc}</p><p>Target <b>${info.target.toLocaleString()}</b> · Reward <b class="gold">$${info.reward}</b></p></div></div>
-      ${talkLevel() === 'off' ? '' : DEUCE.box(TALK.bossIntro(info.bossId, profile.met && profile.met[info.bossId], profile.lastKO === info.bossId), 'neutral', 'boss', true)}
+      ${talkLevel() === 'off' ? '' : DEUCE.box(info.bossId === 'house' && STORY.allSolved(STORY.state(profile)) && !profile.story.end ? [{ who: 'house', t: 'you know what we are now, little one. sit down anyway.' }, { t: "kid. whatever happens. i'm real glad you came.", m: 'sly' }] : TALK.bossIntro(info.bossId, profile.met && profile.met[info.bossId], profile.lastKO === info.bossId), 'neutral', 'boss', true)}
       <div class="center"><button class="btn red" id="bring">BRING IT ON</button></div>`, 'boss', 'bossmodal');
     $('bring').onclick = () => go(startRunTableUI);
   }
@@ -5722,7 +6025,15 @@ void main(){
       const won = g.phase === 'won', who = dealerId, how = !won ? 'elim' : g.roundsPlayed === 1 ? 'onehand' : tt.low ? 'comeback' : g.handsLeft === 0 ? 'narrow' : 'cleared';
       const rec = known(who); if (won) rec.w++; else { rec.l++; profile.lastKO = who; }
       saveProfile(); hushDealer();
-      const pages = (kind) => TALK.ending(who, how, beatInfo.boss, kind, talkLevel());
+      // the story: one new piece now and then. The dealer's usual line still comes first
+      const st = STORY.state(profile), found = run.story || 0;
+      const piece = won ? STORY.afterTable(st, { who, boss: beatInfo.boss, found }) : STORY.afterRun(st, found);
+      if (piece) { run.story = found + 1; saveProfile(); }
+      const pages = (kind) => {
+        const usual = TALK.ending(who, how, beatInfo.boss, kind, talkLevel());
+        if (!piece || !piece.pages || !usual.length) return Object.assign(usual, { piece });
+        return Object.assign([usual[0], ...piece.pages, ...(st.got.length === 1 ? [{ who: 'deuce', t: "you're writin' that down? ...fine. it goes on THE BOARD. it's on the title screen. i never go near it." }] : [])], { piece });
+      };
       meta({ type: 'tableEnd', run, g, boss: !!beatInfo.boss });
       pay = TC.endRunTable(run, g);
       if (run.phase === 'over' || run.phase === 'victory') meta({ type: 'runEnd', run, victory: run.phase === 'victory' });
@@ -5741,8 +6052,14 @@ void main(){
     } finally { busy = false; }
   }
 
+  // something new came out: the conversation or the thing you found, and where it went
+  const thingCard = (p) => `<div class="find"><i>${TCIcons.svg(p.icon)}</i><div><b>${p.title}</b><p>${p.text}</p></div></div>`;
+  function storyBlock(p, pages) {
+    const show = p.pages ? (pages.length > 1 ? DEUCE.box(pages, 'neutral', 'story') : '') : thingCard(p);
+    return `${show}<p class="pinned">${TCIcons.svg('pin')} <b>Pinned to the Board</b>${show ? '' : ' ' + p.note}</p>`;
+  }
   // dealer and Deuce after a table. A tip Deuce still owes you comes first
-  const talkBox = (pages, tips) => { const k = nextTip(tips); return k ? DEUCE.box(TIPS[k], TIPMOOD[k] || 'sly') : pages && pages.length ? DEUCE.box(pages, 'happy', '', true) : ''; };
+  const talkBox = (pages, tips) => { const p = pages && pages.piece, k = !p && nextTip(tips); if (p) return storyBlock(p, pages); return k ? DEUCE.box(TIPS[k], TIPMOOD[k] || 'sly') : pages && pages.length ? DEUCE.box(pages, 'happy', '', true) : ''; };
   function cashOutScreen(pay, info, pages) {
     const rows = [
       [`Cleared ${info.boss ? info.name : 'the ' + info.name}`, pay.reward],
@@ -5942,15 +6259,25 @@ void main(){
     $('totitle').onclick = () => { run = null; go(titleScreen); };
   }
 
+  // the end of the story, on a stage of its own
+  function midnightScreen(then) {
+    if (!S().musicOff) TCMusic.select('june');
+    showOverlay(`<div class="midnight"><div class="clockface">11:59</div>${DEUCE.box(STORY.ENDING, 'happy', 'story')}<button class="btn blue" id="mdone" data-back>${STORY.state(profile).end ? 'BACK' : 'STEP OUTSIDE'}</button></div>`, 'midnight', 'wide');
+    // the clock turns over on its own line
+    const tx = overlay.querySelector('.says .tx'), face = overlay.querySelector('.clockface');
+    new MutationObserver(() => { if (tx.textContent.startsWith('TWELVE')) { if (!face.classList.contains('struck')) sfx('bossWin'); face.textContent = '12:00'; face.classList.add('struck'); } }).observe(tx, { childList: true, subtree: true, characterData: true });
+    $('mdone').onclick = then;
+  }
   function victoryScreen(pages) {
-    const st = run.stats;
+    const st = run.stats, S0 = STORY.state(profile);
+    if (STORY.allSolved(S0) && !S0.end) return midnightScreen(() => { S0.end = 1; meta({ type: 'story', feat: 'midnight' }); victoryScreen(pages); });
     showOverlay(`
       <h2 class="gold" style="font-size:34px">YOU BEAT THE CASINO!</h2>
       <p>All 8 antes on ${TC.STAKES[run.stake || 0].name} with the ${TC.DECKS_LIST[run.deckType].name}.${run.challenge ? ` Challenge beaten: <b>${TC.CHALLENGES[run.challenge].name}</b>.` : ''}</p>
       <div class="payout two"><div><span>Tables cleared</span><b>${st.tablesBeaten}</b></div><div><span>Hands won</span><b>${st.handsWon}</b></div><div><span>Best hand</span><b>${st.bestHand.toLocaleString()}</b></div></div>
       ${carried()}
       ${unlockList()}
-      ${pages && pages.length ? DEUCE.box(pages, 'shock', '', true) : DEUCE.says('victory')}
+      ${pages && pages.piece ? storyBlock(pages.piece, pages) : pages && pages.length ? DEUCE.box(pages, 'shock', '', true) : DEUCE.says('victory')}
       ${run.seed ? `<p class="seedshow">Seed <code>${run.seed}</code></p>` : ''}
       <div class="center"><button class="btn grey" id="again">NEW RUN</button><button class="btn orange" id="endless">KEEP GOING<small>endless · targets ×1.8 per ante</small></button></div>`, 'victory');
     $('again').onclick = runSetupScreen;
@@ -6065,6 +6392,67 @@ void main(){
   }
 
   // ---------- pause menu + settings ----------
+  // ---------- the Board: the story so far, and what you make of it ----------
+  const BPOS = { vera: [6, 12], hugo: [19, 12], needle: [31.5, 12], gambit: [44, 12], trey: [57, 12], hook: [70, 12], ziggy: [82, 12], you: [94, 12],
+    pitBoss: [6, 38], nan: [19, 38], clock: [32, 38], deuce: [47, 38], june: [62, 38], mabel: [78, 38], soft17: [94, 38],
+    ace: [6, 64], flint: [19, 64], taxman: [32, 64], collector: [47, 64], otis: [62, 64], coldDeck: [78, 64], wall: [94, 64], house: [12.5, 90], machine: [38, 90], velvetRope: [55, 90], mirror: [72, 90] };
+  const bname = (id) => STORY.NAMES[id] || DLR.name(id), bface = (id) => (id === 'you' ? '<b class="youq">YOU</b>' : id === 'deuce' ? DEUCE.PORTRAIT : DLR.svg(id));
+  const openQs = () => { const s = STORY.state(profile); return STORY.QUESTIONS.filter((q) => STORY.status(s, q) === 'open').length; };
+  const boardNews = () => STORY.state(profile).fresh.length + openQs();
+  function boardScreen(back, tab = 'board') {
+    const s = STORY.state(profile), known = STORY.known(s), ties = STORY.ties(s), oq = openQs();
+    const things = STORY.PIECES.filter((p) => p.who === 'found' && s.got.includes(p.id));
+    let body = '';
+    if (tab === 'board') {
+      const news = new Set(s.fresh.map((id) => STORY.byId[id].who));
+      body = `<div class="cork"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${ties.map(([a, b]) => `<line x1="${BPOS[a][0]}" y1="${BPOS[a][1]}" x2="${BPOS[b][0]}" y2="${BPOS[b][1]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
+        ${Object.entries(BPOS).map(([id, [x, y]]) => known.has(id) ? `<button class="bnode ${news.has(id) ? 'new' : ''}" data-p="${id}" style="left:${x}%;top:${y}%"><i>${bface(id)}</i><span>${bname(id).replace('The ', '')}</span></button>` : `<div class="bnode unk" style="left:${x}%;top:${y}%"><i>?</i></div>`).join('')}</div>
+        <p class="dimtxt">${s.got.length} of ${STORY.PIECES.length} pieces${s.got.length < STORY.PIECES.length ? ' · play to hear more' : ''}. Tap a face to read what you know.</p>`;
+    } else if (tab === 'qs') {
+      body = `<div class="qlist">${STORY.QUESTIONS.map((q) => {
+        const st = STORY.status(s, q), cl = STORY.cluesFor(s, q);
+        if (st === 'solved') return `<div class="qcard done"><b>${q.q}</b><p class="ans">${q.o[q.a]}</p></div>`;
+        if (!cl.length || (q.act || 1) > STORY.act(s)) return `<div class="qcard lock"><b>???</b><p>Something you haven't thought to ask yet.</p></div>`;
+        const notes = `<ul>${cl.map((c) => `<li>${STORY.byId[c].note}</li>`).join('')}</ul>`;
+        if (st === 'locked') return `<div class="qcard lock"><b>${q.q}</b><p>You need more to go on. ${cl.length} of ${q.need} clues.</p></div>`;
+        return `<div class="qcard ${st}"><b>${q.q}</b>${notes}${st === 'wait' ? '<p class="ans no">Deuce isn\'t buying it. Find one more piece, then try again.</p>' : `<div class="opts">${q.o.map((o, i) => `<button class="btn grey" data-q="${q.id}" data-i="${i}">${o}</button>`).join('')}</div>`}</div>`;
+      }).join('')}</div>`;
+    } else {
+      body = things.length ? `<div class="finds">${things.map(thingCard).join('')}</div>` : '<p>Nothing yet. Sometimes a table leaves something behind.</p>';
+    }
+    const banner = STORY.allSolved(s) ? `<p class="gold bfin">${s.end ? 'It is 12:04. Everybody made it. <button class="btn grey" id="bend">SEE THE ENDING</button>' : 'You know everything. One thing left: beat the House.'}</p>` : '';
+    showOverlay(`<h2>THE BOARD</h2><div class="tabs">${[['board', 'People'], ['qs', `Questions ${s.solved.length}/${STORY.QUESTIONS.length}${oq ? ` <u class="nb">${oq}</u>` : ''}`], ['things', `Things ${things.length}${things.some((p) => s.fresh.includes(p.id)) ? ' <u class="nb">new</u>' : ''}`]].map(([k, n]) => `<button class="tabbtn ${k === tab ? 'sel' : ''}" data-t="${k}">${n}</button>`).join('')}</div>
+      <div id="btalk"></div>${banner}${body}<div class="center"><button class="btn blue" id="bback" data-back>BACK</button></div>`, 'board', 'wide');
+    $('bback').onclick = back;
+    if ($('bend')) $('bend').onclick = () => midnightScreen(() => boardScreen(back));
+    if (tab === 'things') { s.fresh = s.fresh.filter((x) => STORY.byId[x].who !== 'found'); saveProfile(); }
+    overlay.querySelectorAll('.tabbtn').forEach((b) => b.onclick = () => boardScreen(back, b.dataset.t));
+    overlay.querySelectorAll('.bnode[data-p]').forEach((b) => b.onclick = () => personScreen(b.dataset.p, back));
+    overlay.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => {
+      const q = STORY.QUESTIONS.find((x) => x.id === b.dataset.q), right = STORY.answer(s, q.id, +b.dataset.i);
+      if (right == null) return;
+      saveProfile(); sfx(right ? 'unlock' : 'tableLose');
+      const last = right && STORY.allSolved(s);
+      if (last) { meta({ type: 'story', feat: 'board' }); TCMusic.unlock('june'); }
+      boardScreen(back, 'qs');
+      $('btalk').innerHTML = DEUCE.box(right ? [...q.yes, ...(last ? ["that's all of it. there's a new tune in MUSIC. go on. she finally gets to finish it.", 'one thing left, kid. beat the House.'] : [])] : STORY.NOPE[Math.floor(Math.random() * STORY.NOPE.length)], right ? 'happy' : 'smug', 'story');
+      DEUCE.play($('btalk')); overlay.scrollTop = 0; const m = overlay.querySelector('.modal'); if (m) m.scrollTop = 0;
+    });
+  }
+  // everything known about one person. Tap a line to hear it again
+  function personScreen(id, back) {
+    const s = STORY.state(profile), has = (p) => s.got.includes(p.id), mine = STORY.PIECES.filter((p) => p.who === id), got = mine.filter(has);
+    const ties = STORY.ties(s).filter(([a, b]) => a === id || b === id), low = (x) => (x === 'you' ? 'you' : bname(x));
+    const seen = STORY.PIECES.filter((p) => has(p) && p.who !== id && p.tie.some(([a, b]) => a === id || b === id));
+    showOverlay(`<div class="phead"><div class="bface">${bface(id)}</div><div><h2>${bname(id)}</h2><p class="dimtxt">${mine.length ? `${got.length} of ${mine.length} things told` : id === 'you' ? 'Sitting right here.' : 'Never here to ask.'}</p></div></div><div id="btalk"></div>
+      ${ties.length ? `<div class="tielist">${ties.map(([a, b, l]) => `<div><i>${bface(a)}</i><span><b>${bname(a)}</b> ${(l.includes('%') ? l : l + ' %').replace('%', `<b>${low(b)}</b>`)}</span><i>${bface(b)}</i></div>`).join('')}</div>` : ''}
+      <div class="notes">${got.map((p) => `<button class="note ${s.fresh.includes(p.id) ? 'new' : ''}" data-n="${p.id}">${p.note}</button>`).join('')}${seen.map((p) => `<div class="note other">${p.note}</div>`).join('')}${got.length < mine.length ? '<div class="note more">There is more. Keep playing.</div>' : ''}</div>
+      <div class="center"><button class="btn blue" id="bback" data-back>BACK</button></div>`, 'person', 'wide');
+    $('bback').onclick = () => boardScreen(back);
+    s.fresh = s.fresh.filter((x) => STORY.byId[x].who !== id); saveProfile();
+    overlay.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { $('btalk').innerHTML = DEUCE.box(STORY.byId[b.dataset.n].pages, 'neutral', 'story'); DEUCE.play($('btalk')); $('btalk').scrollIntoView({ block: 'nearest' }); });
+  }
+
   // ---------- the music player ----------
   const MODES = { cycle: ['PLAY ALL', 'plays the tracks in order'], shuffle: ['SHUFFLE', 'plays them in a random order'], one: ['REPEAT', 'stays on this track'] };
   // small: the strip in Settings and the pause menu. Otherwise the full screen with every track
@@ -6144,7 +6532,7 @@ void main(){
     bindPlayer();
     $('setTags').onchange = (e) => { TCMusic.set('tags', e.target.checked); document.body.classList.toggle('hidetags', !e.target.checked); };
     $('setOdds').onchange = (e) => TCMusic.set('odds', e.target.checked);
-    $('setTips').onchange = (e) => { TCMusic.set('tips', e.target.checked); if (e.target.checked) { profile.tips = { news7: true }; saveProfile(); } };
+    $('setTips').onchange = (e) => { TCMusic.set('tips', e.target.checked); if (e.target.checked) { profile.tips = { news8: true }; saveProfile(); } };
     $('setFour').onchange = (e) => { TCMusic.set('fourColor', e.target.checked); document.body.classList.toggle('fourcolor', e.target.checked); };
     document.querySelectorAll('.speedbtn').forEach((b) => b.onclick = () => {
       TCMusic.set('speed', b.dataset.s);
@@ -6163,6 +6551,7 @@ void main(){
       <div class="center">
         <button class="btn blue" id="resume" data-back>RESUME</button>
         <button class="btn grey" id="prules">GUIDE</button>
+        ${!inTut && STORY.state(profile).got.length ? '<button class="btn grey" id="pboard">THE BOARD</button>' : ''}
         ${run ? '<button class="btn grey" id="pshoe">SHOE</button>' : '<button class="btn grey" id="restart">RESTART TABLE</button>'}
         ${run ? '' : ''}${canFullscreen() ? '<button class="btn grey" id="pfs">FULL SCREEN</button>' : ''}
         <button class="btn red" id="quit">${inTut ? 'QUIT LESSON' : 'SAVE & QUIT'}</button>
@@ -6171,6 +6560,7 @@ void main(){
     bindSettings();
     $('resume').onclick = resume;
     $('prules').onclick = () => rulesScreen(pauseMenu);
+    if ($('pboard')) $('pboard').onclick = () => boardScreen(pauseMenu);
     if ($('pfs')) $('pfs').onclick = toggleFullscreen;
     if ($('pshoe')) $('pshoe').onclick = () => shoeScreen(pauseMenu);
     if ($('restart')) $('restart').onclick = () => { unpause(); if (inTut) return startTutorial(); startTable(g.edges.slice()); };
@@ -6323,6 +6713,7 @@ void main(){
   // ---------- input: keyboard + gamepad (Retroid / controllers) ----------
   // A focus ring moves between whatever can be pressed on screen (menus or the table).
   let focusEl = null, focusKey = null, usingPad = false;
+  if (STORY.allSolved(STORY.state(profile))) TCMusic.unlock('june');
   const SEL_OVERLAY = 'button:not([disabled]), .pickcard[data-id], .pickcard2, .dcard.met, .edge, .deckcard:not(.locked), .ecgrid .ec, .perk, textarea';
   const SEL_TABLE = '#controls .btn:not([disabled]), #edges .edge, .sleight:not(.empty), .musicbtn';
   function focusables() {

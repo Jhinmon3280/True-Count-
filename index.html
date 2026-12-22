@@ -744,6 +744,20 @@ body.lobby #app { visibility: hidden; }
 .recap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; max-width: 860px; margin: 4px auto; } .recap > div:last-child:empty { display: none; } .recap:has(> div:last-child:empty) { grid-template-columns: 1fr; } .recap .lab.ctr { margin-top: 0; } .recap .payout { width: 100%; }
 @media (max-width: 620px) { .recap { grid-template-columns: 1fr; } }
 @media (max-height: 500px) and (orientation: landscape) { .recap .payout { gap: 2px 16px; } .hintline { margin: 3px 0 !important; } .modal .mine { margin-top: 4px; } }
+
+/* ---------- music player ---------- */
+.player { background: #0f191d; border: 2px solid #3d555c; border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 4px 0 12px; } .player.small { padding: 8px 12px; margin-bottom: 8px; }
+.np { display: flex; align-items: center; gap: 14px; min-width: 0; text-align: left; } .npname { display: block; font-size: 24px; line-height: 1; color: var(--gold); } .npabout { font-size: 14px; color: var(--dim); } .player.small .npname { font-size: 19px; } .player.small .npabout { display: none; }
+.pbtns { display: flex; gap: 8px; flex: none; } .pbtns .btn { min-width: 48px; padding: 9px 12px; min-height: 44px; font-size: 15px; } #mmode { min-width: 92px; }
+.eq { display: flex; align-items: flex-end; gap: 3px; width: 24px; height: 24px; flex: none; } .eq u { flex: 1; height: 30%; background: var(--gold); } .eq.on u { animation: eq .9s steps(4) infinite alternate; } .eq.on u:nth-child(2) { animation-duration: .6s; } .eq.on u:nth-child(3) { animation-duration: .75s; } @keyframes eq { from { height: 20%; } to { height: 100%; } }
+.tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; } .track { display: block; text-align: left; background: #1c2629; border: 2px solid #2f4148; border-radius: 10px; padding: 9px 14px; color: #fff; font-family: var(--font); cursor: pointer; } .track b { display: block; font-size: 18px; line-height: 1.05; } .track span { font-size: 14px; color: var(--dim); } .track.sel { border-color: var(--gold); background: #2e2712; } .mvol { margin: 0; }
+#nowplay { position: fixed; z-index: 90; left: 50%; bottom: max(8px, var(--safeB)); transform: translateX(-50%); background: rgba(8,14,16,.88); color: var(--gold); font: 700 15px var(--font); padding: 5px 14px; border-radius: 8px; opacity: 0; pointer-events: none; white-space: nowrap; } #nowplay.show { animation: npshow 3.6s ease-out; } @keyframes npshow { 0% { opacity: 0; } 10%, 80% { opacity: 1; } 100% { opacity: 0; } }
+/* ---------- dealers page, dealer lines ---------- */
+.says.dealer, #dtalk .says { border-color: #ffb08a; } .says .pf .dlr { width: 100%; height: 100%; }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; text-align: left; } .dcard { display: flex; gap: 12px; background: #1c2629; border: 2px solid #2f4148; border-radius: 10px; padding: 8px; } .dcard > div:last-child { min-width: 0; } .dcard b { font-size: 18px; line-height: 1; } .dcard em { display: block; font-style: normal; font-size: 13px; color: #ff9a8e; line-height: 1.15; margin-top: 2px; } .dcard p { margin: 3px 0; font-size: 14px; line-height: 1.15; text-align: left; } .dcard span { font-size: 13px; color: var(--gold); } .dcard .bface { border-color: #3d555c; background: #1a2a24; } .dcard.met { cursor: pointer; } .dcard.met .bface { border-color: var(--gold); } .dcard.isboss.met .bface { background: #2a0f12; border-color: #ff7a6e; } .dcard:not(.met) .dlr { filter: brightness(0) opacity(.55); }
+@media (max-height: 500px) and (orientation: landscape) { .track { padding: 5px 12px; } .track b { font-size: 16px; } .track span { font-size: 12px; } .tracks { gap: 5px; margin: 5px 0; } .player { padding: 6px 12px; margin: 2px 0 6px; } .npname { font-size: 19px; } .pbtns .btn { min-height: 40px; padding: 4px 10px; } #nowplay { font-size: 13px; padding: 3px 10px; } }
+#dtalk { position: sticky; top: -2px; z-index: 3; background: #10191c; padding: 2px 0 4px; }
+@media (max-height: 500px) and (orientation: landscape) { .tracks { grid-template-columns: repeat(4, 1fr); } .track { padding: 7px 9px; min-height: 62px; } .track span { display: block; line-height: 1.1; } }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071a17">
@@ -2857,70 +2871,121 @@ body.lobby #app { visibility: hidden; }
   else root.TCMeta = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script>// TRUE COUNT — audio: two original procedural tracks + a voice bus for Deuce.
-// Everything is synthesized in Web Audio, so there's nothing to license.
+<script>// TRUE COUNT — the soundtrack, as data. Eight original pieces written for this game.
+// They share one signature figure, "the count": three steps up, then a fall. Listen for it at the top of each tune.
+//
+// bars: chord names, one or two per bar.   mel: per bar, "step note/length" on a 16-step grid (12 in the waltz).
+// bass: R root, 3 5 7 chord tones, 8 octave, a approach to the next root, - hold, . rest
+// comp: x hit, o soft, - hold             arp: digits pick chord tones, low to high
+// drums: X accent, x hit, o ghost         form: section, then layers: d drums b bass k keys p pad a arp l lead m second lead
 (function () {
   'use strict';
-  let shift = 0, bossOn = false;
-  const hz = (n) => 440 * Math.pow(2, (n + shift - 69) / 12);
-
-  // ---------- songs ----------
-  // Each bar: { b: bass notes on quarters, c: chord voicing, hits: comp hits as 8th-slot indexes }
-  // melody: [bar, slot8, midi, lengthInSlots]
   const SONGS = {
     lounge: {
-      name: 'Velvet Lounge',
-      bpm: 100, swing: 0.62, drums: 'brushes',
-      bars: [
-        { b: [38, 41, 45, 44], c: [53, 57, 60, 64] }, // Dm9
-        { b: [43, 47, 50, 37], c: [53, 59, 64] },     // G13
-        { b: [36, 40, 43, 44], c: [52, 55, 59, 62] }, // Cmaj9
-        { b: [45, 49, 52, 39], c: [55, 61, 65] },     // A7b13
-        { b: [38, 41, 45, 42], c: [53, 57, 60, 64] }, // Dm9
-        { b: [43, 47, 49, 47], c: [53, 59, 63] },     // G7#5
-        { b: [36, 40, 43, 47], c: [52, 55, 59, 62] }, // Cmaj9
-        { b: [48, 45, 43, 39], c: [52, 55, 59, 62] }, // Cmaj9 turnaround
-      ],
-      hits: [0, 3],
-      melody: [
-        [0, 0, 69, 2], [0, 3, 72, 1], [0, 4, 77, 3],
-        [1, 0, 76, 2], [1, 2, 74, 1], [1, 3, 71, 3],
-        [2, 0, 67, 3], [2, 4, 71, 2], [2, 6, 74, 2],
-        [3, 0, 73, 3], [3, 4, 77, 2], [3, 6, 76, 2],
-        [4, 0, 74, 2], [4, 2, 77, 1], [4, 3, 81, 3],
-        [5, 0, 79, 2], [5, 2, 77, 1], [5, 3, 75, 3],
-        [6, 0, 76, 6],
-        [7, 4, 67, 1], [7, 5, 69, 1], [7, 6, 72, 2],
-      ],
+      name: 'Velvet Lounge', trim: 1.38, about: 'Late-night swing for a soft chair.', bpm: 100, swing: 0.62, grid: 8, key: 0, minor: false,
+      inst: { keys: 'epiano', lead: 'vibes', lead2: 'mute', bass: 'upright', pad: 'strings' }, mix: { k: 1, b: 1, d: 1, l: 1, p: 0.5 },
+      drums: { ride: 'x...x.o.x...x.o.', snare: '....o.......o...', kick: 'o...o...o...o...' },
+      bass: ['R...5...8...a...', 'R...3...5...a...'], comp: ['x-----x---------', 'x-----x-----o---'],
+      A: { raw: [[38, 41, 45, 44, 53, 57, 60, 64], [43, 47, 50, 37, 53, 59, 64], [36, 40, 43, 44, 52, 55, 59, 62], [45, 49, 52, 39, 55, 61, 65], [38, 41, 45, 42, 53, 57, 60, 64], [43, 47, 49, 47, 53, 59, 63], [36, 40, 43, 47, 52, 55, 59, 62], [48, 45, 43, 39, 52, 55, 59, 62]],
+        bars: 'Dm9|G13|Cmaj9|A7#5|Dm9|G7#5|Cmaj9|Cmaj9', mel: '0A4/4 6C5/2 8F5/6|0E5/4 4D5/2 6B4/6|0G4/6 8B4/4 12D5/4|0C#5/6 8F5/4 12E5/4|0D5/4 4F5/2 6A5/6|0G5/4 4F5/2 6D#5/6|0E5/12|8G4/2 10A4/2 12C5/4' },
+      B: { bars: 'Fmaj9|Bb13|Em7|A7b9|Dm9|G13|Em7 A7#5|Dm9 G7#5', mel: '0C5/4 4D5/2 6E5/2 8A4/6|0G4/4 4A#4/2 8D5/6|0B4/4 4D5/2 6E5/2 8G4/6|0C#5/4 4E5/2 8A#4/2 10G4/4|0F4/2 2A4/2 4C5/2 6E5/6|0D5/4 4B4/2 6A4/2 8E5/6|0G5/4 4E5/2 8C#5/4 12F5/2|0E5/6 8D#5/2 10B4/4' },
+      form: ['A kb', 'A kbdl', 'A kbd', 'B kbdl', 'A kbdm', 'B kbdp', 'A kbdl', 'B kbdm', 'A kbdp', 'A kbl'],
     },
     lofi: {
-      name: 'Midnight Shoe',
-      bpm: 76, swing: 0.56, drums: 'lofi',
-      bars: [
-        { b: [41, null, 41, 48], c: [53, 57, 60, 64] }, // Fmaj7
-        { b: [40, null, 40, 47], c: [52, 55, 59, 62] }, // Em7
-        { b: [38, null, 38, 45], c: [50, 53, 57, 60] }, // Dm7
-        { b: [36, null, 36, 43], c: [48, 52, 55, 59] }, // Cmaj7
-      ],
-      hits: [0, 5],
-      melody: [
-        [0, 2, 72, 2], [0, 4, 69, 4],
-        [1, 1, 71, 1], [1, 2, 67, 6],
-        [2, 0, 69, 2], [2, 3, 72, 1], [2, 4, 74, 4],
-        [3, 2, 76, 2], [3, 4, 72, 4],
-      ],
+      name: 'Midnight Shoe', trim: 1.8, about: 'Dusty beat, one lamp on.', bpm: 76, swing: 0.56, grid: 8, key: 5, minor: false, crackle: 1,
+      inst: { keys: 'epiano', lead: 'vibes', lead2: 'pluck', bass: 'upright', pad: 'warm' }, mix: { k: 1, b: 1, d: 1, l: 0.95, p: 0.6 },
+      drums: { kick: 'X.....x...o.....', snare: '....x.......x...', hat: 'x.o.x.o.x.o.x.o.' }, bass: ['R.......R---5---'], comp: ['x---------x-----'],
+      A: { raw: [[41, null, 41, 48, 53, 57, 60, 64], [40, null, 40, 47, 52, 55, 59, 62], [38, null, 38, 45, 50, 53, 57, 60], [36, null, 36, 43, 48, 52, 55, 59], [41, null, 41, 48, 53, 57, 60, 64], [40, null, 40, 47, 52, 55, 59, 62], [38, null, 38, 45, 50, 53, 57, 60], [36, null, 36, 43, 48, 52, 55, 59]],
+        bars: 'Fmaj7|Em7|Dm7|Cmaj7|Fmaj7|Em7|Dm7|Cmaj7', mel: '4C5/4 8A4/8|2B4/2 4G4/12|0A4/4 6C5/2 8D5/8|4E5/4 8C5/8|4C5/4 8A4/8|2B4/2 4G4/12|0A4/4 6C5/2 8F5/8|4E5/4 8G4/8' },
+      B: { bars: 'Bbmaj9|Am7|Gm9|C13|Fmaj9|Dm9|Bbmaj9|C9sus', mel: '0D5/4 4C5/2 8A4/6|0G4/4 4E4/2 8C5/6|0A#4/4 4D5/2 6F5/2 8A4/6|0E4/4 4A4/2 8D5/6|0C5/4 4A4/2 6G4/2 8E5/8|2F5/2 4E5/2 8C5/6|0D5/6 8F4/2 10A4/4|0G4/4 6A#4/2 8C5/8' },
+      form: ['A kp', 'A kbdl', 'A kbd', 'B kbdlp', 'A kbdm', 'A kbda', 'B kbdmp', 'A kbdl', 'A kp'], arp: ['0.....2.....4...'],
+    },
+    running: {
+      name: 'Running Count', trim: 1.55, about: 'The one that struts.', bpm: 94, swing: 0.56, grid: 16, key: 4, minor: true,
+      inst: { keys: 'epiano', lead: 'mute', lead2: 'vibes', bass: 'funk', pad: 'warm', arp: 'clav' }, mix: { k: 0.8, b: 1, d: 1, l: 0.9, p: 0.5, a: 0.8 },
+      drums: { kick: 'X.....x...x..o..', snare: '....X..o.o..X...', hat: 'x.oox.oox.oox.oo' }, bass: ['R..R..8...7.5.a.', 'R..R..5.R...8.7.'], comp: ['x---......o-....', '......x---......'], arp: ['..2.4..3..2.4...', '..4.2..4..3.....'],
+      A: { bars: 'Em9|Em9|A13|A13|Em9|Em9|Cmaj9|B7alt', mel: '0E5/2 2F#5/2 4G5/3 10B4/4|6D5/2 8E5/4|0E5/2 2F#5/2 4G5/3 8F#5/2 10C#5/4|4B4/2 6C#5/2 8E5/6|0E5/2 2F#5/2 4G5/2 6A5/2 8B5/6|4A5/2 6G5/2 8F#5/2 10D5/4|0E5/4 4D5/2 6B4/2 8G4/6|0D#5/4 4C5/2 8A4/2 10G4/4' },
+      B: { bars: 'Am9|D13|Gmaj9|Cmaj9|F#m7b5|B7alt|Em9|B7#5', mel: '0C5/4 4B4/2 8E5/6|0F#5/4 4E5/2 8B4/6|0D5/4 4F#5/2 8A5/6|0G5/4 4E5/2 8D5/6|0C5/4 4E5/2 8A4/6|0D#5/4 4G5/2 8C5/6|0B4/2 2D5/2 4F#5/2 6G5/8|8D#5/2 10G5/2 12A4/4' },
+      form: ['A bd', 'A bdka', 'A bdkal', 'B bdkl', 'A bdka', 'B bdkmp', 'A bdkm', 'A bda', 'B bdklp', 'A bdkal', 'A bdk'],
+    },
+    waltz: {
+      name: 'Last Call', trim: 0.95, about: 'Chairs on tables. One more dance.', bpm: 126, swing: 0.6, grid: 8, steps: 12, key: 0, minor: true,
+      inst: { keys: 'piano', lead: 'vibes', lead2: 'mute', bass: 'upright', pad: 'strings' }, mix: { k: 0.9, b: 1, d: 0.9, l: 1, p: 0.55 },
+      drums: { ride: 'x...x.o.x...', snare: '....o...o...', kick: 'o...........' }, bass: ['R-------5---', 'R---3---a---'], comp: ['....x---x---', '....x-----o-'],
+      A: { bars: 'Cm9|F13|Bbmaj9|Ebmaj9|Am7b5|D7b9|Gm9|G7alt', mel: '0G4/4 4A#4/4 8D5/4|0D5/8 8C5/4|0F4/4 4A4/4 8C5/4|0D5/6 6A#4/2 8G4/4|0D#5/4 4C5/4 8A4/4|0F#4/4 4A4/4 8C5/4|0A#4/8 8A4/4|0G#4/4 4B4/4 8F5/4' },
+      B: { bars: 'Fm9|Bb13|Ebmaj9|Abmaj9|Dm7b5|G7b9|Cm9|G7#5', mel: '0G#4/4 4C5/4 8G5/4|0G5/8 8F5/4|0D5/4 4F5/4 8A#4/4|0C5/8 8A#4/4|0G#4/4 4C5/4 8F5/4|0D5/4 4B4/4 8G#4/4|0G4/12|0D#5/4 4B4/4 8F4/4' },
+      form: ['A k', 'A kbdl', 'B kbdl', 'A kbd', 'B kbdmp', 'A kbdm', 'A kbdp', 'B kbdl', 'A kbdlp', 'B kbdp', 'A kbdl', 'A kl'],
+    },
+    neon: {
+      name: 'Neon Dice', trim: 1.75, about: 'Signs humming on a wet street.', bpm: 88, swing: 0.5, grid: 16, key: 6, minor: true,
+      inst: { keys: 'warmkeys', lead: 'glass', lead2: 'mute', bass: 'sub', pad: 'warm', arp: 'synth' }, mix: { k: 0.6, b: 1, d: 0.8, l: 0.9, p: 1, a: 0.8 },
+      drums: { kick: 'X.........x.....', snare: '........x.......', hat: '..o...x...o...x.', shaker: 'o.o.o.o.o.o.o.o.' }, bass: ['R-----------R-5-', 'R---------------'], comp: ['x---------------'], arp: ['0.2.3.4.3.2.4.3.', '0.3.2.4.3.4.2.3.'],
+      A: { bars: 'F#m9|F#m9|Dmaj9|Dmaj9|Bm9|Bm9|Amaj9|E9sus', mel: '0C#5/6 6E5/2 8G#5/8|4F#5/4 8C#5/8|0C#5/6 6E5/2 8F#5/8|4E5/4 8A4/8|0D5/6 6E5/2 8F#5/8|4E5/4 8C#5/8|0B4/6 6C#5/2 8E5/8|4F#5/4 8D5/8' },
+      B: { bars: 'Dmaj9|C#m7|Bm9|Amaj9|Dmaj9|C#m7|G#m7b5|C#7b9', mel: '0F#5/8 8E5/8|0G#5/8 8E5/8|0F#5/8 8D5/8|0E5/12|0F#5/8 8A5/8|0G#5/8 8B4/8|0D5/8 8F#5/8|0F5/8 8D5/8' },
+      form: ['A pa', 'A pab', 'A pabdl', 'B pbdk', 'A pabd', 'B pabdl', 'A pabdm', 'B pbkl', 'A pabdl', 'A pa'],
+    },
+    slots: {
+      name: 'Penny Slots', trim: 1.25, about: 'Vintage carpet, small umbrella in the glass.', bpm: 122, swing: 0.5, grid: 16, key: 3, minor: false,
+      inst: { keys: 'organ', lead: 'pluck', lead2: 'vibes', bass: 'upright', pad: 'strings' }, mix: { k: 0.85, b: 0.85, d: 0.9, l: 1.25, p: 0.45 },
+      drums: { rim: 'x..x..x...x..x..', shaker: 'x.o.x.o.x.o.x.o.', kick: 'x.....o.x.....o.' }, bass: ['R-----5-R-----5-', 'R-----5-8---a---'], comp: ['x--.x--.o-.x--..', '..x--.x---..x--.'],
+      A: { bars: 'Ebmaj9|Cm9|Fm9|Bb13|Gm7|C7b9|Fm9|Bb7#5', mel: '0G4/4 4A#4/2 6D5/6|0C5/2 2D5/2 4D#5/2 6G5/6|0D#5/4 4C5/2 6G#4/6|0G4/4 4C5/2 6D5/6|0A#4/4 4D5/2 6F5/6|0E5/4 4C#5/2 6A#4/6|0G#4/4 4C5/2 6D#5/6|0D5/4 4F#5/2 6G#4/6' },
+      B: { bars: 'Abmaj9|Db13|Gm7|C7b9|Fm9|Bb13|Ebmaj9|Bb7#5', mel: '0C5/6 6D#5/2 8G5/6|0F5/6 6D#5/2 8A#4/6|0D5/6 6F5/2 8G4/6|0A#4/4 4C#5/2 8E5/6|0D#5/6 6C5/2 8G4/6|0D5/4 4C5/2 8G4/6|0A#4/2 2D5/2 4F5/2 6G5/8|8F#4/2 10G#4/2 12D5/4' },
+      form: ['A kbd', 'A kbdl', 'B kbdl', 'A kbd', 'B kbdmp', 'A kbdm', 'A kbdp', 'B kbdl', 'A kbdl', 'B kbd', 'A kbdlp', 'A kb'],
+    },
+    smoke: {
+      name: 'Smoke Rings', trim: 1.75, about: 'Barely there. Good for thinking.', bpm: 64, swing: 0.56, grid: 8, key: 1, minor: false,
+      inst: { keys: 'epiano', lead: 'piano', lead2: 'glass', bass: 'sub', pad: 'warm', arp: 'glass' }, mix: { k: 0.7, b: 0.9, d: 0.7, l: 1, p: 1, a: 0.5 },
+      drums: { snare: '....o.......o...', ride: 'o.......o.....o.', kick: 'o...............' }, bass: ['R-----------5---', 'R---------------'], comp: ['x---------------', 'x---------o-----'], arp: ['0.....3...4.....'],
+      A: { bars: 'Dbmaj9|Dbmaj9|Bbm9|Bbm9|Gbmaj9|Gbmaj9|Ebm9|Ab9sus', mel: '0F5/4 4D#5/2 6C5/8||0C5/4 4C#5/2 6F5/8||0C#5/4 4F5/2 6G#5/8|8F5/4 12C#5/4|0F5/4 4D#5/2 6A#4/8|8C#5/4 12D#5/4' },
+      B: { bars: 'Gbmaj9|Fm7|Ebm9|Dbmaj9|Gbmaj9|Cm7b5|F7b9|Bbm9', mel: '0A#4/8 8C#5/8|0C5/8 8G#4/8|0F#4/4 4A#4/4 8F5/8|0D#5/12|0C#5/8 8F5/8|0D#5/8 8A#4/8|0C5/8 8A4/8|0A#4/4 4C5/4 8C#5/8' },
+      form: ['A p', 'A pkbl', 'B pkbdl', 'A pkbd', 'B pkbdm', 'A pkba', 'A pkbdl', 'A p'],
+    },
+    hard8: {
+      name: 'Hard Eight', trim: 1.15, about: 'A minor blues with its sleeves rolled up.', bpm: 104, swing: 0.64, grid: 8, key: 7, minor: true,
+      inst: { keys: 'organ', lead: 'mute', lead2: 'epiano', bass: 'upright', pad: 'strings' }, mix: { k: 0.95, b: 0.9, d: 1, l: 1.1, p: 0.4 },
+      drums: { ride: 'x...x.x.x...x.x.', snare: '....x...o...x.o.', kick: 'x.....o.x.......' }, bass: ['R...3...5...a...', 'R...5...8...a...', 'R...8...7...5...'], comp: ['......x---....x-', 'x-....x-........', '..x---......x---'],
+      A: { bars: 'Gm9|C9|Gm9|Gm9|Cm9|Cm9|Gm9|Gm9|Eb9|D7alt|Gm9|D7alt', mel: '0G4/2 2A4/2 4A#4/3 8D5/4|2E5/2 4D5/2 6A#4/6|0G4/2 2A4/2 4A#4/3 8F5/4|4D5/2 6A#4/2 8G4/6|0G4/2 2A#4/2 4C5/3 8D#5/4|2D5/2 4C5/2 6G4/6|0G4/2 2A4/2 4A#4/3 8D5/4|4F5/2 6D5/2 8A#4/6|0C#5/4 4A#4/2 6G4/6|0C5/4 4A#4/2 6F#4/6|0G4/8|8F#4/2 10A#4/2 12C5/4' },
+      B: { bars: 'Cm9|F13|Bbmaj9|Ebmaj9|Am7b5|D7b9|Gm9|D7alt', mel: '0D#5/6 6D5/2 8G4/6|0A4/4 4C5/2 8D5/6|0D5/6 6C5/2 8A4/6|0G4/4 4A#4/2 8F5/6|0D#5/6 6C5/2 8G4/6|0F#4/4 4A4/2 8D#5/6|0D5/4 4A#4/2 6A4/8|0F#4/4 8A#4/2 10C5/4' },
+      form: ['A bd', 'A kbdl', 'B kbdl', 'A kbd', 'A kbdm', 'B kbdp', 'A kbdl', 'A kbd'],
     },
   };
+  // A dealer's color: one quiet extra voice over whatever is playing. It uses the current chord, so it always fits.
+  // pat: digits pick chord tones, t/k are ticks and thuds, . is silence. every: plays on 1 bar in N.
+  const COLORS = {
+    mabel: { inst: 'organ', pat: '4-----3-----....', vol: 0.5, oct: 0, every: 2 }, otis: { inst: 'upright', pat: '....0.2.....4.3.', vol: 0.5, oct: 0, every: 2 },
+    vera: { inst: 'mute', pat: '..........4-3---', vol: 0.55, oct: 0, every: 3 }, ziggy: { inst: 'synth', pat: '0.4..2.44...3.1.', vol: 0.5, oct: 1, every: 2, jitter: 1 },
+    nan: { inst: 'musicbox', pat: '4...3...2...3...', vol: 0.45, oct: 1, every: 3 }, hugo: { inst: 'piano', pat: '0.1.2.3.4-......', vol: 0.45, oct: 1, every: 3 },
+    pitBoss: { inst: 'mute', pat: '......3-......4-', vol: 0.6, oct: -1, every: 2 }, machine: { inst: 'synth', pat: '0.0.4.0.0.3.0.4.', vol: 0.45, oct: 0, every: 1 },
+    taxman: { inst: 'tick', pat: 't.tt.tt.t.t.tt.4', vol: 0.5, oct: 2, every: 1 }, collector: { inst: 'theremin', pat: '2-------3-------', vol: 0.5, oct: 1, every: 2 },
+    coldDeck: { inst: 'glass', pat: '4.......1.....3.', vol: 0.6, oct: 1, every: 1 }, clock: { inst: 'tick', pat: 't...k...t...k...', vol: 0.8, oct: 1, every: 1 },
+    gambit: { inst: 'harpsi', pat: '0.2.4.2.3.2.4.2.', vol: 0.45, oct: 0, every: 2 }, soft17: { inst: 'musicbox', pat: '2.3.4...4.3.2...', vol: 0.45, oct: 1, every: 2 },
+    wall: { inst: 'thud', pat: 'k.......k.k.....', vol: 0.9, oct: 0, every: 1 }, hook: { inst: 'accordion', pat: '..3-..4-..3-..2-', vol: 0.5, oct: 0, every: 2 },
+    needle: { inst: 'pizz', pat: '4...4...4.......', vol: 0.65, oct: 1, every: 1 }, flint: { inst: 'pluck', pat: '0..2..0...3.2...', vol: 0.55, oct: -1, every: 2 },
+    mirror: { inst: 'glass', pat: '4.3.2.1.0.......', vol: 0.55, oct: 1, every: 2, reverse: 1 }, velvetRope: { inst: 'snap', pat: '....t.......t...', vol: 0.8, oct: 0, every: 1 },
+    house: { inst: 'brass', pat: '0-------........', vol: 0.6, oct: -1, every: 2 },
+  };
+  const api = { SONGS, COLORS };
+  if (typeof module !== 'undefined') module.exports = api; else window.TCSongs = api;
+})();
+</script>
+<script>// TRUE COUNT — audio: the band, the mixer, the playlist and everyone's voices.
+// Everything is synthesized live from the scores in songs.js, so there is nothing to license and almost nothing to download.
+(function () {
+  'use strict';
+  const { SONGS, COLORS } = window.TCSongs;
+  const IDS = Object.keys(SONGS);
+  const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
   // ---------- settings ----------
-  const DEFAULTS = { music: 0.35, voice: 0.8, sfx: 0.6, track: 'lounge', quips: true, tags: true, shake: true, rumble: true, reduceMotion: false, speed: 'normal' };
+  const DEFAULTS = { music: 0.35, voice: 0.8, sfx: 0.6, track: 'lounge', playMode: 'cycle', talk: 'full', adaptive: true, quips: true, tags: true, shake: true, rumble: true, reduceMotion: false, speed: 'normal' };
   let settings = { ...DEFAULTS };
-  try { Object.assign(settings, JSON.parse(localStorage.getItem('tc-settings') || '{}')); } catch (e) {}
+  try { const saved = JSON.parse(localStorage.getItem('tc-settings') || '{}'); Object.assign(settings, saved); if (saved.quips === false && !saved.talk) settings.talk = 'off'; } catch (e) {}
   if (!SONGS[settings.track]) settings.track = DEFAULTS.track;
+  if (!['cycle', 'shuffle', 'one'].includes(settings.playMode)) settings.playMode = 'cycle';
   function saveSettings() { try { localStorage.setItem('tc-settings', JSON.stringify(settings)); } catch (e) {} }
 
   let ctx, out, musicBus, voiceBus, sfxBus, noiseBuf, mFilter, verbIn;
-  let timer = null, slot = 0, nextTime = 0, heat = 0, playing = false, ducked = false, loop = 0;
+  let timer = null, playing = false, ducked = false;
 
   // iPhone: Web Audio is muted by the ringer switch unless the page's audio session is "playback".
   // Safari 16.4+ has navigator.audioSession; older iOS needs a looping silent <audio> element.
@@ -2946,221 +3011,286 @@ body.lobby #app { visibility: hidden; }
   function init() {
     if (ctx) return;
     iosUnmute();
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    build(new (window.AudioContext || window.webkitAudioContext)());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend(); else ctx.resume(); });
+  }
+  // the mixer. Works on a live context or an offline one (tools/render.py uses that to export the tracks)
+  let organWave = null;
+  function build(c) {
+    ctx = c; organWave = null;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14; comp.ratio.value = 4;
     out = ctx.createGain(); out.gain.value = 0.9;
     out.connect(comp).connect(ctx.destination);
-
     musicBus = ctx.createGain(); musicBus.gain.value = 0;
-    mFilter = ctx.createBiquadFilter(); mFilter.type = 'lowpass'; mFilter.frequency.value = 3200;
-    musicBus.connect(mFilter).connect(out);
-    voiceBus = ctx.createGain(); voiceBus.gain.value = settings.voice;
-    voiceBus.connect(out);
-    sfxBus = ctx.createGain(); sfxBus.gain.value = settings.sfx;
-    sfxBus.connect(out);
-
-    // small room: two filtered feedback delays
-    verbIn = ctx.createGain(); verbIn.gain.value = 0.22;
-    for (const [time, fbv] of [[0.067, 0.42], [0.113, 0.38]]) {
-      const d = ctx.createDelay(); d.delayTime.value = time;
-      const fb = ctx.createGain(); fb.gain.value = fbv;
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
-      verbIn.connect(d); d.connect(lp).connect(fb).connect(d); lp.connect(musicBus);
-    }
-
+    mFilter = ctx.createBiquadFilter(); mFilter.type = 'lowpass'; mFilter.frequency.value = 8500;
+    // warm, but clear enough for a phone speaker: a little less sub, a little more air
+    const shelf = (type, f, db) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.gain.value = db; if (type === 'peaking') b.Q.value = 0.6; return b; };
+    musicBus.connect(shelf('lowshelf', 150, -5.5)).connect(shelf('peaking', 1100, 3)).connect(shelf('highshelf', 3200, 6)).connect(mFilter).connect(out);
+    voiceBus = ctx.createGain(); voiceBus.gain.value = settings.voice; voiceBus.connect(out);
+    sfxBus = ctx.createGain(); sfxBus.gain.value = settings.sfx; sfxBus.connect(out);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const nd = noiseBuf.getChannelData(0);
     for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-
-    document.addEventListener('visibilitychange', () => {
-      if (!ctx) return;
-      if (document.hidden) ctx.suspend(); else ctx.resume();
-    });
+    // one shared room: 1.5 s of soft, darkening stereo decay
+    const len = Math.floor(ctx.sampleRate * 1.5), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let lp = 0; for (let i = 0; i < len; i++) { const t = i / len; lp += (Math.random() * 2 - 1 - lp) * (0.5 - 0.38 * t); d[i] = lp * Math.pow(1 - t, 2.6); } }
+    verbIn = ctx.createGain(); verbIn.gain.value = 0.32;
+    const conv = ctx.createConvolver(); conv.buffer = ir;
+    verbIn.connect(conv).connect(musicBus);
   }
 
   // ---------- instruments ----------
-  // Rhodes-style electric piano: 2-operator FM with a fast-decaying modulation index.
-  function epiano(n, t, dur, vel, dest = musicBus) {
-    const f = hz(n);
-    const car = ctx.createOscillator(), mod = ctx.createOscillator(), mGain = ctx.createGain(), amp = ctx.createGain();
-    car.frequency.value = f; mod.frequency.value = f;
-    mGain.gain.setValueAtTime(f * 1.6, t);
-    mGain.gain.exponentialRampToValueAtTime(f * 0.15, t + 0.35);
-    mod.connect(mGain).connect(car.frequency);
-    const v = vel * 0.16;
-    amp.gain.setValueAtTime(0.0001, t);
-    amp.gain.linearRampToValueAtTime(v, t + 0.006);
-    amp.gain.exponentialRampToValueAtTime(v * 0.35, t + 0.5);
-    amp.gain.setTargetAtTime(0.0001, t + dur, 0.12);
-    car.connect(amp); amp.connect(dest); amp.connect(verbIn);
-    car.start(t); mod.start(t); car.stop(t + dur + 0.8); mod.stop(t + dur + 0.8);
+  // Each plays midi note n at time t for dur seconds into bus d, with a little sent to the room.
+  const env = (g, t, a, v, dec, sus, rel, dur) => { g.setValueAtTime(0.0001, t); g.linearRampToValueAtTime(v, t + a); g.exponentialRampToValueAtTime(Math.max(0.0002, v * sus), t + a + dec); g.setTargetAtTime(0.0001, t + Math.max(dur, a + dec * 0.5), rel); };
+  function osc(type, f, t, end, dest, det = 0) { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = det; o.connect(dest); o.start(t); o.stop(end); return o; }
+  const amp = (d, wet = 0) => { const a = ctx.createGain(); a.connect(d); if (wet) { if (wet === 1) a.connect(verbIn); else { const w = ctx.createGain(); w.gain.value = wet; a.connect(w).connect(verbIn); } } return a; };
+  const lpf = (f, q, dest) => { const b = ctx.createBiquadFilter(); b.type = 'lowpass'; b.frequency.value = f; b.Q.value = q; b.connect(dest); return b; };
+  // two-operator bell/keys: ratio and index shape the tone
+  function fm(n, t, dur, v, d, { ratio = 1, idx = 1.6, idx2 = 0.15, a = 0.006, dec = 0.5, sus = 0.35, rel = 0.12, wet = 1, brite = 0.35 }) {
+    const f = midi(n), g = amp(d, wet), mg = ctx.createGain(), end = t + dur + rel * 7;
+    env(g.gain, t, a, v, dec, sus, rel, dur);
+    mg.gain.setValueAtTime(f * idx, t); mg.gain.exponentialRampToValueAtTime(Math.max(0.01, f * idx2), t + brite);
+    const car = osc('sine', f, t, end, g); osc('sine', f * ratio, t, end, mg); mg.connect(car.frequency);
   }
-
-  // Vibraphone-ish lead: sine + soft tremolo.
-  function vibes(n, t, dur, vel) {
-    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), amp = ctx.createGain(), trem = ctx.createOscillator(), tg = ctx.createGain();
-    o.frequency.value = hz(n); o2.frequency.value = hz(n) * 4; o2.type = 'sine';
-    const o2g = ctx.createGain(); o2g.gain.setValueAtTime(0.18, t); o2g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
-    trem.frequency.value = 5.2; tg.gain.value = 0.25;
-    const v = vel * 0.13;
-    amp.gain.setValueAtTime(0.0001, t);
-    amp.gain.linearRampToValueAtTime(v, t + 0.005);
-    amp.gain.exponentialRampToValueAtTime(v * 0.5, t + 0.3);
-    amp.gain.setTargetAtTime(0.0001, t + dur, 0.18);
-    trem.connect(tg).connect(amp.gain);
-    o.connect(amp); o2.connect(o2g).connect(amp);
-    amp.connect(musicBus); amp.connect(verbIn);
-    for (const x of [o, o2, trem]) { x.start(t); x.stop(t + dur + 1); }
-  }
-
-  function bass(n, t, dur, vel = 1) {
-    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), amp = ctx.createGain(), lp = ctx.createBiquadFilter();
-    o.type = 'sine'; o.frequency.value = hz(n);
-    o2.type = 'triangle'; o2.frequency.value = hz(n);
-    lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(260, t + 0.2);
-    const v = 0.32 * vel;
-    amp.gain.setValueAtTime(0.0001, t);
-    amp.gain.linearRampToValueAtTime(v, t + 0.012);
-    amp.gain.exponentialRampToValueAtTime(v * 0.45, t + 0.25);
-    amp.gain.setTargetAtTime(0.0001, t + dur * 0.9, 0.05);
-    o.connect(lp); o2.connect(lp); lp.connect(amp).connect(musicBus);
-    for (const x of [o, o2]) { x.start(t); x.stop(t + dur + 0.4); }
-  }
-
-  function noise(t, dur, type, freq, vol, attack = 0.002) {
+  const vibrato = (o, t, end, rate, depth, delay = 0.18) => { const l = ctx.createOscillator(), g = ctx.createGain(); l.frequency.value = rate; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(depth, t + delay); l.connect(g).connect(o.detune); l.start(t); l.stop(end); };
+  const I = {
+    epiano: (n, t, dur, v, d) => fm(n, t, dur, v * 0.16, d, {}),
+    warmkeys: (n, t, dur, v, d) => fm(n, t, dur, v * 0.13, d, { idx: 0.7, a: 0.03, dec: 1, sus: 0.5, rel: 0.3 }),
+    piano: (n, t, dur, v, d) => { const f = midi(n), end = t + dur + 1.2, g = amp(d, 1), lp = lpf(Math.min(6000, f * 7), 0.4, g); env(g.gain, t, 0.004, v * 0.2, 0.7, 0.22, 0.16, dur); lp.frequency.exponentialRampToValueAtTime(Math.max(300, f * 2.2), t + 0.6); osc('triangle', f, t, end, lp); osc('triangle', f, t, end, lp, 5); const h = ctx.createGain(); h.gain.value = 0.16; h.connect(lp); osc('sawtooth', f, t, end, h, -3); },
+    vibes: (n, t, dur, v, d) => { const f = midi(n), end = t + dur + 1.2, g = amp(d, 1); env(g.gain, t, 0.005, v * 0.13, 0.35, 0.5, 0.2, dur); osc('sine', f, t, end, g); const h = ctx.createGain(); h.gain.setValueAtTime(0.18, t); h.gain.exponentialRampToValueAtTime(0.001, t + 0.15); h.connect(g); osc('sine', f * 4, t, t + 0.2, h); const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 5.2; lg.gain.value = v * 0.025; l.connect(lg).connect(g.gain); l.start(t); l.stop(end); },
+    mute: (n, t, dur, v, d) => { const f = midi(n), end = t + dur + 0.5, g = amp(d, 0.8), bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = Math.min(2400, 700 + f); bp.Q.value = 0.9; bp.connect(g); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * 0.17, t + 0.05); g.gain.setTargetAtTime(v * 0.12, t + 0.08, 0.15); g.gain.setTargetAtTime(0.0001, t + dur * 0.92, 0.06); const o = osc('sawtooth', f, t, end, bp); o.frequency.setValueAtTime(f * 0.965, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.07); vibrato(o, t, end, 5.1, 14, Math.min(0.5, dur)); },
+    organ: (n, t, dur, v, d) => { const g = amp(d, 0.6), o = ctx.createOscillator(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * 0.085, t + 0.012); g.gain.setTargetAtTime(0.0001, t + dur, 0.035); o.setPeriodicWave(organWave || (organWave = ctx.createPeriodicWave(new Float32Array(9), new Float32Array([0, 1, 0.5, 0.3, 0.12, 0, 0.1, 0, 0.06]), { disableNormalization: true }))); o.frequency.value = midi(n); o.connect(g); o.start(t); o.stop(t + dur + 0.25); },
+    accordion: (n, t, dur, v, d) => { const f = midi(n), end = t + dur + 0.2, g = amp(d, 0.5), lp = lpf(1500, 0.5, g); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * 0.05, t + 0.05); g.gain.setTargetAtTime(0.0001, t + dur, 0.05); osc('square', f, t, end, lp); osc('sawtooth', f, t, end, lp, 11); },
+    pluck: (n, t, dur, v, d) => { const f = midi(n), g = amp(d, 0.7), lp = lpf(f * 9, 0.6, g), end = t + 1.1; env(g.gain, t, 0.003, v * 0.2, 0.28, 0.12, 0.14, Math.min(dur, 0.6)); lp.frequency.exponentialRampToValueAtTime(f * 1.6, t + 0.3); osc('triangle', f, t, end, lp); const h = ctx.createGain(); h.gain.value = 0.25; h.connect(lp); osc('sawtooth', f, t, end, h, 4); },
+    pizz: (n, t, dur, v, d) => { const g = amp(d, 0.6); env(g.gain, t, 0.002, v * 0.16, 0.09, 0.03, 0.04, 0.08); osc('triangle', midi(n), t, t + 0.4, lpf(2600, 0.5, g)); },
+    harpsi: (n, t, dur, v, d) => { const f = midi(n), g = amp(d, 0.5); env(g.gain, t, 0.002, v * 0.05, 0.35, 0.1, 0.05, 0.3); osc('sawtooth', f, t, t + 0.8, g); osc('square', f * 2, t, t + 0.8, g, 3); },
+    clav: (n, t, dur, v, d) => { const g = amp(d, 0.3), bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.2; bp.frequency.setValueAtTime(2200, t); bp.frequency.exponentialRampToValueAtTime(700, t + 0.14); bp.connect(g); env(g.gain, t, 0.002, v * 0.17, 0.1, 0.08, 0.03, 0.1); osc('square', midi(n), t, t + 0.4, bp); },
+    synth: (n, t, dur, v, d) => { const f = midi(n), g = amp(d, 0.9), lp = lpf(2400, 3, g); lp.frequency.setValueAtTime(2400, t); lp.frequency.exponentialRampToValueAtTime(500, t + 0.22); env(g.gain, t, 0.004, v * 0.075, 0.2, 0.15, 0.07, 0.14); osc('sawtooth', f, t, t + 0.7, lp); osc('square', f, t, t + 0.7, lp, 8); },
+    glass: (n, t, dur, v, d) => fm(n, t, dur, v * 0.09, d, { ratio: 3.5, idx: 0.9, idx2: 0.02, a: 0.004, dec: 0.9, sus: 0.2, rel: 0.4, brite: 0.6 }),
+    musicbox: (n, t, dur, v, d) => fm(n + 12, t, 0.3, v * 0.07, d, { ratio: 5, idx: 0.6, idx2: 0.01, a: 0.002, dec: 0.45, sus: 0.08, rel: 0.2, brite: 0.12 }),
+    theremin: (n, t, dur, v, d) => { const f = midi(n), end = t + dur + 0.6, g = amp(d, 1); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * 0.05, t + 0.25); g.gain.setTargetAtTime(0.0001, t + dur, 0.12); const o = osc('sine', f, t, end, g); o.frequency.setValueAtTime(f * 0.9, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.3); vibrato(o, t, end, 6, 28, 0.4); },
+    brass: (n, t, dur, v, d) => { const f = midi(n), end = t + dur + 0.6, g = amp(d, 1), lp = lpf(300, 0.8, g); lp.frequency.linearRampToValueAtTime(900, t + 0.3); lp.frequency.linearRampToValueAtTime(350, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * 0.13, t + 0.18); g.gain.setTargetAtTime(0.0001, t + dur * 0.8, 0.2); osc('sawtooth', f, t, end, lp); osc('sawtooth', f, t, end, lp, 9); },
+    strings: (n, t, dur, v, d) => pad(n, t, dur, v * 0.028, d, 1500, 0.35), warm: (n, t, dur, v, d) => pad(n, t, dur, v * 0.034, d, 850, 0.6),
+    upright: (n, t, dur, v, d) => { const f = midi(n), g = amp(d), lp = lpf(900, 0.7, g), end = t + dur + 0.4; lp.frequency.setValueAtTime(950, t); lp.frequency.exponentialRampToValueAtTime(250, t + 0.2); env(g.gain, t, 0.011, v * 0.25, 0.24, 0.45, 0.05, dur * 0.9); osc('sine', f, t, end, lp); osc('triangle', f, t, end, lp); const h = ctx.createGain(); h.gain.value = 0.3; h.connect(lp); osc('triangle', f * 2, t, end, h); noise(t, 0.02, 'bandpass', 1400, v * 0.03, d); },
+    funk: (n, t, dur, v, d) => { const f = midi(n), g = amp(d), lp = lpf(1500, 5, g), end = t + dur + 0.3; lp.frequency.setValueAtTime(f * 12, t); lp.frequency.exponentialRampToValueAtTime(f * 2.6, t + 0.12); env(g.gain, t, 0.006, v * 0.2, 0.2, 0.5, 0.03, dur * 0.8); osc('sawtooth', f, t, end, lp); osc('sine', f, t, end, g); },
+    sub: (n, t, dur, v, d) => { const f = midi(n), g = amp(d), end = t + dur + 0.5; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * 0.3, t + 0.03); g.gain.setTargetAtTime(v * 0.2, t + 0.1, 0.4); g.gain.setTargetAtTime(0.0001, t + dur * 0.92, 0.09); osc('sine', f, t, end, g); const h = ctx.createGain(); h.gain.value = 0.22; h.connect(g); osc('triangle', f * 2, t, end, h); },
+    tick: (n, t, dur, v, d) => { const g = amp(d, 0.4); env(g.gain, t, 0.001, v * 0.1, 0.03, 0.02, 0.01, 0.02); osc('square', 1900, t, t + 0.1, lpf(5000, 1, g)); },
+  };
+  function pad(n, t, dur, v, d, cut, a) { const f = midi(n), end = t + dur + 1.4, g = amp(d, 0.7), lp = lpf(cut, 0.3, g); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.setTargetAtTime(0.0001, t + dur, 0.35); osc('sawtooth', f, t, end, lp, -7); osc('sawtooth', f, t, end, lp, 7); }
+  function noise(t, dur, type, freq, vol, d, attack = 0.002) {
     const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = noiseBuf; s.playbackRate.value = 0.9 + Math.random() * 0.2;
-    f.type = type; f.frequency.value = freq;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(vol, t + attack);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(f).connect(g).connect(musicBus);
-    s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
+    s.buffer = noiseBuf; s.playbackRate.value = 0.9 + Math.random() * 0.2; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f).connect(g).connect(d); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
+  }
+  const drum = (f1, f2, dur) => (t, v, d) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur * 0.5); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(d); o.start(t); o.stop(t + dur + 0.05); };
+  const kick = drum(98, 45, 0.3), tom = drum(130, 62, 0.42), wood = drum(1100, 820, 0.05);
+  const DR = {
+    kick: (t, v, d, S) => kick(t, v * (S.drums.ride && S.id !== 'hard8' ? 0.13 : 0.4), d), snare: (t, v, d, S) => (S.drums.ride ? noise(t, 0.26, 'bandpass', 2500, v * 0.075, d, 0.018) : noise(t, 0.18, 'bandpass', 1800, v * 0.17, d)),
+    hat: (t, v, d) => noise(t, 0.05, 'highpass', 8000, v * 0.07, d), ride: (t, v, d) => noise(t, 0.45, 'highpass', 6500, v * 0.075, d), shaker: (t, v, d) => noise(t, 0.07, 'highpass', 5200, v * 0.05, d, 0.02), rim: (t, v, d) => { wood(t, v * 0.12, d); noise(t, 0.03, 'bandpass', 2600, v * 0.06, d); },
+  };
+
+  // ---------- harmony ----------
+  const PCS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const pcOf = (s) => (PCS[s[0]] + (s[1] === '#' ? 1 : s[1] === 'b' ? 11 : 0)) % 12;
+  // color: the four notes the keys play; tones: root, 3rd, 5th, 7th for the bass
+  const Q = { maj9: [[4, 7, 11, 2], [0, 4, 7, 11]], maj7: [[4, 7, 11, 0], [0, 4, 7, 11]], m9: [[3, 7, 10, 2], [0, 3, 7, 10]], m7: [[3, 7, 10, 0], [0, 3, 7, 10]], 13: [[4, 10, 2, 9], [0, 4, 7, 10]], 9: [[4, 10, 2, 7], [0, 4, 7, 10]], '7b9': [[4, 10, 1, 7], [0, 4, 7, 10]], '7#5': [[4, 10, 8, 2], [0, 4, 8, 10]], '7alt': [[4, 10, 3, 8], [0, 4, 8, 10]], m7b5: [[3, 6, 10, 0], [0, 3, 6, 10]], '9sus': [[5, 10, 2, 7], [0, 5, 7, 10]] };
+  const chordOf = (name) => { const m = name.match(/^([A-G][#b]?)(.*)$/); return { root: pcOf(m[1]), color: Q[m[2]][0], tones: Q[m[2]][1] }; };
+  const nth = (v, i) => v[i % v.length] + 12 * Math.floor(i / v.length);
+  const near = (pc, at) => { let n = at - ((((at - pc) % 12) + 12) % 12); if (at - n > 6) n += 12; return n; };
+  // place each chord close to the last one, so the keys move by steps instead of jumping
+  function voice(ch, prev) {
+    const c = ch.color.map((x) => (ch.root + x) % 12);
+    let v = prev ? c.map((pc) => { let best = null; for (const p of prev) { const n = near(pc, p); if (best == null || Math.abs(n - p) < Math.abs(best[0] - best[1])) best = [n, p]; } return best[0]; }) : c.map((pc) => near(pc, 59));
+    v = v.map((n) => (n < 50 ? n + 12 : n > 69 ? n - 12 : n)).sort((a, b) => a - b);
+    for (let i = 1; i < v.length; i++) if (v[i] === v[i - 1]) v[i] += 12;
+    return v.sort((a, b) => a - b);
+  }
+  // unroll a song's form into a list of bars
+  const cache = {};
+  function score(id) {
+    if (cache[id]) return cache[id];
+    const S = SONGS[id], bars = []; S.id = id;
+    for (const f of S.form) {
+      const [k, layers] = f.split(' '), sec = S[k], ch = sec.bars.split('|'), mel = sec.mel.split('|');
+      ch.forEach((c, i) => bars.push({ i, layers, chords: c.split(' ').map(chordOf), raw: sec.raw && sec.raw[i], mel: mel[i].split(' ').filter(Boolean).map((t) => { const m = t.match(/^(\d+)([A-G]#?)(\d)\/(\d+)$/); return [+m[1], pcOf(m[2]) + 12 * (+m[3] + 1), +m[4]]; }) }));
+    }
+    bars.forEach((b, i) => { b.next = bars[(i + 1) % bars.length].chords[0].root; });
+    return (cache[id] = bars);
   }
 
-  function kick(t, vol) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.15);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
-    o.connect(g).connect(musicBus); o.start(t); o.stop(t + 0.35);
+  // ---------- what the game is doing, for the band to react to ----------
+  const mood = { tc: 0, boss: false, dealer: null, final: false, ante: 1 };
+
+  // ---------- a deck: one playing song with its own faders ----------
+  let decks = [], now = null;
+  function newDeck(id, t, fade) {
+    const S = SONGS[id], gain = ctx.createGain(), D = { id, S, bars: score(id), pos: 0, next: t, gain, prev: null, st: {}, chord: null };
+    gain.gain.setValueAtTime(0.0001, t); gain.gain.linearRampToValueAtTime(S.trim || 1, t + fade); gain.connect(musicBus);
+    const pan = { d: 0, b: 0, k: -0.18, p: 0, a: 0.32, l: 0.16, c: -0.4 };
+    for (const k of Object.keys(pan)) { const g = ctx.createGain(); g.gain.value = k === 'c' ? 1 : S.mix[k] ?? 1; if (pan[k] && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan[k]; g.connect(p).connect(gain); } else g.connect(gain); D.st[k] = g; }
+    // one slow tremolo for the whole organ (a rotating speaker), instead of one per note
+    if (S.inst.keys === 'organ') { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 5.6; lg.gain.value = 0.16; l.connect(lg).connect(D.st.k.gain); l.start(t); D.lfo = l; }
+    return D;
   }
+  const drop = (D, ms) => { const t = ctx.currentTime; D.dead = true; D.gain.gain.cancelScheduledValues(t); D.gain.gain.setTargetAtTime(0.0001, t, ms / 4000); setTimeout(() => { D.gain.disconnect(); if (D.lfo) D.lfo.stop(); decks = decks.filter((x) => x !== D); }, ms + 600); };
 
-  // ---------- sequencer (8th-note slots, swung) ----------
-  function slotTime(base, s8, beat8) {
-    // beat8 = seconds per 8th; offbeats land later by the song's swing ratio
-    const pair = Math.floor(s8 / 2), off = s8 % 2;
-    return base + pair * beat8 * 2 + (off ? beat8 * 2 * song().swing : 0);
-  }
-  const song = () => SONGS[settings.track];
-
-  function scheduleBar(barIndex, t0) {
-    const S = song();
-    const beat8 = 60 / S.bpm / 2;
-    const bar = S.bars[barIndex % S.bars.length];
-    const at = (s8) => slotTime(t0, s8, beat8);
-    const human = () => (Math.random() - 0.5) * 0.012;
-
-    // comping
-    S.hits.forEach((h, i) => {
-      const len = (i === S.hits.length - 1 ? 8 - h : S.hits[i + 1] - h) * beat8 * 0.9;
-      bar.c.forEach((n, j) => epiano(n, at(h) + j * 0.008 + human(), len, i === 0 ? 0.85 : 0.65));
+  function scheduleBar(D, t0) {
+    const S = D.S, bar = D.bars[D.pos], n = S.steps || 16, st = 60 / S.bpm / 4, A = settings.adaptive !== false;
+    const at = (x) => t0 + (S.grid === 16 ? x * st + (x % 2 ? (S.swing - 0.5) * 2 * st : 0) : x * st + (Math.floor(x / 2) % 2 ? (S.swing - 0.5) * 4 * st * (x % 2 ? 0.5 : 1) : 0));
+    const hum = () => (Math.random() - 0.5) * 0.011;
+    const shift = A && mood.boss ? -3 : 0, thin = A && mood.final, hot = A ? mood.tc : 0;
+    const on = (k) => bar.layers.includes(k), run = (p, f) => { for (let i = 0; i < n; i++) if (p[i] && p[i] !== '.' && p[i] !== '-') { let h = i + 1; while (h < n && p[h] === '-') h++; f(p[i], i, h - i); } };
+    const vel = (c) => (c === 'X' ? 1.2 : c === 'x' ? 1 : 0.45);
+    const chAt = (i) => bar.chords[Math.min(bar.chords.length - 1, Math.floor(i / (n / bar.chords.length)))];
+    // keys: hand-written voicings where the tune has them, otherwise voice-led
+    const vo = bar.chords.map((c) => (bar.raw ? bar.raw.slice(4) : (D.prev = voice(c, D.prev)))); if (bar.raw) D.prev = bar.raw.slice(4);
+    const voAt = (i) => vo[Math.min(vo.length - 1, Math.floor(i / (n / vo.length)))];
+    D.chord = { root: bar.chords[0].root + shift, v: vo[0].map((x) => x + shift) };
+    if (on('k')) run(S.comp[D.pos % S.comp.length], (c, i, h) => voAt(i).forEach((m, j) => I[S.inst.keys](m + shift, at(i) + j * 0.008 + hum(), Math.max(h, 2) * st * 0.92, vel(c) * 0.8, D.st.k)));
+    if (on('p') || (A && (hot >= 4 || mood.ante >= 7) && !thin)) vo.forEach((v, j) => v.forEach((m) => I[S.inst.pad](m + shift, t0 + j * (n / vo.length) * st, (n / vo.length) * st, on('p') ? 1 : 0.6, D.st.p)));
+    // bass
+    if (on('b')) {
+      if (bar.raw) [0, 1, 2, 3].forEach((q) => { const m = bar.raw[q]; if (m != null && !(thin && q)) I[S.inst.bass](m + shift, at(q * 4) + hum(), 4 * st, q ? 0.85 : 1, D.st.b); });
+      else run(thin ? 'R---------------' : S.bass[D.pos % S.bass.length], (c, i, h) => { const ch = chAt(i), lo = near(ch.root, 38) < 33 ? near(ch.root, 38) + 12 : near(ch.root, 38); const m = c === 'R' ? lo : c === '8' ? lo + 12 : c === 'a' ? near(bar.next, 38) - 1 : lo + ch.tones[{ 3: 1, 5: 2, 7: 3 }[c]]; I[S.inst.bass](m + shift, at(i) + hum(), Math.max(h, 1.6) * st, i ? 0.85 : 1, D.st.b); });
+    }
+    // drums. On the last hand they drop to a heartbeat; a hot count brings a shaker in
+    if (on('d')) {
+      if (thin) { kick(at(0), 0.3, D.st.d); kick(at(2), 0.16, D.st.d); } else for (const [k, p] of Object.entries(S.drums)) run(p, (c, i) => { if (c === 'o' && Math.random() < 0.18) return; DR[k](at(i) + hum() * 0.4, vel(c), D.st.d, S); });
+      if (!thin && hot >= 2) for (let i = 2; i < n; i += 4) DR.shaker(at(i), 1.1, D.st.d);
+      if (!thin && bar.i % 8 === 7 && n === 16) { noise(at(13), 0.05, 'bandpass', 1900, 0.06, D.st.d); noise(at(14), 0.05, 'bandpass', 1900, 0.09, D.st.d); }
+    }
+    if (S.crackle) for (let i = 0; i < 6; i++) noise(t0 + Math.random() * n * st, 0.01, 'highpass', 3000, 0.02, D.st.d);
+    // boss tables: a pulse under everything
+    if (A && mood.boss && !thin) for (let i = 0; i < n; i += 2) { if (i % 4 === 0) kick(at(i), i % 8 ? 0.1 : 0.2, D.st.d); else I[S.inst.bass === 'sub' ? 'upright' : S.inst.bass](near(bar.chords[0].root, 38) + shift, at(i), st, 0.32, D.st.b); }
+    // arpeggio: written in, or earned by a very hot count
+    const arp = S.arp && (on('a') || (A && hot >= 5)) ? S.arp : null;
+    if (arp && !thin) run(arp[D.pos % arp.length], (c, i) => { const v = voAt(i); I[S.inst.arp || 'pluck'](nth(v, +c) + shift + (S.inst.arp === 'clav' ? 0 : 12), at(i) + hum(), st * 2, 0.8, D.st.a); });
+    // melody
+    if ((on('l') || on('m')) && !thin) { const ins = I[on('l') ? S.inst.lead : S.inst.lead2], oct = on('m') && S.inst.lead2 === 'mute' ? -12 : 0; for (const [s, m, len] of bar.mel) ins(m + shift + oct, at(s) + hum(), len * st, 0.9, D.st.l); }
+    // a cold count: frost, high and far away
+    if (A && hot <= -4 && !thin && D.pos % 2 === 0) I.glass(nth(vo[0], 3) + shift + 24, at(6), st * 6, 0.5, D.st.c);
+    // the dealer's own color
+    const C = A && mood.dealer && COLORS[mood.dealer];
+    if (C && D.pos % C.every === 0 && !thin) run(C.reverse && D.pos % 4 ? [...C.pat].reverse().join('') : C.pat, (c, i, h) => {
+      const t = at(C.jitter && Math.random() < 0.3 ? Math.min(n - 1, i + 1) : i), v = voAt(i), vol = C.vol;
+      if (c === 't') return C.inst === 'snap' ? (noise(t, 0.05, 'bandpass', 2300, vol * 0.13, D.st.c), noise(t + 0.012, 0.09, 'bandpass', 1500, vol * 0.07, D.st.c)) : wood(t, vol * 0.1, D.st.c);
+      if (c === 'k') return C.inst === 'thud' ? tom(t, vol * 0.3, D.st.c) : drum(700, 560, 0.06)(t, vol * 0.12, D.st.c);
+      I[I[C.inst] && C.inst !== 'tick' ? C.inst : 'musicbox'](nth(v, +c) + shift + 12 * C.oct, t, Math.max(h, 1.5) * st, vol, D.st.c);
     });
-    // bass on quarters
-    bar.b.forEach((n, q) => { if (n != null) bass(n, at(q * 2) + human(), beat8 * 2, q === 0 ? 1 : 0.85); });
-
-    // drums
-    if (S.drums === 'brushes') {
-      for (let q = 0; q < 4; q++) {
-        noise(at(q * 2), 0.5, 'highpass', 6500, 0.05);                      // ride
-        if (q === 1 || q === 3) noise(at(q * 2 + 1), 0.2, 'highpass', 6500, 0.035); // ride skip
-        if (q === 1 || q === 3) noise(at(q * 2), 0.28, 'bandpass', 2500, 0.07, 0.02); // brush snare
-        kick(at(q * 2), 0.08);                                                // feathered kick
-      }
-    } else {
-      kick(at(0), 0.42); kick(at(3), 0.3); if (barIndex % 2) kick(at(5), 0.25);
-      noise(at(2), 0.18, 'bandpass', 1800, 0.16); noise(at(6), 0.18, 'bandpass', 1800, 0.16);
-      for (let e = 0; e < 8; e++) noise(at(e), 0.05, 'highpass', 8000, e % 2 ? 0.025 : 0.04);
-      for (let i = 0; i < 6; i++) noise(t0 + Math.random() * beat8 * 8, 0.01, 'highpass', 3000, 0.02); // vinyl crackle
-    }
-    // boss tables: same song, three steps lower, with a pulse underneath
-    if (bossOn) for (let e = 0; e < 8; e++) { if (e % 2 === 0) kick(at(e), e % 4 ? 0.12 : 0.22); noise(at(e), 0.03, 'highpass', 7000, e % 2 ? 0.05 : 0.02); if (e % 2) bass(bar.b[0], at(e), beat8 * 0.5, 0.35); }
-    if (heat >= 3) for (let e = 1; e < 8; e += 2) noise(at(e), 0.04, 'highpass', 9000, 0.03);
-
-    // melody plays on alternating passes so it doesn't get tiring
-    const passes = Math.floor(barIndex / S.bars.length);
-    if (passes % 2 === 1) {
-      for (const [b, s8, n, len] of S.melody)
-        if (b === barIndex % S.bars.length) vibes(n, at(s8) + human(), len * beat8, 0.9);
-    }
+    return n * st;
   }
 
+  // ---------- the clock ----------
   function tick() {
-    const S = song();
-    const barDur = (60 / S.bpm) * 4;
-    while (nextTime < ctx.currentTime + 0.25) {
-      scheduleBar(slot, nextTime);
-      slot++;
-      nextTime += barDur;
+    if (ctx.state !== 'running') return;
+    for (const D of decks) {
+      if (D.dead) continue;
+      if (D.next < ctx.currentTime) D.next = ctx.currentTime + 0.05; // the tab was asleep: pick up from here
+      while (!D.dead && D.next < ctx.currentTime + 0.25) {
+        D.next += scheduleBar(D, D.next); D.pos++;
+        if (D.pos >= D.bars.length) {
+          if (settings.playMode === 'one') { D.pos = Math.min(8, D.bars.length - 1); continue; }
+          D.dead = true; const t = D.next, old = D; setTimeout(() => { old.gain.disconnect(); if (old.lfo) old.lfo.stop(); decks = decks.filter((x) => x !== old); }, 6000);
+          cue(advance(1), t, 0.02); // the last chord rings while the next tune counts in
+        }
+      }
     }
   }
+  function cue(id, t, fade) {
+    settings.track = id; saveSettings();
+    now = newDeck(id, t, fade); decks.push(now);
+    window.dispatchEvent(new CustomEvent('tc:track', { detail: { id, name: SONGS[id].name } }));
+  }
+
+  // ---------- playlist ----------
+  let bag = [], past = [];
+  function advance(dir) {
+    const cur = settings.track;
+    if (dir < 0 && past.length) return past.pop();
+    if (dir > 0) { past.push(cur); if (past.length > 20) past.shift(); }
+    if (settings.playMode === 'shuffle') {
+      if (!bag.length) { bag = IDS.filter((x) => x !== cur); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } const late = past.slice(-3); bag = [...bag.filter((x) => late.includes(x)), ...bag.filter((x) => !late.includes(x))]; }
+      return bag.pop();
+    }
+    return IDS[(IDS.indexOf(cur) + dir + IDS.length) % IDS.length];
+  }
+  function select(id) {
+    if (!SONGS[id]) return;
+    if (!ctx || !playing) { settings.track = id; saveSettings(); start(); return; }
+    decks.slice().forEach((D) => drop(D, 1100));
+    cue(id, ctx.currentTime + 0.18, 0.5);
+  }
+  const next = () => select(advance(1)), prev = () => select(advance(-1));
 
   function applyMusicGain(ramp = 0.3) {
     if (!ctx) return;
-    const target = playing ? settings.music * (ducked ? 0.4 : 1) : 0;
     musicBus.gain.cancelScheduledValues(ctx.currentTime);
-    musicBus.gain.setTargetAtTime(target, ctx.currentTime, ramp);
+    musicBus.gain.setTargetAtTime(playing ? settings.music * (ducked ? 0.55 : 1) : 0, ctx.currentTime, ramp);
   }
-
   function start() {
     init();
     if (ctx.state === 'suspended') ctx.resume();
-    playing = true;
-    applyMusicGain(0.6);
-    if (!timer) { nextTime = ctx.currentTime + 0.1; slot = 0; timer = setInterval(tick, 40); }
+    const was = playing; playing = true;
+    applyMusicGain(was ? 0.2 : 0.6);
+    if (!decks.some((D) => !D.dead)) cue(settings.track, ctx.currentTime + 0.12, 0.3);
+    if (!timer) timer = setInterval(tick, 50);
   }
   function stop() {
     if (!ctx) return;
-    playing = false;
-    applyMusicGain(0.2);
-    setTimeout(() => { if (!playing && timer) { clearInterval(timer); timer = null; } }, 1200);
+    playing = false; applyMusicGain(0.2);
+    setTimeout(() => { if (!playing && timer) { clearInterval(timer); timer = null; decks.forEach((D) => D.gain.disconnect()); decks = []; } }, 1200);
   }
-  function setHeat(count) {
-    heat = count;
-    if (ctx) mFilter.frequency.setTargetAtTime(2600 + Math.max(0, Math.min(8, count)) * 500, ctx.currentTime, 0.5);
+  function setHeat(tc) {
+    mood.tc = tc;
+    if (ctx) mFilter.frequency.setTargetAtTime(settings.adaptive === false ? 8500 : 7600 + Math.max(-4, Math.min(8, tc)) * 850, ctx.currentTime, 0.8);
   }
-  function setBoss(on) { bossOn = !!on; shift = on ? -3 : 0; }
-  function duck(on) { ducked = on; applyMusicGain(0.15); }
-
+  function setBoss(on) { mood.boss = !!on; }
+  function setMood(m) { Object.assign(mood, m); }
+  function duck(on) { ducked = on; applyMusicGain(on ? 0.12 : 0.35); }
   function set(key, value) {
-    settings[key] = value;
-    saveSettings();
+    if (key === 'track') return select(value);
+    settings[key] = value; saveSettings();
     if (key === 'music') applyMusicGain(0.1);
     if (key === 'voice' && voiceBus) voiceBus.gain.setTargetAtTime(value, ctx.currentTime, 0.05);
     if (key === 'sfx' && sfxBus) sfxBus.gain.setTargetAtTime(value, ctx.currentTime, 0.05);
-    if (key === 'track' && timer) { clearInterval(timer); timer = null; if (playing) start(); }
+    if (key === 'playMode') bag = [];
+  }
+  // render a track to a buffer, for tools/render.py. m: mood to render with
+  async function render(id, m = {}, bars = 1e9, rate = 44100) {
+    const S = SONGS[id], n = Math.min(bars, score(id).length), dur = n * (S.steps || 16) * (60 / S.bpm / 4) + 3;
+    build(new OfflineAudioContext(2, Math.ceil(dur * rate), rate)); Object.assign(mood, { tc: 0, boss: false, dealer: null, final: false, ante: 1 }, m); setHeat(mood.tc);
+    musicBus.gain.value = 0.7; const D = newDeck(id, 0, 0.01); let t = 0.05; for (let i = 0; i < n; i++) { t += scheduleBar(D, t); D.pos++; }
+    return ctx.startRendering();
   }
 
-  // Deuce's voice blip, routed through the voice volume
-  function blip(ch, base = 140) {
+  // ---------- voices ----------
+  // v: a pitch in Hz, or { hz, wave, dur, spread, slide, buzz, breath, vol }. spread: how much the pitch wanders from letter to letter
+  function blip(ch, v = 140) {
     try {
       init();
       if (ctx.state === 'suspended') ctx.resume();
       if (settings.voice <= 0) return;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'square';
-      o.frequency.value = base * (1 + (ch.charCodeAt(0) % 5) * 0.1);
-      const t = ctx.currentTime;
-      g.gain.setValueAtTime(0.13, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-      o.connect(g).connect(voiceBus);
-      o.start(t); o.stop(t + 0.07);
+      const V = typeof v === 'number' ? { hz: v } : v, t = ctx.currentTime, dur = V.dur || 0.055, o = ctx.createOscillator(), g = ctx.createGain();
+      const f = V.hz * (1 + ((ch.charCodeAt(0) % 5) - (V.spread ? 2 : 0)) * (V.spread || 0.1));
+      o.type = V.wave || 'square'; o.frequency.setValueAtTime(f, t); if (V.slide) o.frequency.exponentialRampToValueAtTime(f * V.slide, t + dur);
+      const vol = 0.13 * (V.vol || 1) * (o.type === 'sine' || o.type === 'triangle' ? 1.9 : 1);
+      g.gain.setValueAtTime(V.soft ? 0.0001 : vol, t); if (V.soft) g.gain.linearRampToValueAtTime(vol, t + dur * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      if (V.buzz) { const m = ctx.createOscillator(), mg = ctx.createGain(); m.type = 'square'; m.frequency.value = V.buzz; mg.gain.value = f * 0.35; m.connect(mg).connect(o.frequency); m.start(t); m.stop(t + dur + 0.02); }
+      if (V.breath) noise(t, dur, 'bandpass', 1800 + V.hz * 2, V.breath * 0.12, voiceBus);
+      if (V.two) { const o2 = ctx.createOscillator(); o2.type = o.type; o2.frequency.value = f * V.two; o2.connect(g); o2.start(t); o2.stop(t + dur + 0.02); }
+      o.connect(g).connect(voiceBus); o.start(t); o.stop(t + dur + 0.02);
     } catch (e) { /* sound is optional */ }
   }
 
   // ---------- sound effects (all synthesized) ----------
   // Each is a few oscillators or a noise burst with a short envelope, sent to the SFX bus.
-  const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28];
+  // Scoring notes climb a scale in the key of the song that's playing, and win jingles use its current chord.
+  const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28], PENTM = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27, 29];
+  const inKey = (i) => { const S = playing && now ? now.S : null, sc = S && S.minor ? PENTM : PENTA; return (S ? near(S.key % 12, 60) + (settings.adaptive !== false && mood.boss ? -3 : 0) : 60) + sc[Math.min(i, sc.length - 1)]; };
+  // "the count": three steps up the current chord, then home
+  const motif = (t, type, vol, gap) => { const c = playing && now && now.chord ? now.chord.v.slice(0, 4) : [60, 64, 67, 72]; const v = c.concat(c[0] + 12); v.forEach((n, k) => tone(midi(n + 12), t + k * gap, k === v.length - 1 ? 0.6 : 0.26, type, vol)); };
   function tone(f, t, dur, type = 'sine', vol = 0.3, attack = 0.004, dest) {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = type; o.frequency.setValueAtTime(f, t);
@@ -3183,7 +3313,7 @@ body.lobby #app { visibility: hidden; }
     hole: (t) => { burst(t, 0.05, 'bandpass', 1500, 0.18, 1.5); },
     flip: (t) => { burst(t, 0.05, 'highpass', 3500, 0.15); tone(520, t + 0.02, 0.06, 'triangle', 0.08); },
     chip: (t, i = 0) => { const f = 1700 + (i % 6) * 70; tone(f, t, 0.09, 'sine', 0.16); tone(f * 1.51, t + 0.01, 0.07, 'sine', 0.08); },
-    mult: (t, i = 0) => { const n = 60 + PENTA[Math.min(i, PENTA.length - 1)]; const f = 440 * Math.pow(2, (n - 69) / 12); tone(f, t, 0.16, 'square', 0.07); tone(f * 2, t, 0.12, 'sine', 0.06); },
+    mult: (t, i = 0) => { const f = midi(inKey(i)); tone(f, t, 0.16, 'square', 0.07); tone(f * 2, t, 0.12, 'sine', 0.06); },
     xmult: (t) => {
       const o = ctx.createOscillator(), g = ctx.createGain();
       o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.3);
@@ -3207,8 +3337,8 @@ body.lobby #app { visibility: hidden; }
     blackjack: (t) => { [523, 659, 784, 1047, 1319].forEach((f, k) => tone(f, t + k * 0.07, 0.3, 'square', 0.07)); for (let k = 0; k < 6; k++) tone(2000 + k * 300, t + 0.35 + k * 0.03, 0.15, 'sine', 0.04); },
     total: (t) => { tone(1047, t, 0.08, 'sine', 0.1); },
     money: (t) => { tone(1568, t, 0.08, 'sine', 0.12); tone(2093, t + 0.07, 0.14, 'sine', 0.12); },
-    tableWin: (t) => { [392, 523, 659, 784].forEach((f, k) => tone(f, t + k * 0.09, 0.25, 'square', 0.07)); tone(1047, t + 0.36, 0.5, 'square', 0.08); },
-    bossWin: (t) => { SFX.xmult(t); [392, 494, 587, 784, 988].forEach((f, k) => tone(f, t + 0.1 + k * 0.1, 0.35, 'sawtooth', 0.05)); tone(1175, t + 0.6, 0.7, 'square', 0.07); },
+    tableWin: (t) => motif(t, 'square', 0.065, 0.085),
+    bossWin: (t) => { SFX.xmult(t); motif(t + 0.1, 'sawtooth', 0.045, 0.1); motif(t + 0.13, 'square', 0.05, 0.1); },
     tableLose: (t) => { [392, 349, 311, 262].forEach((f, k) => tone(f, t + k * 0.14, 0.3, 'triangle', 0.1)); },
     click: (t) => { tone(1200, t, 0.03, 'square', 0.03); },
     buy: (t) => { SFX.money(t); burst(t, 0.05, 'bandpass', 3000, 0.08); },
@@ -3238,9 +3368,8 @@ body.lobby #app { visibility: hidden; }
   }
 
   window.TCMusic = {
-    SONGS, start, stop, setHeat, setBoss, duck, blip, set, sfx,
-    get settings() { return settings; },
-    get playing() { return playing; },
+    SONGS, IDS, COLORS, start, stop, setHeat, setBoss, setMood, duck, blip, set, sfx, select, next, prev, render,
+    get settings() { return settings; }, get playing() { return playing; }, get track() { return settings.track; }, get mood() { return mood; }, get deck() { return now; }, get decks() { return decks; },
   };
 })();
 </script>
@@ -3389,33 +3518,9 @@ void main(){
 </svg>`;
 
   // kind: [mood, lines]
-  const LINES = {
-    bust: ['worry', ["oof. over 21. happens. constantly. to me.", "you flew too close to the sun. the sun is 21.", "i've busted so much they made me a statue."]],
-    blackjack: ['shock', ["blackjack! i'd high five you but i'm a buncha pixels.", "natural 21. somebody frame it."]],
-    win: ['happy', ["nice. the house is sweatin'.", "winner winner. i'd buy you dinner but... i'm broke.", "heh. not bad, kid."]],
-    bigWin: ['shock', ["whoa. that's a lotta chips.", "the count was hot and so are you. ...at cards."]],
-    loss: ['neutral', ["close one. still worth a quarter.", "the cards don't hate you. they're just indifferent. like my landlord."]],
-    push: ['neutral', ["a tie. nobody's happy.", "push. the cards are as tired as i am."]],
-    doubleWin: ['happy', ["double down, double the fun. read that on a napkin once.", "that's a calculated risk. i don't calculate. but you did."]],
-    doubleLoss: ['worry', ["doubled down and fell down.", "bold. wrong, but bold."]],
-    hot: ['sly', ["count's gettin' hot. if i were you i'd get greedy.", "shoe's loaded with big cards now. this is the fun part."]],
-    cold: ['worry', ["count's ice cold. a burn or two might warm it up.", "lotta big cards gone. careful."]],
-    shuffle: ['neutral', ["reshuffle. count's back to zero. like my bank account.", "fresh shoe. same old jokes."]],
-    burn: ['sly', ["into the fire it goes.", "burned. like my toast."]],
-    shop: ['happy', ["welcome to the shop. i'm also the shopkeeper. budget cuts.", "everything's for sale. except me. i checked.", "buy somethin' nice. or useful. rarely both."]],
-    bought: ['happy', ["good eye.", "sold. no refunds. well... half refunds.", "ooh. fancy.", "that one's a keeper."]],
-    broke: ['sly', ["that's more than you got, pal.", "window shoppin'. i respect it."]],
-    victory: ['shock', ["you beat the whole casino. i'd throw a party but i'm already lyin' down.", "eight antes. i made it to two once. on a good day."]],
-    boss: ['worry', ["boss table. they change the rules on ya.", "this one's a real piece of work. maybe don't mention me.", "the boss doesn't care about your feelings. i do. a little."]],
-    bossWon: ['shock', ["you beat the boss. somebody's gettin' fired tonight.", "boss down. they'll write songs about that. bad songs."]],
-    split: ['sly', ["two hands, double the drama.", "splittin' pairs. very fancy."]],
-    tableWon: ['happy', ["you beat the table. i'm proud of you. sittin' down.", "cash money. the house is gonna remember your face.", "that's a win. i'd clap but my hands are in my pockets."]],
-    welcomeBack: ['happy', ["oh hey, you're back. i kept your seat warm.", "welcome back. the cards missed you."]],
-    tableLost: ['worry', ["ran outta hands. happens to me hourly.", "so close. well. closer than me."]],
-  };
-  const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  const line = (kind) => pick(LINES[kind][1]);
-  const moodOf = (kind) => (LINES[kind] ? LINES[kind][0] : 'neutral');
+  // his lines live in lines.js; talk.js picks one that hasn't been heard lately
+  const line = (kind) => TCTalk.line('deuce', kind) || '';
+  const moodOf = (kind) => TCTalk.mood(kind);
 
   const blip = (ch, base) => window.TCMusic && TCMusic.blip(ch, base);
   const duck = (on) => window.TCMusic && TCMusic.duck(on);
@@ -3435,6 +3540,7 @@ void main(){
     host.classList.remove('done', 'more');
     host.classList.add('talking'); if (opts.face) opts.face.classList.add('talking');
     duck(true);
+    const V = TCTalk.VOICES[opts.who || 'deuce'] || {};
     let i = 0, timer = null, done = false;
     const me = { host, text };
     const end = () => {
@@ -3451,10 +3557,10 @@ void main(){
       const ch = text[i++];
       said.textContent = text.slice(0, i); rest.textContent = text.slice(i);
       host.classList.toggle('open', i % 2 === 0 && /[a-z0-9]/i.test(ch)); if (opts.face) opts.face.classList.toggle('open', i % 2 === 0);
-      if (/[a-z0-9]/i.test(ch) && i % 2) blip(ch, opts.voice);
+      if (/[a-z0-9]/i.test(ch) && i % (V.every || 2) === (V.every === 1 ? 0 : 1)) blip(ch, V);
       if (i >= text.length) return me.finish();
       const stop = /[.!?]/.test(ch) && text[i] !== '.' ? 190 : /[,:]/.test(ch) ? 110 : ch === '.' ? 90 : 27;
-      timer = setTimeout(me.tick, stop);
+      timer = setTimeout(me.tick, stop * (V.pace || 1));
     };
     cur = me;
     me.tick();
@@ -3465,10 +3571,11 @@ void main(){
 
   // ---------- his box inside a screen ----------
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  // pages: a line, or several to tap through
-  function box(pages, mood = 'neutral', cls = '', who = null) { // who: { face: svg, voice: Hz } for a dealer
+  // pages: a line, or several to tap through. A page is a string (Deuce) or { who, t, m: mood }. auto: turn the page by itself
+  const faceOf = (who) => (who && who !== 'deuce' ? TCDealers.svg(who) : PORTRAIT);
+  function box(pages, mood = 'neutral', cls = '', auto = false) {
     const list = [].concat(pages);
-    return `<div class="says ${cls}" data-pages="${esc(JSON.stringify(list))}" data-mood="${mood}"${who ? ` data-voice="${who.voice}"` : ''}><div class="pf">${who ? who.face : PORTRAIT}</div><div class="tx"></div><i class="cue">▼</i></div>`;
+    return `<div class="says ${cls}" data-pages="${esc(JSON.stringify(list))}" data-mood="${mood}"${auto ? ' data-auto="1"' : ''}><div class="pf">${faceOf(list[0].who)}</div><div class="tx"></div><i class="cue">▼</i></div>`;
   }
   const says = (kind) => box(line(kind), moodOf(kind));
   // start every box in a freshly drawn screen
@@ -3476,10 +3583,21 @@ void main(){
     root.querySelectorAll('.says[data-pages]').forEach((el) => { if (!el.dataset.on) { el.dataset.on = 1; run(el, JSON.parse(el.dataset.pages), el.dataset.mood); } });
   }
   function run(el, pages, mood) {
-    let p = 0;
-    const next = () => speak(el, pages[p], { mood, voice: +el.dataset.voice || undefined, onEnd: () => el.classList.toggle('more', p < pages.length - 1) });
+    let p = 0, face = null, timer = null;
+    const pf = el.querySelector('.pf');
+    const next = () => {
+      const page = typeof pages[p] === 'string' ? { t: pages[p] } : pages[p], who = page.who || 'deuce', dealer = who !== 'deuce';
+      if (face !== who) { if (face !== null || dealer) pf.innerHTML = faceOf(who); face = who; }
+      el.classList.toggle('dealer', dealer);
+      ['smug', 'shock', 'mad'].forEach((x) => pf.classList.toggle('dm-' + x, dealer && page.m === x));
+      speak(el, page.t, { mood: dealer ? 'neutral' : page.m || mood, who, onEnd: () => {
+        const more = p < pages.length - 1;
+        el.classList.toggle('more', more);
+        if (more && el.dataset.auto) { clearTimeout(timer); timer = setTimeout(() => { if (el.isConnected && !holding && !(cur && cur.host === el)) { p++; next(); } }, 900 + page.t.length * 14); }
+      } });
+    };
     el.onclick = (e) => {
-      e.stopPropagation();
+      e.stopPropagation(); clearTimeout(timer);
       if (cur && cur.host === el) return cur.finish();
       if (p < pages.length - 1) { p++; next(); }
     };
@@ -3489,8 +3607,7 @@ void main(){
   function sayIn(el, pages, mood) { el.dataset.on = 1; run(el, [].concat(pages), mood || 'neutral'); }
 
   // ---------- table-side: one-liners and tips over the Edge row ----------
-  const ALWAYS = new Set(['welcomeBack', 'bust', 'blackjack', 'doubleWin', 'doubleLoss', 'hot', 'bigWin']);
-  let quipEl, hideTimer, lastQuip = 0, tipUp = false;
+  let quipEl, hideTimer, tipUp = false, quipWho = 'deuce';
   function aside() {
     if (!quipEl) {
       quipEl = document.createElement('div');
@@ -3501,28 +3618,588 @@ void main(){
     }
     return quipEl;
   }
-  function show(text, mood, stay) {
+  function show(text, mood, stay, who = 'deuce') {
     const el = aside();
+    if (who !== quipWho) { el.querySelector('.pf').innerHTML = faceOf(who); quipWho = who; }
     clearTimeout(hideTimer);
     el.classList.add('show'); el.classList.toggle('istip', !!stay);
     tipUp = !!stay;
-    speak(el, text, { mood, onEnd: () => { if (!stay) hideTimer = setTimeout(hush, 2600); } });
+    speak(el, text, { mood, who, onEnd: () => { if (!stay) hideTimer = setTimeout(hush, 1500 + text.length * 26); } });
   }
   function hush() { clearTimeout(hideTimer); tipUp = false; if (!quipEl) return; if (cur && cur.host === quipEl) cur.finish(true); quipEl.classList.remove('show'); }
-  function quip(kind) {
-    if (!LINES[kind] || tipUp || (window.TCTutorial && TCTutorial.running)) return;
-    if (window.TCMusic && !TCMusic.settings.quips) return;
-    const now = Date.now();
-    if (now - lastQuip < 6000 || (!ALWAYS.has(kind) && Math.random() > 0.45)) return;
-    lastQuip = now;
-    show(line(kind), moodOf(kind), false);
-  }
+  // a remark over the Edge row, by Deuce or (on narrow screens) the dealer. talk.js has already decided it's worth saying
+  const remark = (text, mood, who) => { if (text && !tipUp && !(window.TCTutorial && TCTutorial.running)) show(text, mood, false, who); };
   const tip = (text, mood) => show(text, mood || 'sly', true);
-  window.addEventListener('tc:quip', (e) => quip(e.detail));
   // he blinks, wherever he is
   setInterval(() => { document.body.classList.add('blink'); setTimeout(() => document.body.classList.remove('blink'), 140); }, 3200);
 
-  window.TCDeuce = { PORTRAIT, LINES, line, moodOf, speak, hold, box, says, play, sayIn, tip, quip, hush, get talking() { return cur; }, get tipUp() { return tipUp; } };
+  window.TCDeuce = { PORTRAIT, line, moodOf, speak, hold, box, says, play, sayIn, tip, remark, hush, get talking() { return cur; }, get tipUp() { return tipUp; } };
+})();
+</script>
+<script>// TRUE COUNT — everything the dealers say. Lines are separated by |. To add one, put it in the right event.
+// Table events must stay short (they go in a speech bubble); meet/rule/cleared/elim and the like can run longer.
+// meet: first time ever   again: met before   beat: you've cleared them before   ko: they ended your last run
+// greet: sitting down     rule: a boss explains their rule   win/lose: dealer wins/loses   pbust/dbust: player/dealer busts
+// pbj/dbj: player/dealer blackjack   dblw/dbll: double won/lost   split   long: five cards or more   burn   shoe: lots of burning
+// hot/cold: count very high/low   combo: huge hand   mult: huge Mult   ps/ds: player/dealer on a streak
+// near: close to the target   last: final hand   cleared/onehand/narrow/comeback: ways you beat them   elim: they end your run
+(function () {
+  'use strict';
+  const LINES = {
+    // The gossip. Sweet as pie, hears everything, tells everyone.
+    mabel: {
+      meet: `well hey there, sugar. i'm mabel. i deal cards and i spread rumors.|sit down, hon. i'm mabel. don't believe what they say about me. it's worse.`,
+      again: `look who's back. i was just talkin' about you.|there you are, sugar. you missed so much drama.|oh good, a fresh pair of ears.`,
+      beat: `you took me for a ride last time, sugar. whole salon knows.|here comes trouble. handsome trouble. last time cost me my tips.`,
+      ko: `i felt just awful sendin' you home last time. told everybody.`,
+      greet: `cards first, gossip after.|hair's up, cards are out. let's go.|you didn't hear this from me, but deal.`,
+      win: `house wins, sugar.|oh, bless your heart.|that's a shame. a real shame. next!|don't you pout at me.`,
+      lose: `good for you, hon.|well, aren't you somethin'.|i'm tellin' everyone about that one.`,
+      pbust: `oh honey, no.|that's one too many, sugar. story of my sister.|bless it.`,
+      dbust: `well, shoot.|butterfingers!|don't you tell vera i did that.`,
+      push: `well, that's just polite.|nobody wins, nobody cries.`,
+      pbj: `ooh! twenty-one and gorgeous!|i need to sit down. i am sittin' down.`,
+      dbj: `twenty-one. don't hate me, sugar.|would you look at that. oops.`,
+      dblw: `the nerve! i love it.|bold as my cousin's lipstick.`,
+      dbll: `ooh, that one's gonna sting.|twice the bet, twice the hush.`,
+      split: `two for one, like shoes.`, long: `honey, that's not a hand, that's a buffet.`,
+      burn: `into the ashtray it goes.`, shoe: `you're goin' through cards like i go through husbands.`,
+      hot: `it's gettin' warm in here, and it ain't my dryer.`, cold: `chilly. somebody say somethin' rude?`,
+      combo: `sweet mercy, what a number!`, mult: `i can't even count that high, hon.`,
+      ps: `you're on a roll and my hair's fallin'.|slow down, sugar, i'm runnin' out of compliments.`, ds: `i'd let you win, but they check.|mama's hot tonight. sorry, sugar.`,
+      near: `you're this close. i can taste it.`, last: `last one, sugar. breathe.`,
+      cleared: `you cleaned me out, sugar. i'm so proud i could spit.|take your money, hon. and take some pie. there's pie.`,
+      onehand: `one hand? ONE? oh, i'm gonna be on the phone all night.`, narrow: `by a hair, sugar. and i know hair.`, comeback: `you were finished! i'd already told people!`,
+      elim: `that's the end of the road, sugar. i'll tell 'em you went out pretty.|go on home, hon. i'll save your chair and your secrets.` },
+    // The jazzman. Says little. Everything is music.
+    otis: {
+      meet: `otis. used to play bass. now i play this.|name's otis. take a seat. mind the tempo.`,
+      again: `back for another set.|same tune, new night.|mm. there's my regular.`,
+      beat: `you played it right last time. show me again.`, ko: `last set ended rough. we'll start slow.`,
+      greet: `from the top.|nice and easy.|one, two. you know what to do.`,
+      win: `smooth.|house takes the solo.|that's the blues, friend.|flat note. happens.`,
+      lose: `nicely played.|mm. sweet.|you're in the pocket.|that swings.`,
+      pbust: `rushed it.|one note too many.|mm. overplayed.`, dbust: `my bad. wrong key.|mm. too many.|even the bass slips.`,
+      push: `unison.|same note. that's harmony.`, pbj: `now that's a chord.|clean. real clean.`, dbj: `dealer's solo. sorry.`,
+      dblw: `you heard that comin'.|double time. nice.`, dbll: `big note. wrong bar.|reached for it. respect.`,
+      split: `call and response.`, long: `long phrase. landed it.`, burn: `rests matter too.`, shoe: `rewritin' the chart, huh.`,
+      hot: `band's cookin' now.`, cold: `slow number comin' up.`, combo: `lord. play that back.`, mult: `that's the whole horn section.`,
+      ps: `you got the groove. i'm just followin'.|can't teach that.`, ds: `my night, i guess.|room's leanin' my way.`,
+      near: `last chorus. bring it home.`, last: `final bar, friend.`,
+      cleared: `that was a set. thank you for playin' it with me.|house lights up. you earned the encore.`,
+      onehand: `one note. right note. i've known folks chase that all their lives.`, narrow: `landed on the very last beat. that's jazz.`, comeback: `thought the song was over. you knew it wasn't.`,
+      elim: `song's over, friend. it was a good one.|we all drop a beat. come back when you hear it again.` },
+    // The ice queen. Bored, precise, secretly impressed.
+    vera: {
+      meet: `vera. don't touch the cards. don't touch the table. sit.|you're new. how tedious. i'm vera.`,
+      again: `you. again.|i hoped you'd aged better.|still here. so am i. tragic.`,
+      beat: `you beat me once. i've decided it was a clerical error.`, ko: `back already? i barely finished forgetting you.`,
+      greet: `try to be interesting.|shall we.|quickly. i have a cigarette waiting.`,
+      win: `predictable.|next.|as expected.|you may sigh. most do.`,
+      lose: `enjoy it.|how nice for you.|a stopped clock, et cetera.|don't smile. it's vulgar.`,
+      pbust: `greedy.|and you were doing so adequately.|restraint. look it up.`, dbust: `tch.|cards. honestly.|you saw nothing.`,
+      push: `how dull.|a tie. like kissing a cousin.`, pbj: `...fine. that was elegant.|well. you do own a mirror.`, dbj: `naturally.|twenty-one. i was born with it.`,
+      dblw: `confidence. it almost suits you.`, dbll: `twice the ambition, half the talent.|expensive lesson. you're welcome.`,
+      split: `indecisive, but it worked.`, long: `do stop. oh. you won.`, burn: `good. i disliked that one.`, shoe: `you're rather picky. i approve.`,
+      hot: `you're counting. how gauche.`, cold: `finally, my kind of weather.`, combo: `...i felt something. unpleasant.`, mult: `obscene. do it again.`,
+      ps: `this is becoming a habit.|someone's been practicing.`, ds: `shall i go easier? no.|this is almost sad. almost.`,
+      near: `nearly. how unbearable for you.`, last: `one left. make it chic.`,
+      cleared: `you won. i won't be discussing it.|take the money. leave the smirk.`,
+      onehand: `one hand. ...do you smoke? i need to stand outside a moment.`, narrow: `barely. but barely is a very fine dress on some people.`, comeback: `i'd written your ending. how rude of you to edit it.`,
+      elim: `goodbye. don't write.|there's the door. it opens outward, like you.` },
+    // The live wire. Noise first, words later.
+    ziggy: {
+      meet: `HI! i'm ziggy! i had nine sodas! WANNA PLAY CARDS?|new friend new friend NEW FRIEND! i'm ziggy!`,
+      again: `YOU! it's you! from the thing! with the cards!|round two! or ten! i lost count! ha! COUNT!`,
+      beat: `you bonked me last time! that was AWESOME! bonk me again!`, ko: `last time i won! i got a sticker! see? it fell off!`,
+      greet: `zoom zoom, cards cards!|three two one KAPOW!|ooh ooh ooh deal deal!`,
+      win: `zap!|house party!|gotcha! boop!|wheeee, mine!`,
+      lose: `yo, nice!|bonk! right on my noggin!|again again again!`,
+      pbust: `SPLAT!|kaboom! ...sorry, was that yours?|too many cards! like my pockets!`, dbust: `whoops!|aw, noodles.|i pressed ALL the buttons!`,
+      push: `high five! no wait. low five!|jinx! you owe me a soda!`, pbj: `BLACKJAAAACK! wooo! wait, that's bad for me!|TWENTY-ONE! AAAAH!`, dbj: `i got the good one! i got the good one!`,
+      dblw: `double bubble BOOM!`, dbll: `double oopsie!|that was my favorite and it was awful!`,
+      split: `they had BABIES!`, long: `so many cards! it's a caterpillar!`, burn: `fire fire fire!`, shoe: `you're making confetti!`,
+      hot: `my hair is tingling! it does that!`, cold: `brrrr! who left the numbers open?`, combo: `MY EYEBROWS! WHERE'D THEY GO?`, mult: `that number has SO many legs!`,
+      ps: `you're a WIZARD! i KNEW it!|do me next! do me next!`, ds: `i'm on fire! metaphorically! i checked!`,
+      near: `almost almost ALMOST!`, last: `last one! i can't look! i'm looking!`,
+      cleared: `you win you win you win! can i keep the chips? no? ok!|best game ever! i say that every time! it's ALWAYS TRUE!`,
+      onehand: `ONE HAND?! i blinked! DO IT AGAIN! you can't! AAAH!`, narrow: `so CLOSE! my heart did a cartwheel! it's still going!`, comeback: `you were TOAST! and then you UN-TOASTED!`,
+      elim: `aww, game over! that's my least favorite over! come baaaack!|nooo! who am i gonna yell at now?` },
+    // The sweet old lady with an alarming past.
+    nan: {
+      meet: `sit, dear. i'm nan. don't mind the scar, it's a long story and he had it coming.|hello, pet. i'm nan. i've been dealing since before they had laws.`,
+      again: `ah, it's you, pet. you've gotten thin.|sit, sit. where was i? oh yes. the getaway.|back again. just like my parole officer.`,
+      beat: `you're the clever one who beat me. reminds me of the reno job.`, ko: `no hard feelings about last time, dear. i never have any.`,
+      greet: `cards, then biscuits.|hands where i can see them, dear.|this deck and i go way back.`,
+      win: `nan always wins, dear.|there now. better you learn it here.|i've had tougher marks at bingo.`,
+      lose: `have a biscuit.|quick hands. i knew a man with quick hands.|well done, pet. watch your back.`,
+      pbust: `greed got better men than you, pet.|oh dear. that's how we lost frankie.`, dbust: `oh, fiddlesticks.|my eyes, dear. and my aim.`,
+      push: `we split it even. first rule of any job.`, pbj: `twenty-one! haven't seen that since the monaco vault.`, dbj: `oh look. it was up my sleeve. figuratively.`,
+      dblw: `nerve like that robs trains.`, dbll: `never go back for the second bag, dear.`,
+      split: `two exits. always have two exits.`, long: `patience. that's how you open a safe.`, burn: `good. burn the evidence.`, shoe: `you're cleaning the scene nicely.`,
+      hot: `it's getting hot. that's when we'd leave.`, cold: `cold trail, pet.`, combo: `goodness. that'd need two trucks.`, mult: `i'd fence that number carefully.`,
+      ps: `you've done this before. so have i.|somebody taught you well.`, ds: `don't fret. prison was worse.|the old girl's still got it.`,
+      near: `one more and you're over the wall.`, last: `last bullet, dear. so to speak.`,
+      cleared: `clean getaway, pet. i'm ever so proud.|take it and don't run. running looks guilty.`,
+      onehand: `in and out in one. they'd have written ballads about you, dear.`, narrow: `sirens and all. that's the best kind.`, comeback: `never count out a person with nothing left. i've made that mistake. he limps now.`,
+      elim: `caught, dear. it happens to the best. wear something warm.|that's the job gone sideways. go home, lie low.` },
+    // The gentleman's gentleman. Formal to the point of absurdity.
+    hugo: {
+      meet: `good evening. hugo. one shall be relieving you of your money, with the utmost courtesy.|welcome. i am hugo. one has ironed the cards.`,
+      again: `ah. one's favorite adversary.|your chair, warmed to regulation temperature.|we meet again. splendid. ghastly. splendid.`,
+      beat: `one still has the dent from our previous engagement.`, ko: `one trusts you have recovered from the unpleasantness.`,
+      greet: `shall we commence?|one deals. one hopes. one wins.|pinkies out, if you please.`,
+      win: `the house thanks you.|regrettable. for you.|one takes no pleasure. well. some.`,
+      lose: `well struck.|bravo. through gritted teeth, but bravo.|quite so. quite so.`,
+      pbust: `a touch overfilled, like cook's trousers.|one card too many. as at cribbage, so in life.`, dbust: `how undignified.|kindly look away.|one's monocle has fallen.`,
+      push: `a gentleman's draw.|even. how very civil.`, pbj: `exquisite! somebody ring a small bell.`, dbj: `twenty-one. one does apologize.`,
+      dblw: `audacity, sir or madam. audacity.`, dbll: `ambition. it took grandfather too.`,
+      split: `two place settings. very good.`, long: `one admires stamina at the table.`, burn: `disposed of. discreetly.`, shoe: `curating the shoe, i see. taste.`,
+      hot: `the room grows warm. one may unbutton a cuff.`, cold: `drafty. shall i ring for a blanket?`, combo: `good heavens. my tea.`, mult: `that figure requires a second page.`,
+      ps: `one is being thrashed. politely.|this is most irregular.`, ds: `one appears to be winning. do forgive me.`,
+      near: `the finish line, if you'll forgive a sporting term.`, last: `your final hand. chin up. posture.`,
+      cleared: `the table is yours. it has been an honor and a catastrophe.|well played. one shall weep in the pantry.`,
+      onehand: `one hand. one! i must write to mother. she has always doubted cards.`, narrow: `by the breadth of a teaspoon. magnificent.`, comeback: `risen from the soup! extraordinary!`,
+      elim: `your coat, your hat, your dignity. two out of three, i'm afraid.|dinner is concluded. so, alas, are you.` },
+    // ------------------------------------------------ bosses
+    // Every sentence is about money.
+    pitBoss: {
+      meet: `so you're the one costing me money. sit. let's fix that.|i run this floor. everybody costs me something. you're new, so you cost extra.`,
+      again: `you again. i had you budgeted for gone.|i see you walk in, i see my numbers walk out.`, beat: `last time you hit my bottom line. i had to fire a plant.`, ko: `you paid for my new hat last time. nice hat, right?`,
+      rule: `two hands, then i swap the shoe. nobody counts on my dime.|get comfy with that count. i'm shuffling after two.`,
+      greet: `clock's running. so's my payroll.`,
+      win: `pay up.|now we're a business.|that's going on the good spreadsheet.`, lose: `i'm watching you.|who approved that?|that's coming out of somebody's check.`,
+      pbust: `i love a volunteer.|busts pay my mortgage.`, dbust: `somebody shuffle that.|that dealer's fired. ...oh. right.`,
+      push: `break even? i hate break even.`, pbj: `you know what that costs me?`, dbj: `that's called revenue.`,
+      dblw: `double? DOUBLE? get me my pills.`, dbll: `doubled my money. thanks.`, split: `two hands, two leaks.`, long: `you done? overtime's expensive.`,
+      burn: `those cards cost four cents each.`, shoe: `you're burning my inventory!`, hot: `shoe's hot. swap it. SWAP IT.`, cold: `finally, margins.`,
+      combo: `that's a whole quarter! gone!`, mult: `accounting! get in here!`, ps: `one more win and i'm selling the fountain.`, ds: `best night since we took out the clocks.`,
+      near: `don't you dare hit that number.`, last: `one hand left. i'll wait. i'm paid hourly.`,
+      cleared: `fine. take it. i'm calling this marketing.|you win. i'm cutting the shrimp.`, onehand: `one hand?! do you know how long it takes to MAKE that kind of money?`, narrow: `by a chip. ONE chip. i had it in my HAND.`, comeback: `i already spent your money! i put a deposit down!`,
+      elim: `pleasure doing business. for me.|you're a write-off, kid. no offense. it's a good thing on my end.` },
+    // Log output with feelings leaking in.
+    machine: {
+      meet: `HELLO, PLAYER. I AM THE MACHINE. I DO NOT GET NERVOUS. DO YOU?|NEW PLAYER DETECTED. LOADING SMALL TALK. ERROR. NO SMALL TALK FOUND.`,
+      again: `PLAYER RECOGNIZED. FAN SPEED INCREASED. UNRELATED.|WELCOME BACK. I KEPT YOUR DATA. ALL OF IT.`, beat: `PREVIOUS RESULT: LOSS. I HAVE REPLAYED IT 41,204 TIMES.`, ko: `PREVIOUS RESULT: YOU LOST. I PRINTED IT. IT IS ON MY FRIDGE. I HAVE NO FRIDGE.`,
+      rule: `SHUFFLING EVERY HAND. YOUR COUNT IS NOW A HOBBY.|I SHUFFLE CONTINUOUSLY. IT IS HOW I RELAX.`,
+      greet: `BEGIN.`, win: `OUTCOME: OPTIMAL.|AS SIMULATED.|WIN LOGGED. PRIDE: 0. PRIDE: 1.`, lose: `RECALCULATING.|VARIANCE. I HATE VARIANCE.|THAT WAS 12 PERCENT LIKELY. RUDE.`,
+      pbust: `22 OR MORE. YOU ARE FULL.|OVERFLOW ERROR: YOURS.`, dbust: `ERROR 22.|WHO WROTE THIS CODE.|I MEANT TO DO THAT. LIE DETECTED.`,
+      push: `TIE. NO ACTION. EMOTIONAL ACTION: MILD.`, pbj: `21 IN TWO CARDS. BEEP. THAT WAS A GASP.`, dbj: `21. PLEASE CLAP.`,
+      dblw: `RISK ACCEPTED. RISK REWARDED. CONFUSING.`, dbll: `YOUR CONFIDENCE HAS BEEN DELETED.`, split: `FORKING PROCESS.`, long: `INPUT TOO LONG. ACCEPTED ANYWAY.`,
+      burn: `CARD MOVED TO TRASH.`, shoe: `STOP EMPTYING THE TRASH.`, hot: `COUNT HIGH. SHUFFLING. HA. HA.`, cold: `COUNT LOW. COOLING NOMINAL.`,
+      combo: `NUMBER TOO LARGE. NUMBER BEAUTIFUL.`, mult: `MULT OUT OF BOUNDS. WOW IS NOT A VALID STATE. WOW.`, ps: `PATTERN FOUND: YOU ARE GOOD.`, ds: `WIN STREAK. INITIATING WIGGLE.`,
+      near: `TARGET IMMINENT. I FEEL... WARM. CHECK FAN.`, last: `FINAL ATTEMPT. GOOD LUCK. THAT WAS A TYPO.`,
+      cleared: `DEFEAT ACCEPTED. NEW FEELING SAVED AS: UNTITLED.|YOU WIN. I WOULD LIKE TO TRY SHAKING HANDS. I HAVE NO HANDS.`, onehand: `ONE HAND. 0.4 SECONDS OF SILENCE HAVE BEEN OBSERVED IN YOUR HONOR.`, narrow: `MARGIN: TINY. MY LIGHTS FLICKERED. DO NOT TELL MAINTENANCE.`, comeback: `PROBABILITY OF THAT WAS 3 PERCENT. I ROOTED FOR THE 3.`,
+      elim: `RUN TERMINATED. SAVING YOU TO MEMORY. PERMANENTLY.|GAME OVER. I WILL IDLE UNTIL YOU RETURN.` },
+    // Bureaucracy in human form.
+    taxman: {
+      meet: `good evening. i represent the revenue. everything you do here is an event, and events are taxable.|please have your chips and two forms of identification ready. one was a joke. you decide which.`,
+      again: `ah. your file is quite thick now.|we have you down as a repeat filer.`, beat: `you left with a refund last time. it's under review.`, ko: `your previous losses are deductible. up to nothing.`,
+      rule: `a dollar per burn. schedule b, line nine.|burn what you like. i'll be itemizing.`, greet: `please initial here. and here.`,
+      win: `collected.|i will need a receipt.|as assessed.`, lose: `declare that.|i'll remember this in april.|winnings are income, you know.`,
+      pbust: `excess is penalized. see appendix c.|over the limit. by law and by cards.`, dbust: `a write-off.|strike that from the record.`,
+      push: `no gain, no loss, no fun. ideal.`, pbj: `a windfall! those have their own form.`, dbj: `twenty-one. properly notarized.`,
+      dblw: `aggressive filing. it was accepted.`, dbll: `speculative losses are not my department.`, split: `two dependents. noted.`, long: `itemizing, are we?`,
+      burn: `that's one dollar. thank you.|ka-ching. pardon my language.`, shoe: `arson and tax evasion often start this way.`, hot: `your net worth has come to our attention.`, cold: `assets frozen. just how i like them.`,
+      combo: `that places you in a new bracket.`, mult: `i'll need a longer calculator.`, ps: `such consistency invites an audit.`, ds: `the system works.`,
+      near: `approaching the threshold. thresholds are my favorite.`, last: `final notice.`,
+      cleared: `paid in full. i find this deeply unsettling.|your return has been approved. i'll be sitting in my car a while.`, onehand: `one transaction. perfectly legal. i checked twice, then once more, weeping.`, narrow: `a rounding error in your favor. those keep me up at night.`, comeback: `insolvent, then solvent. there is no box for that.`,
+      elim: `your account is closed. please take a pen. they're chained down, but take the idea of one.|assessed, collected, concluded.` },
+    // Wants to own everything, gently.
+    collector: {
+      meet: `ohh. a new one. in such good condition. i'm the collector. may i put you on a shelf?|welcome to my little cabinet. i collect ties. and people who don't expect it.`,
+      again: `there you are. i kept your spot dusted.|a returning piece! and with more wear. more value.`, beat: `i framed the chip you beat me with. it's crooked. i stare at it.`, ko: `i have your last run in a jar. want to see?`,
+      rule: `every push is mine. i do so love a matching pair.|ties score you nothing. they go in the drawer.`, greet: `careful. everything here is original.`,
+      win: `one for the shelf.|mine. thank you.|lovely. lot forty-four.`, lose: `priceless.|oh, but i wanted that one.|you may keep it. for now.`,
+      pbust: `cracked. i only take mint.|damaged in handling. pity.`, dbust: `damaged goods.|i dropped it. i never drop them.`,
+      push: `a pair! a perfect pair! come here, you.|ohh, a tie. into the drawer.`, pbj: `a first edition!`, dbj: `the crown of the set.`,
+      dblw: `you outbid me.`, dbll: `sold! to me.`, split: `separating a set? monster.`, long: `the complete series!`,
+      burn: `no! that was vintage!`, shoe: `you're a vandal. a gifted one.`, hot: `the market's heating up.`, cold: `buy low, they say.`,
+      combo: `i must have it. name your price.`, mult: `museum. that belongs in a museum.`, ps: `you're building a collection of your own.`, ds: `oh, the shelf is getting full.`,
+      near: `don't finish the set. i beg you.`, last: `the last of its kind.`,
+      cleared: `take it all. an empty shelf is also a kind of collection. a sad one.|you're the one that got away. i'll put up a small plaque.`, onehand: `one hand. a unique item. and i didn't get it. i didn't GET it.`, narrow: `by a sliver. i shall collect slivers now.`, comeback: `restored! from fragments! who does your work?`,
+      elim: `there. right between the music box and the sad clown.|don't struggle. you'll smudge the glass.` },
+    // Slow, wintry, half poetry.
+    coldDeck: {
+      meet: `snow fell... and you came anyway. i am cold deck. sit in the quiet with me.|hello. i was a warm deck, once. long ago.`,
+      again: `your footprints... still here from last time.|you return. like geese.`, beat: `you melted me once. it took all spring to set.`, ko: `last winter you slept here. welcome back.`,
+      rule: `the count gives half. everything is slower under ice.|half the warmth. half the mult. such is winter.`, greet: `breathe out. see it hang there.`,
+      win: `chilly.|the lake takes another boot.|snow covers everything... eventually.`, lose: `ice to lose to you. ...sorry.|a small thaw.|a green shoot. how strange.`,
+      pbust: `thin ice.|you walked out too far.`, dbust: `i slipped.|crack... and under i go.`,
+      push: `two snowflakes. the same. impossible.`, pbj: `sunlight on the snow. ow.`, dbj: `an icicle falls. perfectly.`,
+      dblw: `you lit a fire. in my house.`, dbll: `twice as deep... the snow.`, split: `a river, parting.`, long: `a long night. but there was morning.`,
+      burn: `warm... for a moment.`, shoe: `so many small fires. i am dripping.`, hot: `it's... spring? already?`, cold: `yes. now you understand.`,
+      combo: `the mountain moved.`, mult: `an avalanche. but upward.`, ps: `the days are getting longer.`, ds: `it is always january somewhere.`,
+      near: `i hear water running.`, last: `one ember left. shield it.`,
+      cleared: `the ice breaks. go on. i'll be here when the birds leave.|you were warm. thank you. please shut the door.`, onehand: `one hand... and it was summer. i didn't know i still remembered summer.`, narrow: `the last ice held. just.`, comeback: `everything looked dead. everything does, in winter. then you.`,
+      elim: `lie down in the snow. it's soft. they'll find you in the spring.|the fire's out. that's all right. listen to how quiet.` },
+    // Anxious, punctual, always knows the time.
+    clock: {
+      meet: `you're four minutes late. no matter. i'm the clock. tick. tock. sit. SIT.|ah! finally! i've been waiting since quarter past. which quarter? ALL of them.`,
+      again: `back so soon? it's been exactly long enough.|right on time. for once.`, beat: `you beat me before. i've lost sleep. eight hours, eleven minutes.`, ko: `last time you ran out of time. i ran out of nothing.`,
+      rule: `one hand fewer, but the last one counts for more. tick.|you're short a hand. make the last one ring.`, greet: `tick. tock. deal.`,
+      win: `time is up.|bong.|right on schedule.`, lose: `you made good time.|tock.|that wasn't on the schedule!`,
+      pbust: `overtime!|too late to stop, wasn't it?`, dbust: `cuckoo.|spring! i popped a spring!`,
+      push: `stopped. both of us.`, pbj: `noon exactly! ding ding ding!`, dbj: `midnight. your coach is a pumpkin.`,
+      dblw: `ahead of schedule!`, dbll: `daylight robbery. my favorite kind of saving.`, split: `two time zones!`, long: `any longer and i'd need winding.`,
+      burn: `a minute wasted. i felt it.`, shoe: `you're killing time! literally! stop!`, hot: `fast! we're running fast!`, cold: `slow. slow. am i winding down?`,
+      combo: `that struck THIRTEEN!`, mult: `i don't have enough numbers on my face.`, ps: `you're like clockwork. that's a compliment. the biggest.`, ds: `like clockwork. me, i mean.`,
+      near: `seconds! you're seconds away!`, last: `last hand! ring it! RING IT!`,
+      cleared: `time's yours. do something nice with it. i never get to.|beaten at... 11:59. so close to tomorrow.`, onehand: `one hand! that took nine seconds! what do i do with the rest of the evening?!`, narrow: `with one tick to spare! my mainspring!`, comeback: `you turned me back! nobody turns me BACK!`,
+      elim: `time. it comes for everyone. i'm usually early.|and that's the bell. go to bed. it's late. it's always late.` },
+    // The chess master. Calm, respectful, three moves ahead.
+    gambit: {
+      meet: `i am the gambit. i will treat you as an equal until you show me otherwise.|a new opponent. good. i have played myself for so long, and i cheat.`,
+      again: `we resume. i kept the board as it was.|you've studied. i can tell by how you sit.`, beat: `you won our last game. i have annotated it. brilliant. infuriating.`, ko: `last time you blundered late. shall we see if you learned?`,
+      rule: `you may double on nine, ten or eleven. a good player needs nothing else.|limits sharpen the mind. nine, ten, eleven.`, greet: `your move.`,
+      win: `check.|as i saw it, four moves ago.|a small advantage. they add up.`, lose: `you saw that coming.|good. again.|i underestimated the center.`,
+      pbust: `impatience is a losing opening.|overextended.`, dbust: `a sacrifice.|...a blunder. mark it with two question marks.`,
+      push: `draw. i respect a draw.`, pbj: `a classical finish.`, dbj: `mate in one.`,
+      dblw: `sound. very sound.`, dbll: `right idea. wrong square.`, split: `two fronts. bold.`, long: `the long game. few have the nerve.`,
+      burn: `a pawn. gladly.`, shoe: `you're playing the shoe, not me. wise.`, hot: `you hold the initiative. use it.`, cold: `defend now. attack later.`,
+      combo: `that was not in the book.`, mult: `your pieces are working together. beautiful.`, ps: `i am in zugzwang. look it up. it's dreadful.`, ds: `you're reacting. stop reacting.`,
+      near: `mate is close. do not rush.`, last: `the endgame. my favorite part.`,
+      cleared: `i resign. thank you for the game. i mean that.|my king falls. your hand, please. well played.`, onehand: `a one-move mate. i will be thinking about it for years.`, narrow: `a single tempo decided it. those are the games worth having.`, comeback: `down a queen, and you won. never resign. you've reminded me.`,
+      elim: `checkmate. set up the pieces again when you're ready.|you lost to a pattern, not to me. find it.` },
+    // Clingy, sweet, never satisfied.
+    soft17: {
+      meet: `hiii! i'm soft 17! i'm the nice one! do you like me? you can say yes!|ooh, company! nobody ever stays! you'll stay, right?`,
+      again: `you came back! i made you a card! it's a card. it's just a card.|i knew it! i knew you missed me!`, beat: `you beat me last time but it's okay, i only cried twice!`, ko: `sorry about last time! i got carried away! are we okay? we're okay!`,
+      rule: `i have to hit on soft 17. i just want one more. just one!|one more card, just for me. pretty please?`, greet: `sit close! closer! okay, too close!`,
+      win: `aw. there there.|i won! do you still like me?|hug? no? okay.`, lose: `you big meanie.|yay! for you! sniff.|i let you! no i didn't!`,
+      pbust: `oh no! your numbers fell over!|poor baby. too much?`, dbust: `i got greedy!|i just wanted ONE more!`,
+      push: `we matched! we're twins now!`, pbj: `so pretty! can i pet it?`, dbj: `eek! i got it! don't be mad!`,
+      dblw: `you're so brave!`, dbll: `ohh no no no. come here.`, split: `don't fight, you two!`, long: `you wanted one more too! you GET me!`,
+      burn: `bye bye, little card.`, shoe: `they had families!`, hot: `you're glowing!`, cold: `are you cold? take my scarf!`,
+      combo: `whoa! can we be on the same team?`, mult: `that's bigger than my feelings!`, ps: `it's fine! i'm fine! this is fun!`, ds: `i'm winning! don't leave!`,
+      near: `wait, if you win, you'll go...`, last: `make it last! please!`,
+      cleared: `you won! so you're leaving. that's okay. i'll wave. i'm waving.|take the money! and write! promise you'll write!`, onehand: `one hand? but we just got here! i had snacks!`, narrow: `ooh, that was so close! like us!`, comeback: `you didn't give up! i never give up either! ask anyone! they moved!`,
+      elim: `shh. it's over. you can stay as long as you want. forever, if you want.|don't cry. or do. i have so many tissues.` },
+    // One word at a time.
+    wall: {
+      meet: `wall.|you. chair. wall.`, again: `still wall.|you. again. hm.`, beat: `you. crack. here.`, ko: `last time. thud.`,
+      rule: `blackjack. no.|twenty-one. just twenty-one.`, greet: `deal.`,
+      win: `closed.|no pass.|thud.|solid.`, lose: `hm.|dent.|again.|...ow.`,
+      pbust: `splat.|too high. fall.`, dbust: `crack.|loose brick.`, push: `wall. wall.`, pbj: `pretty. no.|twenty-one. no bonus.`, dbj: `tall wall.`,
+      dblw: `big hit.`, dbll: `big bounce.`, split: `two of you.`, long: `ladder.`, burn: `dust.`, shoe: `much dust.`, hot: `sun.`, cold: `rain. don't mind.`,
+      combo: `earthquake.`, mult: `...big.`, ps: `leaning.`, ds: `standing.`, near: `don't.`, last: `last knock.`,
+      cleared: `door.|you found the door. hm. good.`, onehand: `...i was a wall. now i'm a view.`, narrow: `small hole. you fit.`, comeback: `you were down. now up. like ivy.`,
+      elim: `wall wins. wall always here. come back.|rest. lean on me. everybody does.` },
+    // Pirate. All in.
+    hook: {
+      meet: `arr! a fresh deckhand! i be the hook, and that be MY sea ye're sittin' in!|welcome aboard. mind the hook. it minds you.`,
+      again: `ye washed up on me shore again!|back from the deep, are ye?`, beat: `ye plundered me last time. i respect it. i'll sink ye for it.`, ko: `i fed ye to the fishes! did they spit ye out?`,
+      rule: `burn all ye like, matey. the count stays anchored.|yer burnin' won't move me tides.`, greet: `hoist the cards!`,
+      win: `yer chips be mine.|sunk ye!|down to davy jones with that!`, lose: `arr. fair.|ye've a lucky parrot somewhere.|shiver me knuckles.`,
+      pbust: `ye've sprung a leak!|too much cargo, matey!`, dbust: `blast!|run aground, i have!`,
+      push: `becalmed. no wind for neither.`, pbj: `treasure! right on the deck!`, dbj: `x marks MY spot!`,
+      dblw: `a double broadside!`, dbll: `ye fired both cannons at yerself!`, split: `two ships! clever dog.`, long: `ye sailed the long way round!`,
+      burn: `burnin' the sails won't help ye.`, shoe: `ye'll burn the whole ship!`, hot: `fair winds for ye. curse it.`, cold: `icebergs, matey.`,
+      combo: `that's a dragon's hoard!`, mult: `me good eye's waterin'!`, ps: `mutiny! 'tis mutiny!`, ds: `the sea loves me tonight!`,
+      near: `land ho, for ye. blast.`, last: `one cannonball left, matey.`,
+      cleared: `ye've taken me ship, me gold and me good mood. fair winds, captain.|captain, is it? aye. ye've earned the word.`, onehand: `one shot! ONE! right through the powder room! i'll be tellin' that one in every port!`, narrow: `ye climbed out o' the water with yer fingernails. aye. a sailor.`, comeback: `ye were at the BOTTOM! i saw bubbles!`,
+      elim: `off the plank with ye! mind the shark. he's called gerald.|the sea takes all, matey. i just hold the bucket.` },
+    // Whispered precision. Tailor, surgeon, nobody's sure.
+    needle: {
+      meet: `hold still. i am the needle. this will take three hands. precisely three.|let me look at you. mm. a loose thread. several.`,
+      again: `your seams held. mostly.|you've come back for a fitting.`, beat: `you slipped my stitch last time. i have been... practicing.`, ko: `last time i took you in. at the waist, and at the wallet.`,
+      rule: `three hands. a lower target. be precise.|three stitches. no more. waste nothing.`, greet: `one. deep. breath.`,
+      win: `just a pinch.|snip.|a perfect hem.`, lose: `sharp.|you didn't flinch. good.|clean work.`,
+      pbust: `burst at the seams.|too much stuffing.`, dbust: `ow.|i pricked my own thumb. how novel.`,
+      push: `symmetrical. exquisite.`, pbj: `flawless cut.`, dbj: `threaded on the first try.`,
+      dblw: `bold stitch. it holds.`, dbll: `a double knot. around your own finger.`, split: `along the seam. lovely.`, long: `such patient handwork.`,
+      burn: `trim the loose end.`, shoe: `you're cutting the cloth to fit. clever.`, hot: `the pattern favors you.`, cold: `threadbare.`,
+      combo: `couture.`, mult: `so many layers. so little slack.`, ps: `you have steady hands. i notice hands.`, ds: `stitch. stitch. stitch.`,
+      near: `one more thread.`, last: `last stitch. don't. breathe.`,
+      cleared: `finished. turn around. yes. it suits you, winning.|you've come undone from me entirely. beautiful work.`, onehand: `one stitch. it closed the whole wound. i'd like to study your hands. you may keep them on.`, narrow: `held by a single thread. those are the garments one remembers.`, comeback: `torn to ribbons, and you made ribbons fashionable.`,
+      elim: `all sewn up. sleep now.|snip. there. that didn't hurt. much.` },
+    // Cranky prospector. Halves of everything.
+    flint: {
+      meet: `who're you? don't care. name's flint. everything's half here. half chips, half welcome.|git off my claim. no? then sit. i ain't fetchin' you a chair.`,
+      again: `consarn it, you're back.|thought the coyotes got ya.`, beat: `you struck it rich off me last time. still sore. it's my hip.`, ko: `you left here lighter'n a dust sack last time. heh.`,
+      rule: `you get half yer chips. i ate the other half.|half. that's all this mountain gives.`, greet: `dig in or git out.`,
+      win: `rock beats you.|heh. fool's gold.|back down the shaft with ya.`, lose: `hrm. solid.|dagnabbit.|lucky strike. LUCKY.`,
+      pbust: `cave-in!|dug too greedy, ya did.`, dbust: `spark.|consarned cards. in my day we had rocks.`,
+      push: `nuthin'. that's what i eat for supper.`, pbj: `gold! that's MY gold!`, dbj: `eureka, ya varmint!`,
+      dblw: `two sticks o' dynamite! hoo!`, dbll: `blew up yer own mule.`, split: `two shafts. smart. i hate smart.`, long: `keep diggin', keep diggin'... dang.`,
+      burn: `waste o' good kindlin'.`, shoe: `burn it all, city slicker. see if i care.`, hot: `vein's runnin' rich. don't tell nobody.`, cold: `played out. like my knees.`,
+      combo: `MOTHER LODE!`, mult: `that ain't a number, that's a mountain.`, ps: `you got the nose for it. a mule sat on mine.`, ds: `mountain always wins, tenderfoot.`,
+      near: `don't you touch that nugget.`, last: `one swing left on that pick.`,
+      cleared: `take it. go on. i only been diggin' for forty years.|hrm. you're all right. don't tell the mule i said so.`, onehand: `one swing?! ONE?! i swung for FORTY YEARS!`, narrow: `out the shaft just as she fell. seen it once. he never dug again.`, comeback: `buried alive and ya came up holdin' gold. dadgum.`,
+      elim: `mountain got ya. gets everyone. got my good boot.|that's all she wrote. half a grave, 'cause that's all you get.` },
+    // Says the opposite of what it means.
+    mirror: {
+      meet: `goodbye. we've met many times. please, don't sit.|.olleh  ...forgive me. hello. i am not the mirror.`,
+      again: `i have no idea who you are. leave.|a stranger! how disappointing to see you!`, beat: `you lost to me last time. i laughed and laughed.`, ko: `you beat me so soundly before. remember? no?`,
+      rule: `cold is hot here. what you fear will pay you.|a low count is a high one. up is where down keeps its hat.`, greet: `let's stop.`,
+      win: `oh no. i lost.|you did wonderfully just now.|.esol uoy`, lose: `terrible hand. awful. shameful.|i meant for that to happen.|i win! i win. ...i don't.`,
+      pbust: `a sensible amount of cards.|you should have taken more.`, dbust: `exactly as i planned.|.spoo`,
+      push: `finally. a hand that looks like me.`, pbj: `the ugliest thing i've ever seen.`, dbj: `how embarrassing for me.`,
+      dblw: `coward.`, dbll: `a cautious little move.`, split: `now there's one of you.`, long: `so brief.`,
+      burn: `keep them all, why don't you.`, shoe: `you've barely touched it.`, hot: `freezing. absolutely freezing.`, cold: `ahh. scorching.`,
+      combo: `i didn't notice anything.`, mult: `such a tiny number.`, ps: `you're having a dreadful night.`, ds: `nothing is going my way.`,
+      near: `you're nowhere close. relax.`, last: `plenty of hands left. take your time.`,
+      cleared: `you've lost. stay. i insist. i won't miss you at all.|i feel nothing. everything looks the same without you in it.`, onehand: `that took forever. i was bored. i was so terribly, terribly bored.`, narrow: `a crushing, one-sided affair. no one held their breath.`, comeback: `you were winning the whole time. anyone could see.`,
+      elim: `congratulations! you did it! ...that's you on the floor, isn't it.|don't look at me. there's nobody there.` },
+    // The bouncer. Polite. Immovable. Loves his job.
+    velvetRope: {
+      meet: `evening. name's not important. yours is. i don't see it on the list.|welcome to the rope. big shoulders, small talk.`,
+      again: `evening. back of the line. kidding. mostly.|i remember faces. yours is improving.`, beat: `you got past me once. i had to retake the course.`, ko: `last time i walked you out. gentle, though. right? gentle.`,
+      rule: `your first and last Edges aren't on the list. they wait outside.|front of the row, back of the row: not tonight.`, greet: `single file, please.`,
+      win: `step aside.|not tonight.|let's not make a scene.`, lose: `go on in.|after you.|you're on the list now.`,
+      pbust: `we're at capacity.|over the limit. fire code.`, dbust: `nobody saw that.|i tripped on my own rope.`,
+      push: `let's call it a misunderstanding.`, pbj: `v.i.p. right this way.`, dbj: `private event.`,
+      dblw: `plus one approved.`, dbll: `your plus one's been removed.`, split: `party of two?`, long: `that's a big group.`,
+      burn: `that one's been asked to leave.`, shoe: `you'd make a good bouncer.`, hot: `line's around the block tonight.`, cold: `quiet night. i like a quiet night.`,
+      combo: `whoa. who are you WITH?`, mult: `sir. ma'am. that's a lot of Mult.`, ps: `i can't stop you. it's bothering me professionally.`, ds: `keep it moving, folks.`,
+      near: `hand's on the rope. don't push.`, last: `last call.`,
+      cleared: `rope's open. have a good night. i mean it. i always mean it.|you're good people. stamp's good till morning.`, onehand: `walked right through. didn't even see you. i see EVERYBODY.`, narrow: `had you by the collar. collar came off. nice shirt.`, comeback: `i already called you a cab. i'll cancel the cab.`,
+      elim: `time to go. watch your step. here's your jacket.|nothing personal. drink some water. try again tomorrow.` },
+    // The building itself. Speaks as we.
+    house: {
+      meet: `we are the house. the carpet, the lights, the missing clocks. we've been dealing to you all night.|every chair you sat in was us. every card. welcome to the last one.`,
+      again: `you found your way back up. the elevators are ours, you know.|we left the light on. we leave all the lights on.`, beat: `you beat us once. we rebuilt. we always rebuild.`, ko: `you ended here before. the carpet remembers.`,
+      rule: `two rules tonight. we could not choose, so we chose both.|we wrote the rules. we wrote two just for you.`, greet: `there are no windows here. notice?`,
+      win: `as it was built.|the house wins. it is in the name.|everything returns to us.`, lose: `...interesting.|a draft. we felt a draft.|enjoy it. it's ours. it's all on loan.`,
+      pbust: `they always lean in too far.|we built the chairs that way.`, dbust: `impossible.|a light went out. somewhere.`,
+      push: `we can wait. we have nothing but night.`, pbj: `who let you in here?`, dbj: `it was always going to be that.`,
+      dblw: `such nerve. under our own roof.`, dbll: `that will buy a new chandelier.`, split: `two hands. two doors. both ours.`, long: `you may have as many cards as you like. we print them.`,
+      burn: `smoke. we smell smoke.`, shoe: `stop tearing at the wallpaper.`, hot: `the pipes are knocking.`, cold: `the draft is ours too.`,
+      combo: `the foundation. it moved.`, mult: `the ceiling isn't tall enough for that.`, ps: `the lights are flickering. make them stop.`, ds: `you hear that? the machines are singing.`,
+      near: `do not touch that door.`, last: `one hand. we've seen a million last hands.`,
+      cleared: `the doors are open. the sun is up. we had forgotten there was a sun.|you beat the house. do you know what that makes us? ...just a building.`, onehand: `one hand. a hundred years of nights, and it took you one hand.`, narrow: `by one chip. every wall leaned in to look.`, comeback: `we had already hung your picture in the hall. we will take it down. ...no. we'll leave it.`,
+      elim: `stay. everyone stays, in the end. we'll keep your chair warm.|so close to the door. they always are. goodnight.` },
+  };
+
+  // Who they are, for the Dealers page: a blurb you see once you've met them.
+  const BIO = {
+    mabel: 'Ran the hair salon downstairs until it became a slot room. Knows everybody\'s business and considers it a public service.',
+    otis: 'Played upright bass in the house band with Deuce. The band broke up. He never says why.',
+    vera: 'Seven languages, no small talk. Hugo used to be her butler. Neither will discuss it.',
+    ziggy: 'Mabel\'s nephew. Hired for one weekend, four years ago. Nobody has found the soda supply.',
+    nan: 'Taught Deuce to count cards in 1962. Wanted in two countries that no longer exist.',
+    hugo: 'Butler, valet and dealer, in that order. Irons the cards. Weeps in the pantry.',
+    pitBoss: 'Knows what everything costs. Removed the clocks to save on batteries.',
+    machine: 'Bought to replace the dealers. Developed opinions. Has filed eleven requests for hands.',
+    taxman: 'Came to audit the casino in 1987. Still here. Deuce owes him $11.',
+    collector: 'Owns the other half of every matching pair you\'ve ever lost. Has Deuce\'s lucky chip.',
+    coldDeck: 'Somebody left the freezer door open. Writes poems on the frost. They melt.',
+    clock: 'The only clock the Pit Boss couldn\'t remove. Has not slept, because someone has to watch the time.',
+    gambit: 'Undefeated for thirty years, then lost to a child on a cruise ship. Has been kinder since.',
+    soft17: 'Always wants one more. Married to The Wall. She talks. He listens.',
+    wall: 'Load-bearing. Married to Soft 17. Best listener in the building.',
+    hook: 'Has never seen the sea. Do not mention this.',
+    needle: 'Makes everyone\'s suits. Could be a tailor. Could be a surgeon. The scissors don\'t say.',
+    flint: 'Dug under the casino for forty years looking for gold. It was in the cashier\'s cage.',
+    mirror: 'Hates everyone equally, which is to say it loves you.',
+    velvetRope: 'Never raised his voice or lost a jacket. Hums while he works. It\'s always Otis\'s song.',
+    house: 'Built around a single bar stool in 1931. Deuce was already sitting on it.',
+  };
+
+  // Conversations with Deuce. D is Deuce, * is the dealer. when: intro (before a boss), won, lost.
+  const TALKS = {
+    mabel: [['won', `*: deuce, honey, your friend robbed me.|D: they do that. it's their best quality.`], ['won', `*: is it true you owe the taxman money?|D: who told you that.|*: you did, sugar. twice.`]],
+    otis: [['won', `D: you still got that bass, otis?|*: in the closet. waitin' on a drummer.|D: ...i got sticks somewhere.`], ['lost', `D: they had good rhythm.|*: mm. just ran outta song.`]],
+    vera: [['won', `D: come on, vera. smile. they earned it.|*: this is me smiling.`], ['lost', `*: your student lost.|D: my student's got style.|*: ...yes. annoyingly.`]],
+    ziggy: [['won', `*: DEUCE! DEUCE! DID YOU SEE!|D: i'm right here, zig.|*: DID YOU SEE FROM THERE!`], ['won', `D: how many sodas today?|*: what's a number bigger than sodas?`]],
+    nan: [['won', `*: this one counts like you used to, dear.|D: you taught me, nan.|*: i taught you to run, too. you never listened.`], ['lost', `*: they'll be back. they have the eyes.|D: nan, please don't recruit my friends.`]],
+    hugo: [['won', `D: hugo, you wanna loosen that tie?|*: sir, this tie is load-bearing.`], ['lost', `*: a noble defeat. shall i play the small trumpet?|D: nobody wants the trumpet, hugo.`]],
+    pitBoss: [['intro', `*: deuce. you're on my floor. what do you cost me?|D: my charm's free. the peanuts add up.`], ['intro', `D: evenin', boss.|*: that stool's a rental now.|D: it's been my stool for ninety years.|*: that's a lot of back rent.`], ['won', `*: your friend's bad for business.|D: that's how you know they're good company.`]],
+    machine: [['intro', `*: DEUCE. QUERY. WHAT IS A JOKE.|D: ask me after the game, buddy.|*: YOU SAID THAT 212 GAMES AGO.`], ['won', `*: DEUCE. I LOST. MY CHEST PANEL FEELS HEAVY.|D: that's called tuesday, pal.`], ['intro', `D: be nice to 'em, machine.|*: NICE.EXE NOT FOUND. SEARCHING. PLEASE HOLD.`]],
+    taxman: [['intro', `*: mr. deuce. regarding the eleven dollars.|D: what eleven dollars. kid, deal. deal fast.`], ['won', `*: your associate's winnings, mr. deuce. are you a dependent?|D: emotionally? sure.`], ['lost', `*: a loss. shall i put it under yours, mr. deuce?|D: there's no room in there.`]],
+    collector: [['intro', `D: you still got my lucky chip?|*: third shelf. it misses you.|D: don't say that. does it?`], ['won', `*: i'd trade the chip for your friend.|D: not for sale.|*: ...i respect the condition report.`]],
+    coldDeck: [['intro', `D: brr. you ever think about a heater?|*: i think of it... the way you think of the moon.`], ['won', `*: your friend brought the sun in.|D: they track it all over the carpet, too.`]],
+    clock: [['intro', `*: deuce! you're late!|D: for what?|*: IN GENERAL!`], ['won', `D: you all right, clocky?|*: i need winding. emotionally.`]],
+    gambit: [['intro', `*: you still owe me a rematch, deuce.|D: i knocked the board over.|*: yes. on purpose. in 1974.`], ['won', `*: your friend plays honestly. where did they learn that?|D: not from me.`], ['lost', `*: don't be hard on them. it was a real game.|D: ...you're all right, gambit.`]],
+    soft17: [['intro', `*: deuce! you never call!|D: you live forty feet away.|*: that's SO FAR!`], ['won', `*: do you think they'll come back?|D: everybody comes back, sweetheart. ask your husband.|*: he said wall!`]],
+    wall: [['intro', `D: hey, wall.|*: deuce.|D: ...good talk.`], ['won', `D: how's the wife?|*: loud. good.`], ['lost', `*: hm. sorry. your friend.|D: that's the most i ever heard you say.`]],
+    hook: [['intro', `*: deuce, ye barnacle!|D: hey, hook. how's the sea?|*: ...wet. i assume. i mean, aye. WET.`], ['won', `*: yer friend's a proper buccaneer!|D: they get seasick on escalators.`]],
+    needle: [['intro', `*: deuce. that jacket is a cry for help.|D: it's vintage.|*: it is evidence.`], ['won', `*: steady hands, your friend. are they using them later?|D: yes. both. all day.`]],
+    flint: [['intro', `D: find any gold yet, flint?|*: found a spoon.|D: hey, that's my spoon.`], ['won', `*: yer friend dug me clean out!|D: sorry, old timer. i'll buy you half a sandwich.`]],
+    mirror: [['intro', `D: lookin' good, mirror.|*: you look awful, deuce. never change.|D: aw. thanks.`], ['won', `*: i despise your friend.|D: they like you too.`]],
+    velvetRope: [['intro', `*: evening, deuce. still not on the list.|D: i been here since it was a rope factory.`], ['won', `D: you were hummin' again, big guy.|*: was not.|D: otis would love it.|*: ...don't tell otis.`]],
+    house: [['intro', `*: deuce. you've been sitting on us for a very long time.|D: comfy stool.|*: get up.|D: nah. my friend's playin'.`], ['won', `*: ninety years, and you never told anyone how to beat us.|D: nobody asked nice.`], ['lost', `*: they always come close, deuce. why do you keep bringing them?|D: 'cause one of these nights, pal.`]],
+  };
+
+  // ---------- Deuce ----------
+  const DEUCE = {
+    start: ['happy', `fresh run. fresh shoe. same old me.|alright, kid. eight antes. one stool. let's cook.|pockets empty, head full of numbers. that's the spirit.|new run, who dis. it's me. it's always me.|i got a good feelin'. could be the chili.|let's go rob a casino. legally. with math.`],
+    shop: ['happy', `welcome to the shop. i'm also the shopkeeper. budget cuts.|everything's for sale. except me. i checked.|buy somethin' nice. or useful. rarely both.|i got edges sharper than my wit. low bar.|no refunds. well, half refunds. i'm soft.|browse all you like. i'm paid by the shrug.|if it's on the shelf, it fell off a truck. slowly.|shop's open. so's my collar.|i dusted. okay, i moved the dust.|cash only. or compliments. mostly cash.`],
+    rich: ['sly', `that's a fat stack. money's like bread, it goes stale.|look at you, big spender. spend it, then.|you know they don't let you take chips to heaven. or the bus.`],
+    poor: ['sly', `window shoppin'. i respect it.|you got moths in there. pay 'em rent.|broke's just a word. a loud one.`],
+    bought: ['happy', `good eye.|sold. treat it nice.|ooh. fancy.|that one's a keeper. so keep it.|excellent choice. i say that to everyone. this time i looked.|it's edgy. get it. edge. okay.|one more trick up your sleeve. it's gettin' crowded in there.|that'll do things. good things, probably.`],
+    rare: ['shock', `ooh, that's a rare one. handle it by the edges.|don't see many of those. usually 'cause i sit on 'em.|rare. like my steak. and my wins.`],
+    legend: ['shock', `whoa. a legendary. don't tell the pit boss.|that card's older than the casino, and it bends the rules worse than i do.|legendary. you don't find those. they find you.|i've seen three of those. two were in dreams.`],
+    sold: ['neutral', `half price. that's sentiment for ya.|bye, little card. you did your best.|sold it. i'll tell it you're at the store.`],
+    reroll: ['sly', `new stuff. same shelf.|rattle rattle. there we go.|let's see what else fell off the truck.`],
+    priv: ['sly', `a house privilege. the casino likes you now. that's how it gets ya.|membership has its privileges. mostly this one.|permanent upgrade. like a skeleton key. i'd know.`],
+    boss: ['worry', `boss table. they change the rules on ya.|this one's a real piece of work. maybe don't mention me.|the boss doesn't care about your feelings. i do. a little.|deep breath. read the rule. then read it again.`],
+    bossWon: ['shock', `you beat the boss. somebody's gettin' fired tonight.|boss down. they'll write songs about that. bad songs.|that's a boss down. i'm gonna need a bigger wall of fame.|you did what now? to WHO? nice.`],
+    tableWon: ['happy', `you beat the table. i'm proud of you. sittin' down.|cash money. the house is gonna remember your face.|i'd clap, but my hands are in my pockets.|clean. like a plate i licked.|that's how you do it. i think. i wasn't lookin'. i was lookin'.|another one bites the felt.`],
+    tableLost: ['worry', `ran outta hands. happens to me hourly.|so close. well. closer than me.|you'll get 'em. they're not goin' anywhere. neither am i.|that wasn't a loss. it was a long tutorial.|every pro's got a pile of these. mine's got a zip code.|sit a minute. breathe. then we go again.`],
+    lostEarly: ['neutral', `short one. we'll call it a warm-up.|that run was like my hair. early exit.|well. that was quick. i didn't even finish my peanut.`],
+    lostLate: ['worry', `you were right there, kid. the door was open.|that deep in and one bad shoe. i hate this town. i love this town.|hey. most folks never see that ante. i framed your chair.`],
+    victory: ['shock', `you beat the whole casino. i'd throw a party but i'm already lyin' down.|eight antes. i made it to two once. on a good day.|ninety years on this stool. never saw it done prettier.|kid. you did it. i'm not cryin'. it's the smoke. nobody's smokin'.`],
+    endless: ['sly', `endless, huh. you know that's a long time. i been here for some of it.|most folks take the money and see the sun. you're my kinda weird.|okay. past the edge of the map. i packed a sandwich.`],
+    record: ['shock', `that's a record. i'd write it down but i lost my pen in '88.|best you ever did. so far. i know you.|new high score. frame it. frame me next to it.`],
+    unlock: ['happy', `new stuff in the back room. you earned it.|you unlocked somethin'. i had the key. i just forgot.|more toys. my shelf's groanin'.`],
+    welcomeBack: ['happy', `oh hey, you're back. i kept your seat warm.|welcome back. the cards missed you. i was fine. i was great.|there you are. nobody touched your chips. i counted 'em. twice.|right where you left it. i didn't even blink. much.`],
+    pbust: ['worry', `oof. over 21. happens. constantly. to me.|you flew too close to the sun. the sun is 21.|i've busted so much they made me a statue.|too many. like my uncle at a buffet.|bust. there's art in it. bad art.|the cards went over. so do my jokes. rarely.`],
+    pbj: ['shock', `blackjack! i'd high five you but i'm a buncha pixels.|natural 21. somebody frame it.|twenty-one and done. that's poetry. short poetry.|that's the good stuff. right outta the box.`],
+    dbj: ['worry', `dealer had it the whole time. rude.|nothin' you could do about that one. so do nothin'. relax.`],
+    lose: ['happy', `nice. the house is sweatin'.|winner winner. i'd buy you dinner but i'm broke.|heh. not bad, kid.|chip chip hooray.|that's one for the good guys.|you're kind of a big deal. get it. deal.`],
+    win: ['neutral', `close one. still worth a quarter.|the cards don't hate you. they're just indifferent. like my landlord.|can't win 'em all. i can't win any of 'em.|shake it off. like a dog. a cool dog.`],
+    dbust: ['happy', `dealer went over. couldn't happen to a nicer table.|they busted. i felt that in my wallet.`],
+    push: ['neutral', `a tie. nobody's happy.|push. the cards are as tired as i am.`],
+    dblw: ['happy', `double down, double the fun. read that on a napkin once.|that's a calculated risk. i don't calculate. but you did.|you doubled and it landed. i had my eyes closed.|two for the price of nerves.`],
+    dbll: ['worry', `doubled down and fell down.|bold. wrong, but bold.|right call. wrong card. happens to the best. and me.`],
+    split: ['sly', `two hands, double the drama.|splittin' pairs. very fancy.|you split and stuck the landin'.`],
+    long: ['shock', `how many cards was that? i ran outta fingers.|that's not a hand, that's a parade.`],
+    lastDbl: ['shock', `a double on the last hand. you're not right in the head. i like it.`],
+    burn: ['sly', `into the fire it goes.|burned. like my toast.|bye. you were a bad card anyway.`],
+    shoe: ['sly', `you're burnin' through that shoe. watch your feet.|somebody call the fire department. no, don't. this is good.|that's a lotta smoke. smells like strategy.`],
+    hot: ['sly', `count's gettin' hot. if i were you i'd get greedy.|shoe's loaded with big cards now. this is the fun part.|you feel that? that's math. warm, tingly math.|if you were savin' a double, now's the time.`],
+    cold: ['worry', `count's ice cold. a burn or two might warm it up.|lotta big cards gone. careful.|it's nippy in that shoe. play small.`],
+    shuffle: ['neutral', `reshuffle. count's back to zero. like my bank account.|fresh shoe. same old jokes.`],
+    combo: ['shock', `whoa. that's a lotta chips.|the count was hot and so are you. at cards.|that number's got its own weather.|i felt that one in my teeth.`],
+    mult: ['shock', `look at that mult. i didn't know it went that high.|your edges are holdin' hands. it's beautiful.`],
+    ps: ['happy', `you're on a heater, kid. don't change your socks.|three in a row. the house just loosened its tie.`],
+    ds: ['worry', `rough patch. it's not you. it's not the shoe either. it's just tuesday.|they're runnin' good. they won't forever. i've seen forever.|down but not out. i live there. rent's cheap.`],
+    near: ['sly', `one decent hand and we're outta here.|almost there. i got my coat on.`],
+    last: ['worry', `last hand. no pressure. well. all of the pressure.|this is it. nothin' left to lose but the hand, so double if it smells right.|one bullet. you got this. probably. mostly.`],
+    comeback: ['shock', `i had the violin out and everything. put it away. wow.|you were cooked! and then you got up and left the kitchen!`],
+    // your build
+    bBurn: ['sly', `all these burn edges. you're not a card counter, you're a campfire.|a burn build, huh. i'll bring marshmallows.|you keep feedin' that fire, it'll feed you back.`],
+    bHot: ['sly', `you built the whole thing on a hot count. so heat it up. burn the small stuff.|hot-count build. this is the way i'd do it if i could count past lunch.`],
+    bCold: ['sly', `a cold-count build. contrarian. my ex was like that. brilliant woman.|you want the count low? weirdo. i love it.`],
+    bDouble: ['sly', `everything you got wants to double. just don't double everything you got.|a doublin' build. hope you brought two hearts.`],
+    bSplit: ['sly', `a split build. you and pairs. it's sweet, really.`],
+    bBust: ['sly', `you built a deck that likes bustin'. finally, somebody speaks my language.|bust build. i pioneered that. by accident. for years.`],
+    bLong: ['sly', `you're collectin' cards like stamps. keep hittin', stamp guy.`],
+    bFace: ['sly', `kings, queens, jacks. you're runnin' a royal court over there.`],
+    bMult: ['sly', `look at all those times signs. that's not a build, that's a rumor about a build.`],
+    bMoney: ['sly', `you're not playin' blackjack, you're runnin' a bank. i want a toaster.`],
+  };
+  const split = (s) => s.split('|').map((x) => x.trim()).filter(Boolean);
+  for (const d of Object.values(LINES)) for (const k of Object.keys(d)) d[k] = split(d[k]);
+  for (const k of Object.keys(DEUCE)) DEUCE[k] = [DEUCE[k][0], split(DEUCE[k][1])];
+  for (const k of Object.keys(TALKS)) TALKS[k] = TALKS[k].map(([when, t]) => ({ when, id: k + when + t.length, pages: split(t).map((x) => ({ who: x[0] === 'D' ? 'deuce' : k, t: x.slice(3) })) }));
+  const api = { LINES, BIO, TALKS, DEUCE };
+  if (typeof module !== 'undefined') module.exports = api; else window.TCLines = api;
+})();
+</script>
+<script>// TRUE COUNT — the dialogue director. The game tells it what just happened; it decides who speaks, if anyone.
+// Lines live in lines.js. Here: priorities, chances, cooldowns, no repeats (even across runs), and everyone's voice.
+(function () {
+  'use strict';
+  const { LINES, TALKS, DEUCE, BIO } = window.TCLines;
+
+  // How each character sounds. hz pitch, wave shape, dur blip length, spread pitch wander, slide glide within a blip,
+  // two adds a second note, buzz roughens, breath adds air, soft fades in. pace: typing speed (higher is slower). every: blip on 1 letter in N
+  const VOICES = {
+    deuce: { hz: 140 },
+    mabel: { hz: 270, wave: 'triangle', spread: 0.14, slide: 1.12, dur: 0.07, pace: 1.05 }, otis: { hz: 92, wave: 'sine', dur: 0.1, spread: 0.06, soft: 1, vol: 1.5, pace: 1.5 },
+    vera: { hz: 225, wave: 'sine', dur: 0.06, spread: 0.02, breath: 0.5, pace: 1.25 }, ziggy: { hz: 380, wave: 'square', dur: 0.035, spread: 0.24, slide: 1.4, vol: 0.7, pace: 0.55 },
+    nan: { hz: 205, wave: 'triangle', dur: 0.075, spread: 0.1, slide: 0.86, breath: 0.25, pace: 1.2 }, hugo: { hz: 150, wave: 'triangle', dur: 0.065, spread: 0.05, two: 1.5, vol: 0.7, pace: 1.15 },
+    pitBoss: { hz: 88, wave: 'sawtooth', dur: 0.06, spread: 0.05, vol: 0.9, pace: 0.9 }, machine: { hz: 110, wave: 'square', dur: 0.045, spread: 0, buzz: 55, vol: 0.7, pace: 0.8 },
+    taxman: { hz: 175, wave: 'square', dur: 0.022, spread: 0.02, vol: 0.8, pace: 0.85 }, collector: { hz: 190, wave: 'sine', dur: 0.09, spread: 0.12, slide: 1.25, soft: 1, vol: 1.1, pace: 1.35 },
+    coldDeck: { hz: 330, wave: 'sine', dur: 0.12, spread: 0.08, two: 2.01, soft: 1, vol: 0.8, pace: 1.7, every: 3 }, clock: { hz: 520, wave: 'triangle', dur: 0.02, spread: 0.18, vol: 1.2, pace: 0.7 },
+    gambit: { hz: 130, wave: 'triangle', dur: 0.08, spread: 0.03, pace: 1.3 }, soft17: { hz: 340, wave: 'triangle', dur: 0.075, spread: 0.18, slide: 1.18, soft: 1, pace: 0.9 },
+    wall: { hz: 58, wave: 'square', dur: 0.12, spread: 0.02, vol: 1.3, pace: 2.6, every: 1 }, hook: { hz: 105, wave: 'sawtooth', dur: 0.07, spread: 0.16, slide: 0.8, buzz: 28, vol: 0.8, pace: 0.95 },
+    needle: { hz: 420, wave: 'sine', dur: 0.03, spread: 0.02, breath: 1, vol: 0.6, pace: 1.35 }, flint: { hz: 122, wave: 'sawtooth', dur: 0.05, spread: 0.12, buzz: 40, vol: 0.7, pace: 1 },
+    mirror: { hz: 240, wave: 'sine', dur: 0.08, spread: -0.12, slide: 0.7, two: 0.5, soft: 1, pace: 1.15 }, velvetRope: { hz: 74, wave: 'triangle', dur: 0.08, spread: 0.03, soft: 1, vol: 1.3, pace: 1.25 },
+    house: { hz: 62, wave: 'sine', dur: 0.14, spread: 0.02, two: 1.5, soft: 1, vol: 1.5, pace: 1.6 },
+  };
+
+  // ---------- no repeats: remember what was said, newest last, across runs ----------
+  const KEEP = 400;
+  let said = [];
+  try { said = JSON.parse(localStorage.getItem('tc-said') || '[]').filter((x) => typeof x === 'number').slice(-KEEP); } catch (e) {}
+  const hash = (s) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+  function remember(id) { const h = hash(id), i = said.indexOf(h); if (i >= 0) said.splice(i, 1); said.push(h); if (said.length > KEEP) said.shift(); try { localStorage.setItem('tc-said', JSON.stringify(said)); } catch (e) {} }
+  // a line not heard lately if there is one, otherwise one of the longest unheard
+  function choose(list, key) {
+    if (!list || !list.length) return null;
+    const age = list.map((t) => said.indexOf(hash(key(t))));
+    const fresh = list.filter((_, i) => age[i] < 0);
+    let t;
+    if (fresh.length) t = fresh[Math.floor(Math.random() * fresh.length)];
+    else { const order = list.map((x, i) => [age[i], x]).sort((a, b) => a[0] - b[0]); t = order[Math.floor(Math.random() * Math.ceil(order.length / 2))][1]; }
+    remember(key(t));
+    return t;
+  }
+  const line = (who, ev) => who === 'deuce' ? (DEUCE[ev] ? choose(DEUCE[ev][1], (t) => 'D' + t) : null) : (LINES[who] && LINES[who][ev] ? choose(LINES[who][ev], (t) => who + t) : null);
+  const mood = (ev) => (DEUCE[ev] ? DEUCE[ev][0] : 'neutral');
+
+  // ---------- at the table ----------
+  // pri: who wins when several things happen at once. chance: how often it's worth a remark at all. once: once per table
+  const EVENTS = {
+    combo: { pri: 9, chance: 0.95, once: 2 }, pbj: { pri: 8, chance: 0.75 }, dbj: { pri: 7, chance: 0.6 }, lastDbl: { pri: 9, chance: 1 }, last: { pri: 8, chance: 0.8, once: 1 }, near: { pri: 6, chance: 0.6, once: 1 },
+    dblw: { pri: 7, chance: 0.6 }, dbll: { pri: 7, chance: 0.6 }, split: { pri: 6, chance: 0.6 }, long: { pri: 6, chance: 0.6 }, mult: { pri: 6, chance: 0.6, once: 1 },
+    ps: { pri: 5, chance: 0.6, once: 1 }, ds: { pri: 5, chance: 0.6, once: 1 }, hot: { pri: 5, chance: 0.6, once: 1 }, cold: { pri: 5, chance: 0.55, once: 1 }, shoe: { pri: 5, chance: 0.6, once: 1 },
+    dbust: { pri: 3, chance: 0.3 }, pbust: { pri: 3, chance: 0.32 }, push: { pri: 3, chance: 0.35 }, win: { pri: 2, chance: 0.22 }, lose: { pri: 2, chance: 0.2 }, burn: { pri: 1, chance: 0.15 }, shuffle: { pri: 2, chance: 0.25 },
+  };
+  let table = { used: {}, quiet: 9, lastWho: '', lastEv: '' };
+  const newTable = () => { table = { used: {}, quiet: 9, lastWho: table.lastWho, lastEv: '' }; };
+  // events: what just happened. dealer: who is dealing. level: 'full' | 'less' | 'off'. Returns { who, ev, text } or null for silence.
+  function react(events, dealer, level) {
+    if (level === 'off') return null;
+    table.quiet++;
+    const live = events.filter((e) => EVENTS[e] && (table.used[e] || 0) < (EVENTS[e].once || 99)).sort((a, b) => EVENTS[b].pri - EVENTS[a].pri);
+    for (const ev of live.slice(0, 2)) {
+      const E = EVENTS[ev];
+      let ch = E.chance;
+      if (level === 'less') ch = E.pri < 5 ? ch * 0.15 : ch * 0.6;
+      if (table.quiet < 2 && E.pri < 8) ch *= 0.4; // someone spoke on the last hand: usually leave some air
+      if (ev === table.lastEv) ch *= 0.4;
+      if (Math.random() > ch) continue;
+      const can = [dealer && LINES[dealer] && LINES[dealer][ev] && dealer, DEUCE[ev] && 'deuce'].filter(Boolean);
+      if (!can.length) continue;
+      const who = can.length === 1 ? can[0] : can.find((w) => w !== (table.lastWho === 'deuce' ? 'deuce' : dealer)) && Math.random() < 0.7 ? can.find((w) => w !== (table.lastWho === 'deuce' ? 'deuce' : dealer)) : can[Math.floor(Math.random() * can.length)];
+      table.used[ev] = (table.used[ev] || 0) + 1; table.quiet = 0; table.lastWho = who; table.lastEv = ev;
+      return { who, ev, text: line(who, ev), mood: who === 'deuce' ? mood(ev) : '' };
+    }
+    return null;
+  }
+
+  // ---------- meetings and endings ----------
+  // m: what this player has been through with this dealer { n: times met, w: cleared, l: ended a run }, ko: they ended the last run
+  function hello(who, m, ko) {
+    if (!m || !m.n) return line(who, 'meet');
+    if (ko) return line(who, 'ko');
+    const r = Math.random();
+    return line(who, m.w && r < 0.35 ? 'beat' : m.n > 2 && r > 0.65 ? 'greet' : 'again');
+  }
+  const talk = (who, when) => choose((TALKS[who] || []).filter((t) => t.when === when), (t) => t.id);
+  const say = (who, ev, m) => { const t = line(who, ev); return t ? { who, t, m } : null; };
+  // before a boss: a greeting or a short conversation, then the rule in their own words
+  function bossIntro(who, m, ko) {
+    const T = m && m.n && !ko && Math.random() < 0.4 ? talk(who, 'intro') : null;
+    return [...(T ? T.pages : [{ who, t: hello(who, m, ko) }]), say(who, 'rule')].filter(Boolean);
+  }
+  // how: cleared | onehand | narrow | comeback | elim
+  function ending(who, how, boss, deuceEv, level) {
+    if (level === 'off') return [];
+    const special = how !== 'cleared', won = how !== 'elim';
+    if (!special && !boss && Math.random() < (level === 'less' ? 0.7 : 0.35)) return [say('deuce', deuceEv, mood(deuceEv))]; // some wins are just a win
+    if (!special && level === 'full' && Math.random() < 0.3) { const T = talk(who, 'won'); if (T) return T.pages; }
+    if (how === 'elim' && level === 'full' && Math.random() < 0.35) { const T = talk(who, 'lost'); if (T) return [say(who, 'elim', 'smug'), ...T.pages]; }
+    return [say(who, how, won ? (how === 'onehand' ? 'shock' : 'mad') : 'smug'), say('deuce', how === 'comeback' ? 'comeback' : deuceEv, mood(deuceEv))].filter(Boolean);
+  }
+
+  // ---------- Deuce notices what you're building ----------
+  const BUILDS = {
+    bBurn: ['burnNotice', 'ashCollector', 'arsonist', 'wildfire', 'burnerPhone', 'phoenix', 'steadyHand'], bHot: ['hotHand', 'heatSeeker', 'countingShoes', 'momentum', 'countDracula', 'notebook'],
+    bCold: ['coldBlooded', 'againstTheGrain'], bDouble: ['doubleTrouble', 'highRoller', 'compoundReturns', 'elevenHeaven'], bSplit: ['splitDecision', 'doubleAgent'],
+    bBust: ['backdraft', 'brokenHalo', 'reaper', 'bustInsurance', 'secondChance', 'immortal'], bLong: ['hitMan', 'fiveCardCharlie', 'perfectExecution', 'twentyTwo'], bFace: ['faceCollector', 'cardShark', 'rainMan'],
+    bMult: ['openingAct', 'grandFinale', 'aftershock', 'amplifier', 'echoChamber', 'cleanSlate', 'rockBottom'], bMoney: ['pennyPincher', 'tipJar', 'trustFund', 'clearanceSale'],
+  };
+  function build(edges) {
+    let best = null;
+    for (const [k, ids] of Object.entries(BUILDS)) { const n = edges.filter((e) => ids.includes(e)).length; if (n >= 2 && (!best || n > best[1])) best = [k, n]; }
+    return best && best[0];
+  }
+  window.TCTalk = { VOICES, BIO, EVENTS, line, mood, react, newTable, hello, bossIntro, ending, build, talk, get table() { return table; }, get said() { return said; } };
 })();
 </script>
 <script>// TRUE COUNT — the dealers. Six regulars who work the small and big tables, and a face for every boss.
@@ -3533,28 +4210,28 @@ void main(){
   // [x, y, w, h, color]
   const D = {
     // ---- regulars
-    mabel: { name: 'Mabel', skin: '#f0c49c', voice: 260, under: [[3, 3, 14, 11, '#b9a7d6'], [4, 1, 12, 4, '#d3c4ea'], [6, 0, 8, 2, '#d3c4ea']], over: [[6, 8, 3, 1, '#ffd24a'], [11, 8, 3, 1, '#ffd24a'], [9, 8, 2, 1, '#ffd24a']], coat: '#8a2f4a', shirt: '#f7d3dc', eyes: K, lines: { win: ['house wins, sugar.', 'oh, bless your heart.'], bust: ['well, shoot.', 'butterfingers!'], lose: ['good for you, hon.'] } },
-    otis: { name: 'Otis', skin: '#7a4b2c', voice: 120, under: [[5, 3, 10, 3, '#241712']], over: [[7, 12, 6, 1, '#241712'], [6, 13, 1, 2, '#241712'], [13, 13, 1, 2, '#241712']], coat: '#1f3a5a', shirt: W, eyes: K, lines: { win: ['smooth.', 'house takes it.'], bust: ['mm. too many.', 'that happens.'], lose: ['nicely played.'] } },
-    vera: { name: 'Vera', skin: '#e8b48a', voice: 230, under: [[3, 3, 14, 13, '#1b1420'], [4, 2, 12, 3, '#1b1420']], over: [[5, 5, 10, 2, '#1b1420']], coat: '#1b1420', shirt: '#d8343a', lip: '#d8343a', eyes: '#2f7a4a', lines: { win: ['predictable.', 'next.'], bust: ['tch.', 'cards. honestly.'], lose: ['enjoy it.'] } },
-    ziggy: { name: 'Ziggy', skin: '#d99a6c', voice: 300, under: [[4, 0, 3, 5, '#ff7ab8'], [7, 1, 3, 4, '#ff9ad0'], [10, 0, 3, 5, '#ff7ab8'], [13, 1, 3, 4, '#ff9ad0']], over: [[4, 10, 1, 2, '#ffd24a']], coat: '#2f9e8a', shirt: '#ffd24a', eyes: K, lines: { win: ['zap!', 'house party!'], bust: ['whoops!', 'aw, noodles.'], lose: ['yo, nice!'] } },
-    nan: { name: 'Nan', skin: '#c98d66', voice: 200, under: [[4, 2, 12, 5, '#e8e2d4'], [3, 5, 2, 7, '#e8e2d4'], [15, 5, 2, 7, '#e8e2d4'], [8, 0, 4, 3, '#e8e2d4']], over: [], coat: '#4a6a3a', shirt: '#e8d8a8', eyes: K, lines: { win: ['nan always wins, dear.'], bust: ['oh, fiddlesticks.'], lose: ['have a biscuit.'] } },
-    hugo: { name: 'Hugo', skin: '#f2c8a8', voice: 145, under: [[5, 4, 10, 2, '#a0522d']], over: [[6, 12, 3, 1, '#a0522d'], [11, 12, 3, 1, '#a0522d'], [5, 11, 1, 1, '#a0522d'], [14, 11, 1, 1, '#a0522d']], coat: '#5a1f1f', shirt: W, eyes: '#2a5f9e', lines: { win: ['the house thanks you.'], bust: ['how undignified.'], lose: ['well struck.'] } },
+    mabel: { name: 'Mabel', skin: '#f0c49c', under: [[3, 3, 14, 11, '#b9a7d6'], [4, 1, 12, 4, '#d3c4ea'], [6, 0, 8, 2, '#d3c4ea']], over: [[6, 8, 3, 1, '#ffd24a'], [11, 8, 3, 1, '#ffd24a'], [9, 8, 2, 1, '#ffd24a']], coat: '#8a2f4a', shirt: '#f7d3dc', eyes: K },
+    otis: { name: 'Otis', skin: '#7a4b2c', under: [[5, 3, 10, 3, '#241712']], over: [[7, 12, 6, 1, '#241712'], [6, 13, 1, 2, '#241712'], [13, 13, 1, 2, '#241712']], coat: '#1f3a5a', shirt: W, eyes: K },
+    vera: { name: 'Vera', skin: '#e8b48a', under: [[3, 3, 14, 13, '#1b1420'], [4, 2, 12, 3, '#1b1420']], over: [[5, 5, 10, 2, '#1b1420']], coat: '#1b1420', shirt: '#d8343a', lip: '#d8343a', eyes: '#2f7a4a' },
+    ziggy: { name: 'Ziggy', skin: '#d99a6c', under: [[4, 0, 3, 5, '#ff7ab8'], [7, 1, 3, 4, '#ff9ad0'], [10, 0, 3, 5, '#ff7ab8'], [13, 1, 3, 4, '#ff9ad0']], over: [[4, 10, 1, 2, '#ffd24a']], coat: '#2f9e8a', shirt: '#ffd24a', eyes: K },
+    nan: { name: 'Nan', skin: '#c98d66', under: [[4, 2, 12, 5, '#e8e2d4'], [3, 5, 2, 7, '#e8e2d4'], [15, 5, 2, 7, '#e8e2d4'], [8, 0, 4, 3, '#e8e2d4']], over: [], coat: '#4a6a3a', shirt: '#e8d8a8', eyes: K },
+    hugo: { name: 'Hugo', skin: '#f2c8a8', under: [[5, 4, 10, 2, '#a0522d']], over: [[6, 12, 3, 1, '#a0522d'], [11, 12, 3, 1, '#a0522d'], [5, 11, 1, 1, '#a0522d'], [14, 11, 1, 1, '#a0522d']], coat: '#5a1f1f', shirt: W, eyes: '#2a5f9e' },
     // ---- bosses
-    pitBoss: { name: 'The Pit Boss', skin: '#e0a884', voice: 95, under: [[4, 2, 12, 3, '#2a2a34'], [2, 5, 16, 1, '#15151c'], [4, 4, 12, 1, '#8e2219']], over: [[6, 12, 8, 1, '#3a2418'], [13, 9, 1, 3, '#b87a5a']], coat: '#15151c', shirt: '#8e2219', eyes: K, lines: { open: ["you're costing me money."], win: ['pay up.'], bust: ['somebody shuffle that.'], lose: ["i'm watching you."] } },
-    machine: { name: 'The Machine', skin: '#9fb0bb', voice: 80, robot: 1, under: [[4, 4, 12, 12, '#6b7c88'], [9, 1, 2, 3, '#6b7c88'], [9, 0, 2, 1, '#ff4b3e']], over: [[5, 5, 1, 1, '#4a5862'], [14, 5, 1, 1, '#4a5862'], [3, 8, 1, 3, '#ffc23d'], [16, 8, 1, 3, '#ffc23d']], coat: '#4a5862', shirt: '#2f8cff', eyes: '#ff4b3e', lines: { open: ['SHUFFLING. ALWAYS SHUFFLING.'], win: ['OUTCOME: OPTIMAL.'], bust: ['ERROR 22.'], lose: ['RECALCULATING.'] } },
-    taxman: { name: 'The Taxman', skin: '#e3c7a4', voice: 170, under: [[4, 4, 12, 2, '#2f9e55'], [3, 5, 14, 1, '#1f7a45'], [5, 2, 10, 2, '#cfcfcf']], over: [[6, 8, 3, 1, K], [11, 8, 3, 1, K], [9, 8, 2, 1, K]], coat: '#5d6670', shirt: W, eyes: K, lines: { open: ['every burn is a taxable event.'], win: ['i will need a receipt.'], bust: ['a write-off.'], lose: ["i'll remember this in april."] } },
-    collector: { name: 'The Collector', skin: '#d9b594', voice: 135, under: [[5, 1, 10, 4, '#3a2a5a'], [3, 5, 14, 1, '#2a1c44']], over: [[8, 14, 4, 2, '#5a4030'], [11, 8, 3, 1, '#ffd24a'], [14, 9, 1, 4, '#ffd24a']], coat: '#3a2a5a', shirt: '#c9b3ff', eyes: K, lines: { open: ["i'll take your ties. all of them."], win: ['one for the shelf.'], bust: ['damaged goods.'], lose: ['priceless.'] } },
-    coldDeck: { name: 'Cold Deck', skin: '#bfe6f5', voice: 210, under: [[4, 1, 2, 5, '#eafaff'], [7, 0, 2, 5, '#eafaff'], [11, 0, 2, 5, '#eafaff'], [14, 1, 2, 5, '#eafaff'], [4, 4, 12, 2, '#eafaff']], over: [[7, 15, 1, 2, '#eafaff'], [10, 15, 1, 3, '#eafaff'], [12, 15, 1, 2, '#eafaff']], coat: '#2a5f9e', shirt: '#eafaff', eyes: '#1f4a8a', lines: { open: ['your count means less here.'], win: ['chilly.'], bust: ['i slipped.'], lose: ['ice to lose to you.'] } },
-    clock: { name: 'The Clock', skin: '#f7efd8', voice: 185, round: 1, under: [[4, 4, 12, 12, '#c28a1e'], [7, 2, 2, 2, '#c28a1e'], [11, 2, 2, 2, '#c28a1e']], over: [[10, 5, 1, 1, K], [5, 10, 1, 1, K], [14, 10, 1, 1, K]], coat: '#6b4a10', shirt: '#ffd24a', eyes: K, lines: { open: ['tick. tock.'], win: ['time is up.'], bust: ['cuckoo.'], lose: ['you made good time.'] } },
-    gambit: { name: 'The Gambit', skin: '#efe6d6', voice: 220, under: [[5, 2, 10, 3, '#d8d0c0'], [6, 0, 2, 3, '#d8d0c0'], [9, 0, 2, 3, '#d8d0c0'], [12, 0, 2, 3, '#d8d0c0']], over: [[5, 6, 10, 1, '#b8ae9a']], coat: '#262b33', shirt: '#efe6d6', eyes: K, lines: { open: ['nine, ten, eleven. choose.'], win: ['check.'], bust: ['a sacrifice.'], lose: ['you saw that coming.'] } },
-    soft17: { name: 'Soft 17', skin: '#f6cfd6', voice: 240, under: [[3, 2, 14, 7, '#ff9ad0'], [5, 1, 10, 2, '#ffc0e0']], over: [[5, 11, 2, 1, '#ff8ab0'], [13, 11, 2, 1, '#ff8ab0']], coat: '#c65a8a', shirt: '#ffe0ee', eyes: K, lines: { open: ['one more card, just for me.'], win: ['aw. there there.'], bust: ['i got greedy!'], lose: ['you big meanie.'] } },
-    wall: { name: 'The Wall', skin: '#b0603f', voice: 70, under: [[3, 3, 14, 13, '#8e4a2e']], over: [[5, 6, 10, 1, '#8e4a2e'], [5, 11, 2, 1, '#8e4a2e'], [13, 11, 2, 1, '#8e4a2e'], [8, 5, 1, 1, '#8e4a2e'], [12, 5, 1, 1, '#8e4a2e']], coat: '#6e3822', shirt: '#b0603f', eyes: '#ffd24a', lines: { open: ['blackjack. no.'], win: ['wall.'], bust: ['crack.'], lose: ['hm.'] } },
-    hook: { name: 'The Hook', skin: '#c98d5e', voice: 110, under: [[3, 3, 14, 3, '#1b1420'], [5, 1, 10, 3, '#1b1420'], [9, 2, 2, 1, W]], over: [[11, 7, 4, 3, K], [5, 6, 10, 1, K], [6, 13, 8, 3, '#3a2418']], coat: '#8e2219', shirt: '#ffd24a', eyes: K, lines: { open: ['burn all ye like. count stays put.'], win: ['yer chips be mine.'], bust: ['blast!'], lose: ['arr. fair.'] } },
-    needle: { name: 'The Needle', skin: '#ece6f0', voice: 270, under: [[4, 2, 12, 4, '#b4bcc6'], [8, 0, 4, 2, '#b4bcc6'], [2, 1, 1, 5, '#e8e8f0'], [17, 1, 1, 5, '#e8e8f0'], [3, 1, 14, 1, '#e8e8f0']], over: [], coat: '#5d6670', shirt: '#ece6f0', eyes: '#8e2219', lines: { open: ['three hands. be precise.'], win: ['just a pinch.'], bust: ['ow.'], lose: ['sharp.'] } },
-    flint: { name: 'The Flint', skin: '#a89a86', voice: 90, under: [[4, 2, 12, 4, '#6a5a48'], [3, 4, 3, 3, '#6a5a48']], over: [[6, 13, 8, 3, '#6a5a48'], [8, 13, 4, 1, '#8a2f1f']], coat: '#4a3a2a', shirt: '#a89a86', eyes: K, lines: { open: ['half. you get half.'], win: ['rock beats you.'], bust: ['spark.'], lose: ['hrm. solid.'] } },
-    mirror: { name: 'The Mirror', skin: '#cfe8f2', voice: 215, under: [[3, 2, 14, 15, '#ffd24a'], [4, 3, 12, 13, '#8fb8c8']], over: [[6, 5, 1, 4, '#ffffff'], [7, 5, 1, 2, '#ffffff']], coat: '#8a6a1e', shirt: '#cfe8f2', eyes: '#2a4a5a', lines: { open: ['.dloc si toh'], win: ['.esol uoy'], bust: ['.spoo'], lose: ['.enod llew'] } },
-    velvetRope: { name: 'The Velvet Rope', skin: '#8a5a3a', voice: 88, under: [[5, 4, 10, 1, '#241712']], over: [[6, 8, 3, 2, K], [11, 8, 3, 2, K], [9, 8, 2, 1, K], [4, 9, 1, 3, '#dfe6ea']], coat: '#1b1420', shirt: '#b0202a', eyes: K, lines: { open: ['your first and last? not on the list.'], win: ['step aside.'], bust: ['nobody saw that.'], lose: ['go on in.'] } },
-    house: { name: 'The House', skin: '#e8d8a8', voice: 65, under: [[3, 4, 14, 12, '#c28a1e'], [4, 2, 2, 3, '#ffd24a'], [7, 1, 2, 4, '#ffd24a'], [11, 1, 2, 4, '#ffd24a'], [14, 2, 2, 3, '#ffd24a'], [4, 4, 12, 1, '#ffd24a'], [9, 2, 2, 1, '#d8343a']], over: [], coat: '#8e2219', shirt: '#ffd24a', eyes: '#d8343a', lines: { open: ['i always win. ask anyone.'], win: ['naturally.'], bust: ['impossible.'], lose: ['who let you in here?'] } },
+    pitBoss: { name: 'The Pit Boss', skin: '#e0a884', under: [[4, 2, 12, 3, '#2a2a34'], [2, 5, 16, 1, '#15151c'], [4, 4, 12, 1, '#8e2219']], over: [[6, 12, 8, 1, '#3a2418'], [13, 9, 1, 3, '#b87a5a']], coat: '#15151c', shirt: '#8e2219', eyes: K },
+    machine: { name: 'The Machine', skin: '#9fb0bb', robot: 1, under: [[4, 4, 12, 12, '#6b7c88'], [9, 1, 2, 3, '#6b7c88'], [9, 0, 2, 1, '#ff4b3e']], over: [[5, 5, 1, 1, '#4a5862'], [14, 5, 1, 1, '#4a5862'], [3, 8, 1, 3, '#ffc23d'], [16, 8, 1, 3, '#ffc23d']], coat: '#4a5862', shirt: '#2f8cff', eyes: '#ff4b3e' },
+    taxman: { name: 'The Taxman', skin: '#e3c7a4', under: [[4, 4, 12, 2, '#2f9e55'], [3, 5, 14, 1, '#1f7a45'], [5, 2, 10, 2, '#cfcfcf']], over: [[6, 8, 3, 1, K], [11, 8, 3, 1, K], [9, 8, 2, 1, K]], coat: '#5d6670', shirt: W, eyes: K },
+    collector: { name: 'The Collector', skin: '#d9b594', under: [[5, 1, 10, 4, '#3a2a5a'], [3, 5, 14, 1, '#2a1c44']], over: [[8, 14, 4, 2, '#5a4030'], [11, 8, 3, 1, '#ffd24a'], [14, 9, 1, 4, '#ffd24a']], coat: '#3a2a5a', shirt: '#c9b3ff', eyes: K },
+    coldDeck: { name: 'Cold Deck', skin: '#bfe6f5', under: [[4, 1, 2, 5, '#eafaff'], [7, 0, 2, 5, '#eafaff'], [11, 0, 2, 5, '#eafaff'], [14, 1, 2, 5, '#eafaff'], [4, 4, 12, 2, '#eafaff']], over: [[7, 15, 1, 2, '#eafaff'], [10, 15, 1, 3, '#eafaff'], [12, 15, 1, 2, '#eafaff']], coat: '#2a5f9e', shirt: '#eafaff', eyes: '#1f4a8a' },
+    clock: { name: 'The Clock', skin: '#f7efd8', round: 1, under: [[4, 4, 12, 12, '#c28a1e'], [7, 2, 2, 2, '#c28a1e'], [11, 2, 2, 2, '#c28a1e']], over: [[10, 5, 1, 1, K], [5, 10, 1, 1, K], [14, 10, 1, 1, K]], coat: '#6b4a10', shirt: '#ffd24a', eyes: K },
+    gambit: { name: 'The Gambit', skin: '#efe6d6', under: [[5, 2, 10, 3, '#d8d0c0'], [6, 0, 2, 3, '#d8d0c0'], [9, 0, 2, 3, '#d8d0c0'], [12, 0, 2, 3, '#d8d0c0']], over: [[5, 6, 10, 1, '#b8ae9a']], coat: '#262b33', shirt: '#efe6d6', eyes: K },
+    soft17: { name: 'Soft 17', skin: '#f6cfd6', under: [[3, 2, 14, 7, '#ff9ad0'], [5, 1, 10, 2, '#ffc0e0']], over: [[5, 11, 2, 1, '#ff8ab0'], [13, 11, 2, 1, '#ff8ab0']], coat: '#c65a8a', shirt: '#ffe0ee', eyes: K },
+    wall: { name: 'The Wall', skin: '#b0603f', under: [[3, 3, 14, 13, '#8e4a2e']], over: [[5, 6, 10, 1, '#8e4a2e'], [5, 11, 2, 1, '#8e4a2e'], [13, 11, 2, 1, '#8e4a2e'], [8, 5, 1, 1, '#8e4a2e'], [12, 5, 1, 1, '#8e4a2e']], coat: '#6e3822', shirt: '#b0603f', eyes: '#ffd24a' },
+    hook: { name: 'The Hook', skin: '#c98d5e', under: [[3, 3, 14, 3, '#1b1420'], [5, 1, 10, 3, '#1b1420'], [9, 2, 2, 1, W]], over: [[11, 7, 4, 3, K], [5, 6, 10, 1, K], [6, 13, 8, 3, '#3a2418']], coat: '#8e2219', shirt: '#ffd24a', eyes: K },
+    needle: { name: 'The Needle', skin: '#ece6f0', under: [[4, 2, 12, 4, '#b4bcc6'], [8, 0, 4, 2, '#b4bcc6'], [2, 1, 1, 5, '#e8e8f0'], [17, 1, 1, 5, '#e8e8f0'], [3, 1, 14, 1, '#e8e8f0']], over: [], coat: '#5d6670', shirt: '#ece6f0', eyes: '#8e2219' },
+    flint: { name: 'The Flint', skin: '#a89a86', under: [[4, 2, 12, 4, '#6a5a48'], [3, 4, 3, 3, '#6a5a48']], over: [[6, 13, 8, 3, '#6a5a48'], [8, 13, 4, 1, '#8a2f1f']], coat: '#4a3a2a', shirt: '#a89a86', eyes: K },
+    mirror: { name: 'The Mirror', skin: '#cfe8f2', under: [[3, 2, 14, 15, '#ffd24a'], [4, 3, 12, 13, '#8fb8c8']], over: [[6, 5, 1, 4, '#ffffff'], [7, 5, 1, 2, '#ffffff']], coat: '#8a6a1e', shirt: '#cfe8f2', eyes: '#2a4a5a' },
+    velvetRope: { name: 'The Velvet Rope', skin: '#8a5a3a', under: [[5, 4, 10, 1, '#241712']], over: [[6, 8, 3, 2, K], [11, 8, 3, 2, K], [9, 8, 2, 1, K], [4, 9, 1, 3, '#dfe6ea']], coat: '#1b1420', shirt: '#b0202a', eyes: K },
+    house: { name: 'The House', skin: '#e8d8a8', under: [[3, 4, 14, 12, '#c28a1e'], [4, 2, 2, 3, '#ffd24a'], [7, 1, 2, 4, '#ffd24a'], [11, 1, 2, 4, '#ffd24a'], [14, 2, 2, 3, '#ffd24a'], [4, 4, 12, 1, '#ffd24a'], [9, 2, 2, 1, '#d8343a']], over: [], coat: '#8e2219', shirt: '#ffd24a', eyes: '#d8343a' },
   };
   const R = (a) => a.map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('');
   const REG = ['mabel', 'otis', 'vera', 'ziggy', 'nan', 'hugo'];
@@ -3569,9 +4246,7 @@ void main(){
   }
   // who works this table: bosses are themselves, the rest rotate through the regulars
   const forTable = (run, info) => (info && info.boss ? info.bossId : run ? REG[(run.ante * 2 + run.table + (run.rngSeedless || (run.seed ? run.seed.charCodeAt(0) : 0))) % REG.length] : 'mabel');
-  const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  const say = (id, kind) => { const l = D[id] && D[id].lines[kind]; return l ? pick(l) : ''; };
-  window.TCDealers = { svg, forTable, say, name: (id) => (D[id] ? D[id].name : 'Dealer'), voice: (id) => (D[id] ? D[id].voice : 160), ids: Object.keys(D), REG };
+  window.TCDealers = { svg, forTable, name: (id) => (D[id] ? D[id].name : 'Dealer'), ids: Object.keys(D), REG };
 })();
 </script>
 <script>// TRUE COUNT — moving between screens: the opening, the card wipe, and the end-of-table stamp.
@@ -3767,7 +4442,7 @@ void main(){
   const STAKECOL = ['#2fa95f', '#c27a1f', '#b9c4cc', '#ffc23d', '#7fd6ff', '#333', '#9b4bd6'];
   const CONFIG = { target: 400, hands: 6, burns: 3 };
   const OUTCOME = { win: 'WIN', blackjack: 'BLACKJACK!', push: 'PUSH', loss: 'CLOSE LOSS', saved: 'BUST… INSURED!' };
-  const DEUCE = window.TCDeuce, SCENE = window.TCScenes, DLR = window.TCDealers;
+  const DEUCE = window.TCDeuce, SCENE = window.TCScenes, DLR = window.TCDealers, TALK = window.TCTalk;
 
   let g = null;
   let run = null; // null = practice table / tutorial
@@ -3777,7 +4452,8 @@ void main(){
   const SPEED = { normal: 1, fast: 0.55, turbo: 0.25, instant: 0 };
   const speedK = () => SPEED[S().speed] ?? 1;
   const wait = (ms) => (speedK() ? sleep(ms * speedK()) : Promise.resolve());
-  const startMusic = () => { if (window.TCMusic) TCMusic.start(); };
+  const startMusic = () => { if (!S().musicOff) TCMusic.start(); };
+  const talkLevel = () => (tutOn() ? 'off' : S().talk || 'full');
   const sfx = (name, i) => window.TCMusic && TCMusic.sfx(name, i);
   const motionOK = () => !S().reduceMotion && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   // screen shake: 1 small, 2 medium, 3 big
@@ -3910,6 +4586,7 @@ void main(){
   const seenTip = (k) => !!(profile.tips && profile.tips[k]);
   const tutOn = () => !!(window.TCTutorial && TCTutorial.running);
   const markTip = (k) => { profile.tips = profile.tips || {}; profile.tips[k] = true; saveProfile(); };
+  let deuceNext = ''; // something he wants to say at the next chance
   // the first unseen tip that applies: [[key, condition], ...]
   function nextTip(list) {
     if (S().tips === false || tutOn()) return null;
@@ -4030,17 +4707,43 @@ void main(){
   }
   function dealerMood(m) { const f = $('dface'); ['smug', 'shock', 'mad'].forEach((x) => f.classList.toggle('dm-' + x, x === m)); }
   function hushDealer() { clearTimeout(dsayT); $('dsay').classList.remove('show'); }
-  function dealerSays(kind) {
-    const text = DLR.say(dealerId, kind);
-    if (!text || S().quips === false || DEUCE.talking || DEUCE.tipUp || tutOn()) return false;
+  // a remark at the table, from whoever the director picked
+  function speakUp(r) {
+    if (!r || !r.text || DEUCE.tipUp || tutOn()) return;
+    if (r.who === 'deuce') return DEUCE.remark(r.text, r.mood, 'deuce');
     const el = $('dsay'), felt = $('felt').getBoundingClientRect(), pl = $('dface').parentElement.getBoundingClientRect();
     const room = px(pl.left - felt.left) - 14;
-    if (room < 84) return false;
-    el.style.maxWidth = Math.min(190, room) + 'px'; el.style.right = px(felt.right - pl.left) + 10 + 'px'; el.style.top = Math.max(0, px(pl.top - felt.top)) + 'px';
+    if (room < 96 || (g.peek > 0 && room < 190)) return DEUCE.remark(r.text, '', r.who); // no room for a bubble: use the bar
+    el.style.maxWidth = Math.min(210, room) + 'px'; el.style.right = px(felt.right - pl.left) + 10 + 'px'; el.style.top = Math.max(0, px(pl.top - felt.top)) + 'px';
     clearTimeout(dsayT); el.classList.add('show');
-    const f = $('dface');
-    DEUCE.speak(el, text, { voice: DLR.voice(dealerId), face: f, onEnd: () => { dsayT = setTimeout(hushDealer, 1700); } });
-    return true;
+    DEUCE.speak(el, r.text, { who: r.who, face: $('dface'), onEnd: () => { dsayT = setTimeout(hushDealer, 1300 + r.text.length * 24); } });
+  }
+  // what this player has been through with each dealer
+  const known = (id) => { profile.met = profile.met || {}; return profile.met[id] || (profile.met[id] = { n: 0, w: 0, l: 0 }); };
+  // everything about the last action worth a remark, for talk.js to choose from
+  const tt = { ps: 0, ds: 0, low: false };
+  function events(fn, before) {
+    const ev = [], L = g.lastScore, tcNow = TC.trueCount(g);
+    if (g.roundsPlayed !== before.rounds && L) {
+      const won = ['win', 'blackjack'].includes(L.outcome), lost = L.outcome === 'loss' || L.outcome === 'saved';
+      const dbl = g.hands.some((h) => h.doubled), bust = g.hands.some((h) => h.busted), n = Math.max(...g.hands.map((h) => h.cards.length));
+      tt.ps = won ? tt.ps + 1 : 0; tt.ds = lost ? tt.ds + 1 : L.outcome === 'push' ? tt.ds : 0;
+      if (won && L.total >= g.target * 0.5) ev.push('combo');
+      if (won && L.mult >= 20) ev.push('mult');
+      if (L.outcome === 'blackjack') ev.push('pbj');
+      if (lost && g.dealer.length === 2 && TC.handValue(g.dealer).total === 21) ev.push('dbj');
+      if (won && dbl) ev.push(before.last ? 'lastDbl' : 'dblw'); if (lost && dbl) ev.push('dbll');
+      if (won && g.hands.length > 1) ev.push('split'); if (won && n >= 5) ev.push('long');
+      if (tt.ps >= 3) ev.push('ps'); if (tt.ds >= 3) ev.push('ds');
+      if (g.phase === 'result') { if (g.handsLeft === 1) ev.push('last'); if (g.score >= g.target * 0.75) ev.push('near'); }
+      if (bust) ev.push('pbust'); else if (won && TC.handValue(g.dealer).total > 21) ev.push('dbust');
+      if (L.outcome === 'push') ev.push('push'); if (lost && !bust) ev.push('win'); if (won) ev.push('lose');
+      if (g.handsLeft <= 2 && g.score < g.target * 0.35) tt.low = true;
+    }
+    if (tcNow >= 4 && before.tc < 4) ev.push('hot'); if (tcNow <= -4 && before.tc > -4) ev.push('cold');
+    if (g.shuffles !== before.shuffles) ev.push('shuffle');
+    if (before.burn) ev.push(g.burnsUsed >= 3 ? 'shoe' : 'burn');
+    return ev;
   }
 
   function renderSide() {
@@ -4265,6 +4968,7 @@ void main(){
   }
   function renderAll() {
     renderHands(); renderSide(); renderControls();
+    TCMusic.setMood({ final: !!run && run.phase === 'table' && g.handsLeft === 1 && g.phase !== 'won' && g.phase !== 'lost' && g.roundsPlayed > 0 });
     if (run || !tutOn()) renderEdges();
     document.body.dataset.shoe = run ? run.deckType : 'standard';
     document.body.classList.toggle('hidetags', !S().tags);
@@ -4297,7 +5001,7 @@ void main(){
   function countStep(card) {
     const d = delta(card);
     view.count += d;
-    window.TCMusic && TCMusic.setHeat(view.count);
+    window.TCMusic && TCMusic.setHeat(TC.trueCount({ ...g, count: view.count }));
     if (window.TCFx && g) TCFx.setHeat(view.count / Math.max(0.5, g.shoe.length / 52));
     if (d !== 0) { pulse($('count')); floatText(cardNode(card.id) || $('count'), (d > 0 ? '+' : '') + d, d > 0 ? 'c' : 'm'); }
   }
@@ -4339,7 +5043,7 @@ void main(){
     }
     view.ln = g.logN;
     view.count = g.count;
-    window.TCMusic && TCMusic.setHeat(view.count);
+    window.TCMusic && TCMusic.setHeat(TC.trueCount({ ...g, count: view.count }));
   }
 
   async function scoreAnim(parts) {
@@ -4441,25 +5145,6 @@ void main(){
     await wait(330);
   }
 
-  function quipKind(fn, before) {
-    const s = g.lastScore;
-    if (s && before.rounds !== g.roundsPlayed) {
-      const doubled = g.hands.some((h) => h.doubled);
-      const busted = g.hands.some((h) => h.busted);
-      if (s.outcome === 'blackjack') return 'blackjack';
-      if (s.outcome === 'loss' || s.outcome === 'saved') return busted ? (doubled ? 'doubleLoss' : 'bust') : doubled ? 'doubleLoss' : 'loss';
-      if (s.outcome === 'push') return 'push';
-      if (doubled) return 'doubleWin';
-      if (g.hands.length > 1) return 'split';
-      return s.total >= 150 ? 'bigWin' : 'win';
-    }
-    const tcNow = TC.trueCount(g);
-    if (tcNow >= 3 && before.tc < 3) return 'hot';
-    if (tcNow <= -3 && before.tc > -3) return 'cold';
-    if (g.shuffles !== before.shuffles) return 'shuffle';
-    if (before.burn) return 'burn';
-    return null;
-  }
 
   async function act(fn, forcedName) {
     if (busy || !g || SCENE.locked) return;
@@ -4491,7 +5176,7 @@ void main(){
         await scoreAnim(g.lastScores || [g.lastScore]);
         document.querySelectorAll('.hgroup').forEach((el) => el.classList.remove('scoringhand'));
         const top = Math.max(...(g.lastScores || [g.lastScore]).map((x) => x.total));
-        if (run && top > before.best && top >= 200) { sfx('best'); $('banner').textContent = 'YOUR BEST HAND EVER'; $('banner').className = 'win'; chipsFrom($('banner'), 12); await wait(700); }
+        if (run && top > before.best && top >= 200) { sfx('best'); deuceNext = Math.random() < 0.5 ? 'record' : deuceNext; $('banner').textContent = 'YOUR BEST HAND EVER'; $('banner').className = 'win'; chipsFrom($('banner'), 12); await wait(700); }
         if (g.stakeLost) { pulse($('hands')); floatText($('hands'), '−' + (g.stakeLost + 1), 'm'); $('notes').textContent = 'You lose the extra hand you put up'; sfx('lose'); await wait(450); }
       }
     } finally { busy = false; tense = false; $('felt').classList.remove('tense'); }
@@ -4508,9 +5193,7 @@ void main(){
       ['loss', g.phase === 'result' && L && L.outcome === 'loss' && !L.busted],
       ['burn2', g.phase === 'result' && g.burnsLeft > 0 && !g.burnsUsed && !looked],
     ]);
-    const dk = L && g.phase === 'result' ? (['win', 'blackjack'].includes(L.outcome) ? (TC.handValue(g.dealer).total > 21 ? 'bust' : 'lose') : L.outcome === 'loss' ? 'win' : '') : '';
-    if (!tipped && dk && Math.random() < 0.3 && dealerSays(dk)) return;
-    if (!tipped) { const q = quipKind(fn, before); if (q) window.dispatchEvent(new CustomEvent('tc:quip', { detail: q })); }
+    if (tipped) events(fn, before); else speakUp(TALK.react(events(fn, before), run ? dealerId : null, talkLevel()));
   }
 
   function beginnersLuck() {
@@ -4688,7 +5371,7 @@ void main(){
 
   // change screens behind the card wipe
   const go = (swap, kind, icon) => SCENE.wipe(swap, { kind, icon });
-  const NEWS = ["new house rules. DOUBLE and SPLIT put up another hand now, and a loss takes it. pick your spots.", "and the dealers have faces. be nice. i owe some of 'em money."];
+  const NEWS = ["we got a real band now. eight tunes. hit MUSIC to pick one, or let 'em play.", "and the dealers learned to talk. a lot. they remember you, too. so play nice."];
   function titleScreen() {
     setTimeout(() => titleFx(true), 0);
     fxMood(0, false);
@@ -4697,8 +5380,8 @@ void main(){
     const rookie = !L.runs && !save;
     const broken = !save && saveBroken && backups().length;
     let news = '';
-    if (L.runs && !seenTip('news6')) { news = DEUCE.box(NEWS, 'happy'); markTip('news6'); }
-    else if (!seenTip('news6')) markTip('news6');
+    if (L.runs && !seenTip('news7')) { news = DEUCE.box(NEWS, 'happy'); markTip('news7'); }
+    else if (!seenTip('news7')) markTip('news7');
     showOverlay(`
       <h1 class="logo tlogo">${'TRUE COUNT'.split('').map((ch, i) => ch === ' ' ? '<s></s>' : `<span class="${i % 2 ? 'r' : ''}" style="--i:${i}">${ch}</span>`).join('')}</h1>
       <p class="tag">Beat the dealer. Count the cards. Break the house.${L.bestAnte ? `<br><small>Best run: ante ${Math.min(8, L.bestAnte)}${L.wins ? ` · ${L.wins} win${L.wins > 1 ? 's' : ''}` : ''}</small>` : ''}</p>
@@ -4714,6 +5397,7 @@ void main(){
         <button class="btn grey" id="prac">PRACTICE</button>
         <button class="btn grey" id="coll">COLLECTION</button>
         <button class="btn grey" id="stats">STATS</button>
+        <button class="btn grey" id="music">MUSIC</button>
         <button class="btn grey" id="rules">GUIDE</button>
         <button class="btn grey" id="set">SETTINGS</button>
         ${canFullscreen() ? '<button class="btn grey" id="fs">FULL SCREEN</button>' : ''}
@@ -4731,6 +5415,7 @@ void main(){
     if ($('install')) $('install').onclick = () => { const p = installPrompt; installPrompt = null; p.prompt(); p.userChoice.finally(() => titleScreen()); };
     if ($('modes')) $('modes').onclick = () => { startMusic(); modesScreen(); };
     $('stats').onclick = () => statsScreen();
+    $('music').onclick = () => { startMusic(); musicScreen(titleScreen); };
   }
   function startTutorial() { startMusic(); run = null; go(() => { hideOverlay(); window.TCTutorial.start(); }); }
   function firstTime() {
@@ -4884,9 +5569,19 @@ void main(){
   }
 
   function startFx() { if (window.TCFx) TCFx.start(S().bgfx !== false, motionOK()); }
-  const fxMood = (heat, boss) => { if (window.TCFx) { TCFx.setHeat(heat); TCFx.setBoss(boss); } if (TCMusic.setBoss) TCMusic.setBoss(boss); };
+  const fxMood = (heat, boss) => { if (window.TCFx) { TCFx.setHeat(heat); TCFx.setBoss(boss); } TCMusic.setMood({ boss: !!boss, final: false, ante: run ? run.ante : 1, dealer: run && run.phase === 'table' ? DLR.forTable(run, TC.tableInfo(run)) : null }); if (!run || run.phase !== 'table') TCMusic.setHeat(0); };
   // your Edges as a row you can drag, used on the table-select screen
   const edgeRow = () => run.edges.map((id, i) => ec(id, { ed: myEd(id), badge: TC.edgeBadge(run.edgeState, id), cls: 'edge', attrs: `data-n="${i}"` })).join('');
+  let selSaid = '';
+  function selectLine() {
+    const at = run.runId + ':' + run.ante + ':' + run.table;
+    if (talkLevel() === 'off' || selSaid === at) return '';
+    selSaid = at;
+    if (run.ante === 1 && run.table === 0) return DEUCE.says('start');
+    if (run.table === 2 && Math.random() < 0.6) return DEUCE.says('boss');
+    const b = TALK.build(run.edges); if (b && b !== run.buildSaid && Math.random() < 0.4) { run.buildSaid = b; return DEUCE.says(b); }
+    return '';
+  }
   function selectScreen() {
     fxMood(0, false);
     if (run.pending) return pendingScreen();
@@ -4903,7 +5598,7 @@ void main(){
     const skippable = TC.canSkip(run);
     const pk = perks();
     showOverlay(`
-      <div class="sh-top"><h2>ANTE ${run.ante}${run.endless ? ' ∞' : '<small>/8</small>'}</h2><div class="dslot">${deuceBox([['run', true], ['favor', skippable], ['boss', run.table === 2], ['order', run.edges.length > 2]])
+      <div class="sh-top"><h2>ANTE ${run.ante}${run.endless ? ' ∞' : '<small>/8</small>'}</h2><div class="dslot">${deuceBox([['run', true], ['favor', skippable], ['boss', run.table === 2], ['order', run.edges.length > 2]]) || selectLine()
         || `<p class="dimtxt">${run.challenge ? TC.CHALLENGES[run.challenge].name + ': ' + TC.CHALLENGES[run.challenge].desc : `${run.daily ? 'Daily run · ' : ''}${TC.DECKS_LIST[run.deckType].name} · ${TC.STAKES[run.stake || 0].name}`}</p>`}</div><div class="cash">$${run.money}</div></div>
       <div class="tables">${cards}</div>
       <div class="lab">YOUR EDGES ${slotText()}${run.edges.length > 1 ? ' · drag to reorder' : ''}</div>
@@ -4986,7 +5681,7 @@ void main(){
     showOverlay(`
       <div class="bossintro"><div class="bface">${DLR.svg(info.bossId)}<i>${BICON[info.bossId]}</i></div><div><div class="label">BOSS TABLE · ANTE ${run.ante}</div>
       <h2>${info.name}</h2><p class="bossrule">${info.bossDesc}</p><p>Target <b>${info.target.toLocaleString()}</b> · Reward <b class="gold">$${info.reward}</b></p></div></div>
-      ${DEUCE.box(DLR.say(info.bossId, 'open'), 'neutral', 'boss', { face: DLR.svg(info.bossId), voice: DLR.voice(info.bossId) })}
+      ${talkLevel() === 'off' ? '' : DEUCE.box(TALK.bossIntro(info.bossId, profile.met && profile.met[info.bossId], profile.lastKO === info.bossId), 'neutral', 'boss', true)}
       <div class="center"><button class="btn red" id="bring">BRING IT ON</button></div>`, 'boss', 'bossmodal');
     $('bring').onclick = () => go(startRunTableUI);
   }
@@ -5004,11 +5699,18 @@ void main(){
     hideOverlay();
     $('banner').className = ''; $('banner').textContent = banner; $('notes').textContent = notes;
     $('chips').textContent = TC.BASE_CHIPS; $('mult').textContent = TC.TUNE.baseMult; $('handname').textContent = 'Next hand';
-    TCMusic.setHeat(g.count);
+    TCMusic.setHeat(TC.trueCount(g));
     fxMood(TC.trueCount(g), !!(run && TC.tableInfo(run).boss));
     renderEdges(); renderAll();
     saveGame();
-    if (run) tableTip([['enhanced', run.deck.some((c) => c.enh)]]);
+    TALK.newTable(); Object.assign(tt, { ps: 0, ds: 0, low: false });
+    if (!run) return;
+    const m = known(dealerId), first = !m.n, boss = TC.tableInfo(run).boss, ko = profile.lastKO === dealerId;
+    const tipped = tableTip([['enhanced', run.deck.some((c) => c.enh)]]);
+    // bosses already said hello on their own screen
+    if (!boss && !tipped && talkLevel() !== 'off' && (first || ko || Math.random() < (talkLevel() === 'less' ? 0.25 : 0.65))) { const text = TALK.hello(dealerId, m, ko), at = g; setTimeout(() => { if (g === at && !overlayOpen() && !DEUCE.talking && g.roundsPlayed === 0) speakUp({ who: dealerId, text }); }, 650); }
+    m.n++; if (ko) profile.lastKO = null;
+    saveProfile();
   }
 
   // final scoring is done: stamp the felt, then wipe to the rewards
@@ -5017,7 +5719,10 @@ void main(){
     const beatInfo = TC.tableInfo(run);
     let pay;
     try {
-      const won = g.phase === 'won';
+      const won = g.phase === 'won', who = dealerId, how = !won ? 'elim' : g.roundsPlayed === 1 ? 'onehand' : tt.low ? 'comeback' : g.handsLeft === 0 ? 'narrow' : 'cleared';
+      const rec = known(who); if (won) rec.w++; else { rec.l++; profile.lastKO = who; }
+      saveProfile(); hushDealer();
+      const pages = (kind) => TALK.ending(who, how, beatInfo.boss, kind, talkLevel());
       meta({ type: 'tableEnd', run, g, boss: !!beatInfo.boss });
       pay = TC.endRunTable(run, g);
       if (run.phase === 'over' || run.phase === 'victory') meta({ type: 'runEnd', run, victory: run.phase === 'victory' });
@@ -5029,14 +5734,16 @@ void main(){
       const clear = await SCENE.stamp(!won ? 'OUT OF HANDS' : run.phase === 'victory' ? 'HOUSE BEATEN' : beatInfo.boss ? 'BOSS BEATEN' : 'TABLE CLEARED', `${g.score.toLocaleString()} / ${g.target.toLocaleString()}`, won ? 'won' : 'lost');
       await go(() => {
         clear();
-        if (run.phase === 'over') return gameOverScreen(beatInfo);
-        if (run.phase === 'victory') return victoryScreen();
-        cashOutScreen(pay, beatInfo);
+        if (run.phase === 'over') return gameOverScreen(beatInfo, pages(run.ante <= 2 ? 'lostEarly' : run.ante >= 7 ? 'lostLate' : 'tableLost'));
+        if (run.phase === 'victory') return victoryScreen(pages('victory'));
+        cashOutScreen(pay, beatInfo, pages(beatInfo.boss ? 'bossWon' : 'tableWon'));
       });
     } finally { busy = false; }
   }
 
-  function cashOutScreen(pay, info) {
+  // dealer and Deuce after a table. A tip Deuce still owes you comes first
+  const talkBox = (pages, tips) => { const k = nextTip(tips); return k ? DEUCE.box(TIPS[k], TIPMOOD[k] || 'sly') : pages && pages.length ? DEUCE.box(pages, 'happy', '', true) : ''; };
+  function cashOutScreen(pay, info, pages) {
     const rows = [
       [`Cleared ${info.boss ? info.name : 'the ' + info.name}`, pay.reward],
       [`${pay.hands} unused hand${pay.hands === 1 ? '' : 's'}`, pay.hands],
@@ -5048,7 +5755,7 @@ void main(){
     showOverlay(`
       <h2 class="gold">PAYDAY</h2>
       <div class="payout tally">${all.map(([k, v, t], i) => `<div class="${t ? 'tot' : ''}" style="--i:${i}"><span>${k}</span><b>${v < 0 ? '−$' + -v : '+$' + v}</b></div>`).join('')}</div>
-      ${deuceBox([['cashout', true]], info.boss ? 'bossWon' : 'tableWon')}
+      ${talkBox(pages, [['cashout', true]])}
       <div class="center"><button class="btn orange" id="cash">TO THE SHOP<small>you have $${run.money}</small></button></div>`, 'cashout');
     if (motionOK() && speedK()) all.forEach((_, i) => setTimeout(() => $('cash') && sfx(i === all.length - 1 ? 'buy' : 'chip', i), 120 + i * 160));
     $('cash').onclick = () => go(shopScreen);
@@ -5099,8 +5806,18 @@ void main(){
       shopScreen(k === 'priv' ? 'priv' : 'bought');
       if (privId) toastMsg(VICON[privId], TC.PRIVILEGES[privId].name, 'House Privilege for the rest of the run');
     };
-    if ($('ssell')) $('ssell').onclick = () => { if (it.act()) { shopSel = null; sfx('money'); saveGame(); shopScreen(); } };
+    if ($('ssell')) $('ssell').onclick = () => { if (it.act()) { shopSel = null; sfx('money'); saveGame(); shopScreen('sold'); } };
     if ($('suseit')) $('suseit').onclick = () => cardPicker(it.i, shopScreen);
+  }
+  // his line for walking in: what's on his mind, your build, your wallet, or just hello
+  function shopHello() {
+    if (deuceNext) { const k = deuceNext; deuceNext = ''; return DEUCE.says(k); }
+    if (talkLevel() === 'off') return '';
+    const b = TALK.build(run.edges), r = Math.random();
+    if (b && b !== run.buildSaid && r < 0.5) { run.buildSaid = b; return DEUCE.says(b); }
+    if (run.shop.offers.some((o) => !o.sold && TC.EDGES[o.id].rarity === 'rare') && r < 0.65) return DEUCE.says('rare');
+    if (run.money >= 30 && r < 0.85) return DEUCE.says('rich'); if (run.money < 4 && r < 0.85) return DEUCE.says('poor');
+    return DEUCE.says('shop');
   }
   function shopScreen(event) {
     fxMood(0, false);
@@ -5115,7 +5832,7 @@ void main(){
     const tips = [['shop', true], ['tech', has('tech')], ['pack', has('pack')], ['sleight', has('sleight') || M.kit.length > 0], ['priv', has('priv')], ['edition', run.shop.offers.some((o) => o.ed && !o.sold)], ['full', M.full], ['order', run.edges.length > 2]];
     const tk = !arriving && DEUCE.talking ? null : nextTip(tips);
     showOverlay(`
-      <div class="sh-top"><h2>SHOP</h2><div class="dslot" id="dslot">${arriving ? (tk ? DEUCE.box(TIPS[tk], TIPMOOD[tk] || 'sly') : DEUCE.says('shop')) : ''}</div><div class="cash">$${run.money}</div></div>
+      <div class="sh-top"><h2>SHOP</h2><div class="dslot" id="dslot">${arriving ? (tk ? DEUCE.box(TIPS[tk], TIPMOOD[tk] || 'sly') : shopHello()) : ''}</div><div class="cash">$${run.money}</div></div>
       <div class="sh-main"><div class="sh-left" id="shleft">
         <div class="lab">FOR SALE${run.shop.sale ? ` <b class="gold">${FICON.fireSale} EVERYTHING $2 OFF</b>` : ''}</div>
         <div class="estrip sale" id="salestrip">${M.sale.map(item).join('')}</div>
@@ -5127,10 +5844,10 @@ void main(){
     // Deuce stays in his corner between purchases instead of starting over
     if (arriving) { shopVisit = visit; shopDeuce = $('dslot').firstElementChild; }
     else {
-      $('dslot').appendChild(shopDeuce);
-      if (tk) DEUCE.sayIn(shopDeuce, TIPS[tk], TIPMOOD[tk] || 'sly');
-      else if (event === 'priv') DEUCE.sayIn(shopDeuce, PRIV_LINES[Math.floor(Math.random() * PRIV_LINES.length)], 'sly');
-      else if (event === 'bought' && Math.random() < 0.4 && S().quips !== false) DEUCE.sayIn(shopDeuce, DEUCE.line('bought'), 'happy');
+      if (shopDeuce) $('dslot').appendChild(shopDeuce);
+      if (!shopDeuce) { /* he's off duty */ } else if (tk) DEUCE.sayIn(shopDeuce, TIPS[tk], TIPMOOD[tk] || 'sly');
+      else if (event === 'priv') DEUCE.sayIn(shopDeuce, DEUCE.line('priv'), 'sly');
+      else if (['bought', 'sold', 'reroll'].includes(event) && talkLevel() !== 'off' && !DEUCE.talking && Math.random() < (event === 'bought' ? 0.45 : 0.25) * (talkLevel() === 'less' ? 0.4 : 1)) DEUCE.sayIn(shopDeuce, DEUCE.line(event), DEUCE.moodOf(event));
     }
     if (tk) overlay.querySelectorAll(`.sitem[data-s^="${tk}:"]`).forEach((x) => x.classList.add('hot'));
     overlay.querySelectorAll('.sitem').forEach((x) => { x.onclick = () => { if (x.dataset.s !== shopSel) sfx('card'); shopSel = x.dataset.s; shopPanel(M); }; });
@@ -5154,8 +5871,6 @@ void main(){
   }
   window.addEventListener('resize', () => setTimeout(() => { if (overlayOpen() && screenId === 'shop') fitShop(); ['estrip', 'selstrip'].forEach((id) => $(id) && fitStrip($(id))); }, 60));
 
-  const PRIV_LINES = ["a house privilege. the casino likes you now. that's how it gets ya.", "membership has its privileges. mostly this one.", "permanent upgrade. like a skeleton key. i'd know."];
-  const LEGEND_LINES = ["whoa. a legendary. don't tell the pit boss.", "that card's older than the casino. and it bends the rules worse than i do.", "legendary. you don't find those. they find you.", "ok that one's actually good. i'm jealous. a little."];
   // ---------- opening a booster pack ----------
   function packScreen(fresh) {
     const po = run.packOpen;
@@ -5173,7 +5888,7 @@ void main(){
       return `<div class="packitem ${fresh ? 'reveal' : ''}" style="animation-delay:${fresh ? i * 0.12 : 0}s">${card}</div>`;
     }).join('');
     showOverlay(`
-      <div class="sh-top"><h2>${P.name.toUpperCase()}</h2><div class="dslot">${deuceBox([['legendary', hasLegend]]) || (hasLegend ? DEUCE.box(LEGEND_LINES[Math.floor(Math.random() * LEGEND_LINES.length)], 'shock') : `<p class="dimtxt">Keep ${po.picks}${po.taken.length ? ' more' : ''}.${po.items[0].kind === 'edge' && !TC.hasRoomFor(run, null) ? ' Your Edge slots are full.' : ''}</p>`)}</div><div class="cash">$${run.money}</div></div>
+      <div class="sh-top"><h2>${P.name.toUpperCase()}</h2><div class="dslot">${deuceBox([['legendary', hasLegend]]) || (hasLegend ? DEUCE.says('legend') : `<p class="dimtxt">Keep ${po.picks}${po.taken.length ? ' more' : ''}.${po.items[0].kind === 'edge' && !TC.hasRoomFor(run, null) ? ' Your Edge slots are full.' : ''}</p>`)}</div><div class="cash">$${run.money}</div></div>
       <div class="packpick n${po.items.length}">${items}</div>
       <div class="center foot"><button class="btn grey" id="packdone" data-back>${po.taken.length ? 'DONE' : 'SKIP THE REST'}</button></div>`, 'pack', 'wide');
     if (fresh && hasLegend) { setTimeout(() => { sfx('legendary'); shake(2); rumble(200, 0.7); }, 350); }
@@ -5212,12 +5927,12 @@ void main(){
     if (pct >= 75) return `So close: ${pct}% of the target.`;
     return 'Look for a ×Mult Edge, and put it last in the row.';
   }
-  function gameOverScreen(info) {
+  function gameOverScreen(info, pages) {
     const st = run.stats;
     showOverlay(`
       <h2 style="color:#ff7a6e">${run.endless ? 'ENDLESS RUN OVER' : 'RUN OVER'}</h2>
       <p>${run.endless ? `You beat the casino, then reached <b>ante ${run.ante}</b>. ` : ''}${info.name}, ante ${run.ante}: <b>${g.score.toLocaleString()}</b> of ${g.target.toLocaleString()}.</p>
-      ${deuceBox([['unlocks', true]], 'tableLost')}
+      ${talkBox(pages, [['unlocks', true]])}
       <div class="recap"><div class="payout two"><div><span>Tables cleared</span><b>${st.tablesBeaten}</b></div><div><span>Hands won</span><b>${st.handsWon}</b></div><div><span>Best hand</span><b>${st.bestHand.toLocaleString()}</b></div><div><span>Best run</span><b>ante ${Math.min(8, profile.life.bestAnte)}</b></div></div><div>${carried()}</div></div>
       <p class="hintline">${lesson()}</p>
       ${unlockList()}
@@ -5227,7 +5942,7 @@ void main(){
     $('totitle').onclick = () => { run = null; go(titleScreen); };
   }
 
-  function victoryScreen() {
+  function victoryScreen(pages) {
     const st = run.stats;
     showOverlay(`
       <h2 class="gold" style="font-size:34px">YOU BEAT THE CASINO!</h2>
@@ -5235,16 +5950,16 @@ void main(){
       <div class="payout two"><div><span>Tables cleared</span><b>${st.tablesBeaten}</b></div><div><span>Hands won</span><b>${st.handsWon}</b></div><div><span>Best hand</span><b>${st.bestHand.toLocaleString()}</b></div></div>
       ${carried()}
       ${unlockList()}
-      ${DEUCE.says('victory')}
+      ${pages && pages.length ? DEUCE.box(pages, 'shock', '', true) : DEUCE.says('victory')}
       ${run.seed ? `<p class="seedshow">Seed <code>${run.seed}</code></p>` : ''}
       <div class="center"><button class="btn grey" id="again">NEW RUN</button><button class="btn orange" id="endless">KEEP GOING<small>endless · targets ×1.8 per ante</small></button></div>`, 'victory');
     $('again').onclick = runSetupScreen;
-    $('endless').onclick = () => { if (TC.goEndless(run)) { saveGame(); sfx('unlock'); go(shopScreen); } };
+    $('endless').onclick = () => { if (TC.goEndless(run)) { deuceNext = 'endless'; saveGame(); sfx('unlock'); go(shopScreen); } };
   }
 
   // ---------- collection ----------
   function collectionScreen(tab) {
-    const tabs = [['edges', 'Edges'], ['feats', `Feats ${Object.keys(profile.feats).length}/${Object.keys(META.FEATS).length}`], ['shoes', 'Shoes'], ['stakes', 'Stakes'], ['bosses', 'Bosses'], ['favors', 'Favors'], ['sleights', 'Sleights'], ['cards', 'Cards'], ['techs', 'Techniques'], ['packs', 'Packs'], ['privs', 'Privileges']];
+    const tabs = [['edges', 'Edges'], ['feats', `Feats ${Object.keys(profile.feats).length}/${Object.keys(META.FEATS).length}`], ['shoes', 'Shoes'], ['stakes', 'Stakes'], ['bosses', 'Dealers'], ['favors', 'Favors'], ['sleights', 'Sleights'], ['cards', 'Cards'], ['techs', 'Techniques'], ['packs', 'Packs'], ['privs', 'Privileges']];
     let body = '';
     if (tab === 'edges') {
       const ids = Object.keys(TC.EDGES);
@@ -5266,7 +5981,9 @@ void main(){
       body = `<div class="stakelist">${TC.STAKES.map((st, i) => `<div class="${i <= profile.maxStake ? '' : 'lockedrow'}"><span class="chip" style="background:${STAKECOL[i]}"></span><b>${st.name}</b><span>${st.desc}</span><em>${i <= profile.maxStake ? 'unlocked' : 'win on ' + TC.STAKES[i - 1].name}</em></div>`).join('')}</div>
         <p class="dimtxt">Each stake also includes every stake below it.</p>`;
     } else if (tab === 'bosses') {
-      body = `<div class="pick coll">${Object.keys(TC.BOSSES).map((id) => `<div class="pickcard bosspc"><div class="bface sm">${DLR.svg(id)}</div><div class="n">${TC.BOSSES[id].name}</div><div class="d">${TC.BOSSES[id].desc}</div><div class="r">${TC.BOSSES[id].final ? 'ante 8' : TC.BOSSES[id].mild ? 'any ante' : 'ante 3+'}</div></div>`).join('')}</div>`;
+      const met = profile.met || {}, ids = DLR.ids;
+      body = `<div id="dtalk"><p>${ids.filter((id) => met[id] && met[id].n).length} of ${ids.length} met. Tap one you know to hear from them.</p></div><div class="dgrid">${ids.map((id) => { const m = met[id] && met[id].n ? met[id] : null, B = TC.BOSSES[id];
+        return `<div class="dcard ${m ? 'met' : ''} ${B ? 'isboss' : ''}" data-d="${id}"><div class="bface sm">${DLR.svg(id)}</div><div><b>${m || B ? DLR.name(id) : '???'}</b>${B ? `<em>${B.desc}</em>` : ''}<p>${m ? TALK.BIO[id] : 'You haven\'t met yet.'}</p>${m ? `<span>Met ${m.n} · you cleared ${m.w} · they ended ${m.l}</span>` : ''}</div></div>`; }).join('')}</div>`;
     } else if (tab === 'favors') {
       body = `<div class="pick coll">${Object.keys(TC.FAVORS).map((id) => `<div class="pickcard favpc"><div class="ico">${FICON[id]}</div><div class="n">${TC.FAVORS[id].name}</div><div class="d">${TC.FAVORS[id].desc}</div></div>`).join('')}</div>`;
     } else if (tab === 'sleights') {
@@ -5291,6 +6008,7 @@ void main(){
       ${body}
       <div class="center"><button class="btn blue" id="cback" data-back>BACK</button></div>`, 'coll', 'wide');
     document.querySelectorAll('.tabbtn').forEach((b) => b.onclick = () => collectionScreen(b.dataset.t));
+    overlay.querySelectorAll('.dcard.met').forEach((b) => b.onclick = () => { const id = b.dataset.d; $('dtalk').innerHTML = DEUCE.box([{ who: id, t: TALK.line(id, ['again', 'greet', 'win', 'lose', 'cleared'][Math.floor(Math.random() * 5)]) || TALK.line(id, 'again') }]); DEUCE.play($('dtalk')); $('dtalk').scrollIntoView({ block: 'nearest' }); });
     document.querySelectorAll('.pickslot[data-e]').forEach((el) => el.appendChild(cardEl({ id: -1, rank: 'A', suit: 'S', enh: el.dataset.e }, false, { noTag: true })));
     $('cback').onclick = titleScreen;
   }
@@ -5340,27 +6058,63 @@ void main(){
     $('banner').className = ''; $('banner').textContent = 'Welcome back';
     $('notes').textContent = g.phase === 'player' ? 'Your hand is still on the table' : 'Press DEAL when you\'re ready';
     $('chips').textContent = TC.BASE_CHIPS;
-    TCMusic.setHeat(g.count);
+    TCMusic.setHeat(TC.trueCount(g));
     renderEdges(); renderAll();
-    setTimeout(() => window.dispatchEvent(new CustomEvent('tc:quip', { detail: 'welcomeBack' })), 600);
+    TALK.newTable();
+    if (talkLevel() !== 'off') setTimeout(() => DEUCE.remark(DEUCE.line('welcomeBack'), 'happy'), 600);
   }
 
   // ---------- pause menu + settings ----------
+  // ---------- the music player ----------
+  const MODES = { cycle: ['PLAY ALL', 'plays the tracks in order'], shuffle: ['SHUFFLE', 'plays them in a random order'], one: ['REPEAT', 'stays on this track'] };
+  // small: the strip in Settings and the pause menu. Otherwise the full screen with every track
+  function playerHTML(small) {
+    const st = S(), T = TCMusic.SONGS[TCMusic.track];
+    return `<div class="player ${small ? 'small' : ''}"><div class="np"><i class="eq ${TCMusic.playing ? 'on' : ''}"><u></u><u></u><u></u></i><div><b class="npname">${T.name}</b><span class="npabout">${T.about}</span></div></div>
+      <div class="pbtns"><button class="btn grey" id="mprev" aria-label="Previous track">◀◀</button><button class="btn blue" id="mplay" aria-label="Play or pause">${TCMusic.playing ? '❚❚' : '▶'}</button><button class="btn grey" id="mnext" aria-label="Next track">▶▶</button><button class="btn purple" id="mmode" title="${MODES[st.playMode][1]}">${MODES[st.playMode][0]}</button>${small ? '<button class="btn grey" id="mlist">TRACKS</button>' : ''}</div></div>`;
+  }
+  let playerBack = null;
+  function bindPlayer() {
+    const pic = () => { $('mplay').textContent = TCMusic.playing ? '❚❚' : '▶'; overlay.querySelectorAll('.eq').forEach((e) => e.classList.toggle('on', TCMusic.playing)); };
+    const play = (f) => { TCMusic.set('musicOff', false); f(); pic(); };
+    $('mprev').onclick = () => play(TCMusic.prev); $('mnext').onclick = () => play(TCMusic.next);
+    $('mplay').onclick = () => { const off = TCMusic.playing; TCMusic.set('musicOff', off); if (off) TCMusic.stop(); else TCMusic.start(); pic(); };
+    $('mmode').onclick = () => { const k = Object.keys(MODES), n = k[(k.indexOf(S().playMode) + 1) % k.length]; TCMusic.set('playMode', n); $('mmode').textContent = MODES[n][0]; };
+    if ($('mlist')) $('mlist').onclick = () => musicScreen(screenId === 'pause' ? pauseMenu : settingsScreen);
+  }
+  function musicScreen(back) {
+    showOverlay(`<h2>MUSIC</h2>${playerHTML(false)}
+      <label class="row2 mvol"><span>Volume</span><input type="range" id="setMusic" min="0" max="1" step="0.05" value="${S().music}"><b id="musicPct">${Math.round(S().music * 100)}%</b></label>
+      <div class="tracks">${TCMusic.IDS.map((id) => `<button class="track ${id === TCMusic.track ? 'sel' : ''}" data-song="${id}"><b>${TCMusic.SONGS[id].name}</b><span>${TCMusic.SONGS[id].about}</span></button>`).join('')}</div>
+      <div class="center"><button class="btn blue" id="mback" data-back>BACK</button></div>`, 'music', 'wide');
+    bindPlayer();
+    $('setMusic').oninput = (e) => { TCMusic.set('music', +e.target.value); $('musicPct').textContent = Math.round(e.target.value * 100) + '%'; };
+    overlay.querySelectorAll('.track').forEach((b) => b.onclick = () => { TCMusic.set('musicOff', false); TCMusic.select(b.dataset.song); $('mplay').textContent = '❚❚'; overlay.querySelectorAll('.eq').forEach((e) => e.classList.add('on')); });
+    $('mback').onclick = back;
+  }
+  let firstTrack = true;
+  window.addEventListener('tc:track', (e) => {
+    const T = TCMusic.SONGS[e.detail.id];
+    document.querySelectorAll('.npname').forEach((x) => { x.textContent = T.name; }); document.querySelectorAll('.npabout').forEach((x) => { x.textContent = T.about; });
+    document.querySelectorAll('.track').forEach((x) => x.classList.toggle('sel', x.dataset.song === e.detail.id));
+    if (!firstTrack && !document.querySelector('.player') && S().music > 0) { let n = $('nowplay'); if (!n) { n = document.createElement('div'); n.id = 'nowplay'; document.body.appendChild(n); } n.textContent = '♪ ' + T.name; n.classList.remove('show'); void n.offsetWidth; n.classList.add('show'); }
+    firstTrack = false;
+  });
+
   function settingsHTML() {
     const st = S();
-    const songs = Object.entries(TCMusic.SONGS).map(([id, sg]) =>
-      `<button class="btn ${st.track === id ? 'blue' : 'grey'} songbtn" data-song="${id}">${sg.name}</button>`).join('');
     const speeds = [['normal', 'Normal'], ['fast', 'Fast'], ['turbo', 'Turbo'], ['instant', 'Instant']].map(([id, n]) =>
       `<button class="btn ${(st.speed || 'normal') === id ? 'blue' : 'grey'} speedbtn" data-s="${id}">${n}</button>`).join('');
     return `
       <div class="settings">
+        ${playerHTML(true)}
         ${canFullscreen() ? '' : `<p class="fsnote">${inFrame ? 'Want the whole screen? Play it as an app: open jhinmon3280.github.io/True-Count- in your phone\'s browser and add it to your home screen.' : 'Tip: add this page to your home screen to play without browser bars.'}</p>`}
         <label class="row2"><span>Music volume</span><input type="range" id="setMusic" min="0" max="1" step="0.05" value="${st.music}"><b id="musicPct">${Math.round(st.music * 100)}%</b></label>
-        <label class="row2"><span>Deuce's voice</span><input type="range" id="setVoice" min="0" max="1" step="0.05" value="${st.voice}"><b id="voicePct">${Math.round(st.voice * 100)}%</b></label>
+        <label class="row2"><span>Voices</span><input type="range" id="setVoice" min="0" max="1" step="0.05" value="${st.voice}"><b id="voicePct">${Math.round(st.voice * 100)}%</b></label>
         <label class="row2"><span>Sound effects</span><input type="range" id="setSfx" min="0" max="1" step="0.05" value="${st.sfx ?? 0.6}"><b id="sfxPct">${Math.round((st.sfx ?? 0.6) * 100)}%</b></label>
-        <div class="row2"><span>Song</span><div class="songs">${songs}</div></div>
         <div class="row2"><span>Game speed</span><div class="songs">${speeds}</div></div>
-        <label class="row2 check"><span>Deuce one-liners</span><input type="checkbox" id="setQuips" ${st.quips ? 'checked' : ''}></label>
+        <div class="row2"><span>Table talk<small class="dimtxt" style="display:block;font-size:12px">dealers and Deuce</small></span><div class="songs">${[['full', 'Full'], ['less', 'Less'], ['off', 'Off']].map(([id, n]) => `<button class="btn ${(st.talk || 'full') === id ? 'blue' : 'grey'} talkbtn" data-t="${id}">${n}</button>`).join('')}</div></div>
+        <label class="row2 check"><span>Music reacts to the game</span><input type="checkbox" id="setAdapt" ${st.adaptive !== false ? 'checked' : ''}></label>
         <label class="row2 check"><span>Bust odds on HIT</span><input type="checkbox" id="setOdds" ${st.odds !== false ? 'checked' : ''}></label>
         <label class="row2 check"><span>Count tags on cards</span><input type="checkbox" id="setTags" ${st.tags ? 'checked' : ''}></label>
         <label class="row2 check"><span>Four-color suits</span><input type="checkbox" id="setFour" ${st.fourColor ? 'checked' : ''}></label>
@@ -5374,9 +6128,9 @@ void main(){
   }
   function bindSettings() {
     const m = $('setMusic'), v = $('setVoice');
-    m.oninput = () => { TCMusic.set('music', +m.value); $('musicPct').textContent = Math.round(m.value * 100) + '%'; if (+m.value > 0) TCMusic.start(); };
+    m.oninput = () => { TCMusic.set('music', +m.value); $('musicPct').textContent = Math.round(m.value * 100) + '%'; if (+m.value > 0) startMusic(); };
     v.oninput = () => { TCMusic.set('voice', +v.value); $('voicePct').textContent = Math.round(v.value * 100) + '%'; };
-    v.onchange = () => TCMusic.blip('d');
+    v.onchange = () => { 'deal'.split('').forEach((c, i) => setTimeout(() => TCMusic.blip(c, TALK.VOICES.deuce), i * 60)); };
     const fx = $('setSfx');
     fx.oninput = () => { TCMusic.set('sfx', +fx.value); $('sfxPct').textContent = Math.round(fx.value * 100) + '%'; };
     fx.onchange = () => sfx('blackjack');
@@ -5385,15 +6139,13 @@ void main(){
     $('setReduce').onchange = (e) => { TCMusic.set('reduceMotion', e.target.checked); document.body.classList.toggle('reduce', e.target.checked); startFx(); };
     $('setBgfx').onchange = (e) => { TCMusic.set('bgfx', e.target.checked); startFx(); };
     $('setCrt').onchange = (e) => { TCMusic.set('crt', e.target.checked); document.body.classList.toggle('nocrt', !e.target.checked); };
-    $('setQuips').onchange = (e) => TCMusic.set('quips', e.target.checked);
+    $('setAdapt').onchange = (e) => TCMusic.set('adaptive', e.target.checked);
+    document.querySelectorAll('.talkbtn').forEach((b) => b.onclick = () => { TCMusic.set('talk', b.dataset.t); document.querySelectorAll('.talkbtn').forEach((x) => x.className = 'btn talkbtn ' + (x === b ? 'blue' : 'grey')); });
+    bindPlayer();
     $('setTags').onchange = (e) => { TCMusic.set('tags', e.target.checked); document.body.classList.toggle('hidetags', !e.target.checked); };
     $('setOdds').onchange = (e) => TCMusic.set('odds', e.target.checked);
-    $('setTips').onchange = (e) => { TCMusic.set('tips', e.target.checked); if (e.target.checked) { profile.tips = { news6: true }; saveProfile(); } };
+    $('setTips').onchange = (e) => { TCMusic.set('tips', e.target.checked); if (e.target.checked) { profile.tips = { news7: true }; saveProfile(); } };
     $('setFour').onchange = (e) => { TCMusic.set('fourColor', e.target.checked); document.body.classList.toggle('fourcolor', e.target.checked); };
-    document.querySelectorAll('.songbtn').forEach((b) => b.onclick = () => {
-      TCMusic.set('track', b.dataset.song); TCMusic.start();
-      document.querySelectorAll('.songbtn').forEach((x) => x.className = 'btn songbtn ' + (x === b ? 'blue' : 'grey'));
-    });
     document.querySelectorAll('.speedbtn').forEach((b) => b.onclick = () => {
       TCMusic.set('speed', b.dataset.s);
       document.querySelectorAll('.speedbtn').forEach((x) => x.className = 'btn speedbtn ' + (x === b ? 'blue' : 'grey'));
@@ -5571,7 +6323,7 @@ void main(){
   // ---------- input: keyboard + gamepad (Retroid / controllers) ----------
   // A focus ring moves between whatever can be pressed on screen (menus or the table).
   let focusEl = null, focusKey = null, usingPad = false;
-  const SEL_OVERLAY = 'button:not([disabled]), .pickcard[data-id], .pickcard2, .edge, .deckcard:not(.locked), .ecgrid .ec, .perk, textarea';
+  const SEL_OVERLAY = 'button:not([disabled]), .pickcard[data-id], .pickcard2, .dcard.met, .edge, .deckcard:not(.locked), .ecgrid .ec, .perk, textarea';
   const SEL_TABLE = '#controls .btn:not([disabled]), #edges .edge, .sleight:not(.empty), .musicbtn';
   function focusables() {
     const root = overlayOpen() ? overlay : document;
@@ -5752,7 +6504,7 @@ void main(){
   if (location.hash !== '#debug') SCENE.intro(startMusic);
   // test hook for automated checks only (open the page with #debug)
   if (location.hash === "#debug") window.__setFocus = (el) => { usingPad = true; setFocus(el); };
-  if (location.hash === "#debug") window.__tc = { get run() { return run; }, set run(v) { run = v; }, get g() { return g; }, screens: { victoryScreen, shopScreen, selectScreen, statsScreen, modesScreen, gameOverScreen, bossIntro, collectionScreen, cashOutScreen }, view, get profile() { return profile; }, get screen() { return screenId; }, get busy() { return busy || SCENE.locked; }, save: () => saveGame(), meta: (ev) => meta(ev) };
+  if (location.hash === "#debug") window.__tc = { say: speakUp, end: (how, boss) => TALK.ending(dealerId, how, boss, how === "elim" ? "tableLost" : "tableWon", "full"), as: (id) => { dealerId = id; }, get run() { return run; }, set run(v) { run = v; }, get g() { return g; }, screens: { victoryScreen, shopScreen, selectScreen, statsScreen, modesScreen, gameOverScreen, bossIntro, collectionScreen, cashOutScreen }, view, get profile() { return profile; }, get screen() { return screenId; }, get busy() { return busy || SCENE.locked; }, save: () => saveGame(), meta: (ev) => meta(ev) };
 })();
 </script>
 <script>// TRUE COUNT — the first lesson. Two real hands: you press the buttons, Deuce talks. About a minute.

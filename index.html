@@ -759,27 +759,10 @@ body.lobby #app { visibility: hidden; }
 #dtalk { position: sticky; top: -2px; z-index: 3; background: #10191c; padding: 2px 0 4px; }
 @media (max-height: 500px) and (orientation: landscape) { .tracks { grid-template-columns: repeat(4, 1fr); } .track { padding: 7px 9px; min-height: 62px; } .track span { display: block; line-height: 1.1; } }
 
-/* ---------- the story: Board, people, questions, things ---------- */
-.nb { text-decoration: none; background: var(--gold); color: #1a1424; border-radius: 7px; padding: 0 6px; font-size: .85em; }
-.pinned { font-size: 14px; color: var(--dim); margin: 4px 0; } .pinned b { color: var(--gold); } .pinned .px { width: 16px; height: 16px; vertical-align: -3px; }
-.says.story { border-color: var(--gold); }
+/* ---------- the story: things left on the table, and the ending ---------- */
 .find { display: flex; gap: 12px; align-items: center; text-align: left; background: #efe4c8; color: #2a2018; border: 3px solid #1a1424; border-radius: 6px; padding: 8px 14px 8px 8px; margin: 8px auto; max-width: 600px; } .find i { flex: none; width: 60px; height: 60px; } .find i .px { width: 100%; height: 100%; } .find b { font-size: 17px; color: #8e2219; } .find p { margin: 2px 0 0; font-size: 16px; line-height: 1.15; color: #2a2018; text-align: left; }
-.finds { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; } .finds .find { margin: 0; max-width: none; }
-.cork { position: relative; height: clamp(250px, 58vh, 520px); margin: 6px 0; background: #6b4526; border: 4px solid #3a2414; border-radius: 8px; background-image: radial-gradient(#7d5430 15%, transparent 16%), radial-gradient(#5a381d 15%, transparent 16%); background-size: 9px 9px, 13px 13px; background-position: 0 0, 5px 6px; }
-.cork svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; } .cork line { stroke: #e8483a; stroke-width: 2; opacity: .85; }
-.bnode { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; font: 700 13px/1 var(--font); color: #fff; cursor: pointer; width: 11.5%; min-width: 44px; } .bnode i { width: clamp(38px, 9vh, 70px); height: clamp(38px, 9vh, 70px); background: #1a2a24; border: 2px solid #f4f1e8; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-style: normal; } .bnode i svg { width: 100%; height: 100%; } .bnode span { background: #1a1424; padding: 1px 5px; border-radius: 3px; margin-top: -3px; white-space: nowrap; position: relative; }
-.bnode.new i { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); } .bnode.unk { cursor: default; } .bnode.unk i { background: rgba(26,20,36,.45); border: 2px dashed rgba(244,241,232,.3); font-size: 20px; color: rgba(244,241,232,.4); } .youq { font-size: 15px; color: var(--gold); }
-.qlist { display: grid; gap: 8px; text-align: left; } .qcard { background: #1c2629; border: 2px solid #3d555c; border-radius: 10px; padding: 8px 14px; } .qcard > b { font-size: 19px; line-height: 1.1; } .qcard p { margin: 3px 0; text-align: left; font-size: 15px; } .qcard ul { margin: 5px 0 8px; padding-left: 18px; font-size: 15px; line-height: 1.2; color: var(--dim); } .qcard.open { border-color: var(--gold); } .qcard.done { border-color: #2f9e55; } .qcard .ans { color: #7be0a0; } .qcard .ans.no { color: #ff9a8e; } .qcard.lock { opacity: .6; }
-.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .opts .btn { min-height: 44px; font-size: 15px; line-height: 1.05; padding: 6px 10px; margin: 0; white-space: normal; }
-.tielist { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px; margin: 8px 0; } .tielist > div { display: flex; align-items: center; gap: 8px; background: #2a1214; border: 2px solid #8e2f28; border-radius: 8px; padding: 4px; font-size: 15px; line-height: 1.1; } .tielist span { flex: 1; } .tielist i { flex: none; width: 34px; height: 34px; background: #1a2a24; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-style: normal; } .tielist i svg { width: 100%; height: 100%; } .tielist .youq { font-size: 11px; }
-.notes { display: grid; gap: 5px; } .note { text-align: left; font: 700 16px/1.15 var(--font); color: #2a2018; background: #efe4c8; border: 0; border-left: 5px solid #e8483a; border-radius: 4px; padding: 8px 12px; cursor: pointer; } .note.new { border-left-color: var(--gold); background: #fff4cf; } .note.other { cursor: default; background: #cfc6ae; border-left-color: #6a5a48; } .note.more { cursor: default; background: none; color: var(--dim); border-left-color: #3d555c; }
-#btalk { position: sticky; top: -2px; z-index: 3; } #btalk .says { margin: 4px auto; }
-.bossintro .bface .youq { margin: auto; }
-@media (max-height: 500px) and (orientation: landscape) { .find { padding: 4px 10px 4px 4px; margin: 4px auto; } .find i { width: 44px; height: 44px; } .find b { font-size: 14px; } .find p { font-size: 13px; } .bnode { font-size: 11px; } .cork { height: 250px; } .note { font-size: 14px; padding: 6px 10px; } .qcard > b { font-size: 16px; } .qcard ul, .qcard p { font-size: 13px; } .pinned { font-size: 12px; margin: 2px 0; } }
-.phead { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; } .phead h2 { margin: 0; text-align: left; } .phead p { margin: 2px 0; text-align: left; } .phead .bface { flex: none; }
-@media (max-height: 500px) and (orientation: landscape) { #overlay[data-screen="board"] h2 { display: none; } .cork { height: 222px; margin: 4px 0; } .bnode i { width: 36px; height: 36px; } .phead .bface { width: 60px; height: 60px; } }
+@media (max-height: 500px) and (orientation: landscape) { .find { padding: 4px 10px 4px 4px; margin: 4px auto; } .find i { width: 44px; height: 44px; } .find b { font-size: 14px; } .find p { font-size: 13px; } }
 .midnight { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 0; } .midnight .says { width: 100%; min-height: 60px; } .clockface { font: 700 84px/1 var(--font); color: #5d6670; letter-spacing: 4px; } .clockface.struck { color: var(--gold); text-shadow: 0 0 24px rgba(255,210,74,.7); animation: strike .5s steps(5); } @keyframes strike { 0% { transform: scale(1.6); } 100% { transform: scale(1); } }
-.bface .youq { width: 100%; text-align: center; align-self: center; }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071a17">
@@ -837,7 +820,6 @@ body.lobby #app { visibility: hidden; }
     napkin: ['............', '.kkkkkkkkkk.', '.kwwwwwwwwk.', '.kwbbbwwwwk.', '.kwwwbwwrwk.', '.kwwwbbbrwk.', '.kwwwwwwwwk.', '.kwkwkwwbwk.', '.kwwkwwwwwk.', '.kwkwkwwssk.', '.kkkkkkkkk..', '............'],
     news: ['............', 'kkkkkkkkkkk.', 'kwwwwwwwwwk.', 'kwkkkkkkkwk.', 'kwwwwwwwwwk.', 'kwSSSwSSSwk.', 'kwSSSwwwwwk.', 'kwSSSwSSSwk.', 'kwwwwwwwwwk.', 'kwSSSSSSSwk.', 'kkkkkkkkkkk.', '............'],
     paper: ['............', '..kkkkkkk...', '..kwwwwwkk..', '..kwSSSwwk..', '..kwwwwwwk..', '..kwSSSSwk..', '..kwwwwwwk..', '..kwSSSSwk..', '..kwwwwwwk..', '..kwwrrrwk..', '..kkkkkkkk..', '............'],
-    pin: ['............', '.....rr.....', '....rrrr....', '....rwrr....', '....rrrr....', '.....RR.....', '...RRRRRR...', '.....SS.....', '.....SS.....', '.....SS.....', '.....S......', '............'],
     shoe: ['............', '............', '............', '...kkkk.....', '...kwwk.....', '...kwwkkkk..', '..kkwwwwwwk.', '.kbbbbbbbbbk', '.kbbbwbbwbbk', '.kkkkkkkkkkk', '.kwwwwwwwwwk', '..kkkkkkkkk.'],
     brain: ['............', '...kkkkkk...', '..kmmmkmmmk.', '.kmmkmmkmmmk', '.kmmmmkmmkmk', '.kmkmmkmmmmk', '.kmmkmmkmkmk', '.kmmmmkmmmmk', '..kmmkmmmkk.', '...kkkkkkk..', '.....kmk....', '.....kkk....'],
     die: ['............', '.kkkkkkkkkk.', '.kwwwwwwwwkS', '.kwrrwwwwwkS', '.kwrrwwwwwkS', '.kwwwrrwwwkS', '.kwwwrrwwwkS', '.kwwwwwrrwkS', '.kwwwwwrrwkS', '.kwwwwwwwwkS', '.kkkkkkkkkkS', '..SSSSSSSSSS'],
@@ -2727,7 +2709,7 @@ body.lobby #app { visibility: hidden; }
 
   // Feats: things worth doing for their own sake. They never change your power.
   const FEATS = {
-    board: ['Red String', 'Answer every question on the Board.'], midnight: ['Happy New Year', 'Beat the House after solving the Board.'],
+    midnight: ['Happy New Year', 'Make it to midnight.'],
     firstTable: ['House Guest', 'Clear a table.'], firstBoss: ['Not Impressed', 'Beat a boss.'], oneHand: ['One and Done', 'Clear a table with a single hand.'],
     lastDouble: ['Nothing to Lose', 'Win a double on your last hand of a table.'], bothSplit: ['Double Feature', 'Win both hands of a split.'], six: ['Six Pack', 'Win with 6 or more cards.'],
     hot: ['Red Hot', 'Win at a true count of +8 or higher.'], cold: ['Cold Comfort', 'Win at a true count of −5 or lower.'], naturals: ['Natural Talent', 'Get 4 blackjacks in one run.'],
@@ -3631,6 +3613,7 @@ void main(){
       const page = typeof pages[p] === 'string' ? { t: pages[p] } : pages[p], who = page.who || 'deuce', dealer = who !== 'deuce';
       if (face !== who) { if (face !== null || dealer) pf.innerHTML = faceOf(who); face = who; }
       el.classList.toggle('dealer', dealer);
+      if (page.id) window.dispatchEvent(new CustomEvent('tc:page', { detail: { id: page.id } }));
       ['smug', 'shock', 'mad'].forEach((x) => pf.classList.toggle('dm-' + x, dealer && page.m === x));
       speak(el, page.t, { mood: dealer ? 'neutral' : page.m || mood, who, onEnd: () => {
         const more = p < pages.length - 1;
@@ -4143,8 +4126,9 @@ void main(){
 //   1975  Trey is born at sea. 1983: the House sends the Gambit after them. He loses to an eight-year-old and lets them go.
 //   Later June is too old to come. She sends two grandchildren: Ziggy, to find Deuce, and you, who can count.
 //
-// PIECES come out one at a time. act: how deep the player has to be before it can appear. note: what goes on the Board.
-// tie: strings it adds to the Board, [a, b, label], read as "a label b" (% puts b inside the label). QUESTIONS are answered by the player. Nothing here changes the odds.
+// The player is never told there is a story, and there is no screen for it: PIECES slip out one at a time after tables and runs.
+// act: how much has to be out before it can appear. note and tie: for whoever writes more of this, what the piece establishes and
+// who it connects ([a, b, label], read "a label b"; % puts b inside). They are never shown. Nothing here changes the odds.
 (function () {
   'use strict';
   const PIECES = [], add = (who) => (act, text, note, ...tie) => PIECES.push({ id: who + (PIECES.filter((p) => p.who === who).length + 1), who, act, note, tie,
@@ -4290,44 +4274,25 @@ void main(){
 
   // how many pieces open each act
   const ACTS = [0, 0, 9, 24, 40];
-  const ACT_NAMES = ['', 'The Band', 'The Job', 'The Trade', 'The Stool'];
 
-  // Questions the player answers on the Board. clues: pieces that bear on it. need: how many before it can be asked. a: the right option
-  const QUESTIONS = [
-    { id: 'june', q: 'Who was June?', clues: ['mabel1', 'otis1', 'otis2', 'otis3', 'nan1', 'soft171', 'velvetRope1', 'photo', 'sheet', 'needle1'], need: 3, a: 1,
-      o: ['The casino\'s first owner', 'The singer in Deuce\'s band', 'Mabel\'s sister', 'The name of a boat'],
-      yes: [`yeah. june. she sang like she was gettin' away with somethin'.`, `she usually was.`] },
-    { id: 'job', q: 'What were they all really doing on New Year\'s Eve, 1974?', clues: ['nan3', 'hugo3', 'mabel3', 'otis4', 'machine2', 'gambit1', 'hook2', 'flint1', 'flint3', 'napkin'], need: 3, a: 2,
-      o: ['Playing one last show', 'Throwing a surprise wedding', 'Robbing the House', 'Burning the place down'],
-      yes: [`okay, okay, keep your voice down. yeah. it was a robbery.`, `it was a good one, too. you should've seen the napkin.`] },
-    { id: 'parents', q: 'Who were June\'s parents?', clues: ['nan1', 'nan2', 'nan4', 'vera3', 'pitBoss2', 'pitBoss3'], need: 3, a: 0,
-      o: ['Nan and the Pit Boss', 'Mabel and Otis', 'Vera and Hugo', 'Nan and The Flint'],
-      yes: [`nan and the pit boss. yep. holidays were a nightmare.`, `why d'you think he yells so much? he's got a kid he can't ask about.`] },
-    { id: 'eleven', q: 'Where did the eleven dollars go?', clues: ['taxman1', 'taxman2', 'deuce3', 'taxi', 'hugo5'], need: 2, a: 3,
-      o: ['Drumsticks', 'A bribe for the Taxman', 'Ziggy\'s soda', 'A taxi for June'],
-      yes: [`eleven bucks. flat fare. i took it out of the till and i'd do it again.`, `don't tell the gray suit. ...he knows, doesn't he. aw, he's known for years.`] },
-    { id: 'told', q: 'Who told the House about the job?', clues: ['mabel4', 'hugo4', 'deuce6', 'deuce7', 'deuce8', 'coldDeck2', 'soft172', 'house2', 'marker'], need: 3, a: 3,
-      o: ['Mabel, by gossiping', 'Hugo, by keeping quiet', 'The Wall', 'Deuce himself'],
-      yes: [`...yeah. it was me.`, `they already had us, kid. bad deck, fifty-one cards. i could get caught with everybody, or i could walk up there and make a trade.`, `so i told it everything, and i asked for one thing. let her out the front.`] },
-    { id: 'out', q: 'Who helped June get away?', clues: ['mabel3', 'vera4', 'hugo5', 'pitBoss3', 'coldDeck3', 'wall2', 'velvetRope2', 'mirror2', 'gambit2', 'clock2', 'taxman2', 'otis5'], need: 4, a: 2,
-      o: ['Only Deuce', 'Only the Velvet Rope', 'All of them, each thinking they were the only one', 'Nobody. She never got out'],
-      yes: [`all of 'em? the rope, hugo, the taxman, the BOSS? every one of 'em?`, `fifty years i been sittin' here thinkin' i did it alone.`, `...gimme a minute, kid.`] },
-    { id: 'house', q: 'Who had the stool before Deuce?', clues: ['nan5', 'deuce4', 'flint2', 'flint3', 'house1', 'house3', 'guest'], need: 3, a: 1,
-      o: ['The Pit Boss', 'Nan\'s father, who became the House', 'Nobody. Deuce was first', 'Otis'],
-      yes: [`ace. nan's old man. he sat down for one hand in '31 and the place grew around him.`, `i'm the second. deuce. what, you thought it was a nickname?`] },
-    { id: 'stool', q: 'Why won\'t Deuce ever get up?', clues: ['deuce9', 'marker', 'clock1', 'clock2', 'pitBoss1', 'pitBoss4', 'vera1', 'vera2', 'velvetRope2'], need: 3, act: 4, a: 0,
-      o: ['If he does, midnight comes and everyone has to pay', 'He\'s too tired', 'He\'s waiting for a drink', 'He\'s glued to it'],
-      yes: [`now you know why i don't dance.`, `long as i sit, it's 11:59. long as it's 11:59, nobody owes nothin'. her included.`] },
-    { id: 'you', q: 'So who are you?', clues: ['invite', 'card2', 'news', 'deuce10', 'ziggy5', 'mabel5', 'ziggy4', 'machine3', 'collector3', 'house4'], need: 4, act: 4, a: 2,
-      o: ['A stranger who got lucky', 'Trey', 'June and Deuce\'s grandchild', 'The Taxman\'s boss'],
-      yes: [`...`, `you got june's eyes. you got nan's hands. you got my luck. sorry about that one.`, `hi, kid. i'm your grandpa. i been tryin' to say that since the tutorial.`] },
-  ];
-  const NOPE = [`nah. cold. go talk to somebody.`, `that's a theory. it's a bad one, but it's a theory.`, `ha! no. ...no.`, `i'd bet against that, and i lose every bet.`];
+  // Moments when Deuce owns up. Each waits until the player has heard enough to have worked it out already.
+  // clues: pieces that point to it. need: how many of them have to be out first
+  const TRUTHS = [
+    ['june', ['mabel1', 'otis1', 'otis2', 'otis3', 'nan1', 'soft171', 'velvetRope1', 'photo', 'sheet', 'needle1'], 5, `june, yeah. i figured somebody'd tell you.|she sang like she was gettin' away with somethin'. she usually was.`],
+    ['job', ['nan3', 'hugo3', 'mabel3', 'otis4', 'machine2', 'gambit1', 'hook2', 'flint1', 'flint3', 'napkin'], 4, `okay, keep your voice down. yeah. it was a robbery.|it was a good one, too. you should've seen the napkin.`],
+    ['parents', ['nan1', 'nan2', 'nan4', 'vera3', 'pitBoss2', 'pitBoss3'], 4, `so you worked out nan and the boss. yep. holidays were a nightmare.|why d'you think he yells so much? he's got a kid he can't ask about.`],
+    ['eleven', ['taxman1', 'taxman2', 'deuce3', 'taxi', 'hugo5'], 2, `eleven bucks. flat fare. i took it out of the till and i'd do it again.|don't tell the gray suit. ...he knows, doesn't he. aw, he's known for years.`],
+    ['told', ['mabel4', 'hugo4', 'deuce6', 'deuce7', 'deuce8', 'coldDeck2', 'soft172', 'house2', 'marker'], 4, `everybody's got a theory about who told the house. ...it was me.|they already had us, kid. i could get caught with everybody, or i could walk up there and make a trade.|so i told it everything, and i asked for one thing. let her out the front.`],
+    ['out', ['mabel3', 'vera4', 'hugo5', 'pitBoss3', 'coldDeck3', 'wall2', 'velvetRope2', 'mirror2', 'gambit2', 'clock2', 'taxman2', 'otis5'], 5, `hang on. the rope, hugo, mabel, that whole crowd? every one of 'em helped her?|fifty years i been sittin' here thinkin' i did it alone.|...gimme a minute, kid.`],
+    ['house', ['nan5', 'deuce4', 'flint2', 'flint3', 'house1', 'house3', 'guest'], 3, `ace. nan's old man. he sat down for one hand in '31 and the place grew around him.|i'm the second. deuce. what, you thought it was a nickname?`],
+    ['stool', ['deuce9', 'marker', 'clock1', 'clock2', 'pitBoss1', 'pitBoss4', 'vera2', 'velvetRope2'], 3, `now you know why i don't dance.|long as i sit, it's 11:59. long as it's 11:59, nobody owes nothin'. her included.`, 4],
+    ['you', ['invite', 'card2', 'news', 'deuce10', 'ziggy5', 'mabel5', 'ziggy4', 'machine3', 'collector3', 'house4'], 6, `...|you got june's eyes. you got nan's hands. you got my luck. sorry about that one.|hi, kid. i'm your grandpa. i been tryin' to say that since the tutorial.`, 4],
+  ].map(([id, clues, need, text, act = 1]) => ({ id, clues, need, act, pages: text.split('|').map((t) => ({ who: 'deuce', t })) }));
 
-  // beating the House once every question is answered
+  // beating the House once Deuce has told you everything
   const ENDING = [['house', `that was the last hand. the debt is paid. we'd forgotten it could be.`], ['clock', `is it... can i? can i STOP?`], ['deuce', `yeah, clocky. go ahead.`], ['clock', `TWELVE! IT'S TWELVE! HAPPY NEW YEAR! OH, MY SPRINGS!`],
     ['velvetRope', `door's open. everybody's on the list.`], ['hook', `which way's the sea?!`], ['ziggy', `LEFT! no! MY left!`], ['nan', `hello, papa.`], ['house', `...nan. you got tall.`],
-    ['otis', `we never did finish that song.`], ['taxman', `there is a taxi outside. eleven dollars. ...i'll cover it.`], ['deuce', `hey. look at that. legs.`], ['deuce', `c'mon, kid. somebody's been savin' me a dance.`]].map(([who, t]) => ({ who, t }));
+    ['otis', `we never did finish that song.`], ['taxman', `there is a taxi outside. eleven dollars. ...i'll cover it.`], ['deuce', `hey. look at that. legs.`], ['deuce', `c'mon, kid. somebody's been savin' me a dance.`], ['june', `you're late.`]].map(([who, t]) => ({ who, t }));
 
   // Deuce, once he knows that you know
   const AFTER = {
@@ -4336,50 +4301,36 @@ void main(){
   };
   const NAMES = { june: 'June', ace: 'Ace', trey: 'Trey', you: 'You', deuce: 'Deuce' };
 
-  // ---------- state: { got: [ids], solved: [ids], wrong: { q: pieces found when it was missed }, end: 1 } ----------
-  const byId = Object.fromEntries(PIECES.map((x) => [x.id, x]));
+  // ---------- state: { got: pieces heard, solved: truths heard, end: 1 } ----------
+  const byId = Object.fromEntries(PIECES.map((x) => [x.id, x])), truth = Object.fromEntries(TRUTHS.map((x) => [x.id, x]));
   function state(profile) {
     const s = profile.story && typeof profile.story === 'object' ? profile.story : {}, arr = (a, ok) => [...new Set((Array.isArray(a) ? a : []).filter(ok))];
-    s.got = arr(s.got, (x) => byId[x]); s.solved = arr(s.solved, (x) => QUESTIONS.some((q) => q.id === x)); s.wrong = s.wrong && typeof s.wrong === 'object' ? s.wrong : {}; s.fresh = arr(s.fresh, (x) => byId[x]);
-    return (profile.story = s);
+    return (profile.story = { got: arr(s.got, (x) => byId[x]), solved: arr(s.solved, (x) => truth[x]), end: s.end ? 1 : 0 });
   }
   const act = (s) => { let a = 1; while (ACTS[a + 1] != null && s.got.length >= ACTS[a + 1]) a++; return a; };
   // the next thing this character has to say, in their own order
   const nextFrom = (s, who) => { const x = PIECES.find((q) => q.who === who && !s.got.includes(q.id)); return x && x.act <= act(s) ? x : null; };
-  function give(s, x) { if (!x || s.got.includes(x.id)) return null; s.got.push(x.id); s.fresh.push(x.id); return x; }
-  // after a table is cleared. ctx: { who, boss, found: pieces already found this run, level }. Returns a piece or null
+  // the player saw it through to the end
+  function heard(s, id) { const l = truth[id] ? s.solved : byId[id] ? s.got : null; if (l && !l.includes(id)) l.push(id); }
+  // something Deuce is ready to own up to. Who you are always comes last
+  const nextTruth = (s) => TRUTHS.find((q) => !s.solved.includes(q.id) && act(s) >= q.act && q.clues.filter((c) => s.got.includes(c)).length >= q.need && (q.id !== 'you' || s.solved.length === TRUTHS.length - 1)) || null;
+  // after a table is cleared. ctx: { who, boss, found: how many this run already, quiet: things only }. Returns a piece or null
   function afterTable(s, ctx, rnd = Math.random) {
-    const talk = nextFrom(s, ctx.who), thing = nextFrom(s, 'found');
+    const talk = ctx.quiet ? null : nextFrom(s, ctx.who), thing = nextFrom(s, 'found');
     const late = ctx.found >= 4 ? 0.4 : 1; // a long run shouldn't tell the whole story
     const pTalk = !ctx.found ? 1 : (ctx.boss ? 0.8 : 0.22) * late, pThing = !ctx.found && !talk ? 1 : (ctx.boss ? 0.4 : 0.1) * late;
-    if (talk && rnd() < pTalk) return give(s, talk);
-    if (thing && rnd() < pThing) return give(s, thing);
+    if (talk && rnd() < pTalk) return talk;
+    if (thing && rnd() < pThing) return thing;
     return null;
   }
-  // when a run ends, Deuce lets something slip: always if the run turned up nothing, otherwise usually
-  const afterRun = (s, found, rnd = Math.random) => (rnd() < (found ? 0.65 : 1) ? give(s, nextFrom(s, 'deuce') || (found ? null : nextFrom(s, 'found'))) : null);
-  const cluesFor = (s, q) => q.clues.filter((c) => s.got.includes(c));
-  // 'solved' | 'open' | 'wait' (missed: find one more piece first) | 'locked'
-  function status(s, q) {
-    if (s.solved.includes(q.id)) return 'solved';
-    if (cluesFor(s, q).length < q.need || act(s) < (q.act || 1)) return 'locked';
-    if (s.wrong[q.id] != null && s.got.length <= s.wrong[q.id] && s.got.length < PIECES.length) return 'wait';
-    return 'open';
-  }
-  function answer(s, id, i) {
-    const q = QUESTIONS.find((x) => x.id === id);
-    if (!q || status(s, q) !== 'open') return null;
-    if (i === q.a) { s.solved.push(id); delete s.wrong[id]; return true; }
-    s.wrong[id] = s.got.length; return false;
-  }
-  const allSolved = (s) => s.solved.length === QUESTIONS.length;
-  // strings the player has uncovered, one per pair (newest label wins)
-  function ties(s) { const m = {}; for (const id of s.got) for (const [a, b, label] of byId[id].tie) m[[a, b].sort().join()] = [a, b, label]; return Object.values(m); }
-  // who is on the Board so far
-  const known = (s) => { const k = new Set(['deuce']); for (const id of s.got) { if (byId[id].who !== 'found') k.add(byId[id].who); for (const [a, b] of byId[id].tie) { k.add(a); k.add(b); } } return k; };
+  // when a run ends, Deuce talks: always if the run turned up nothing, otherwise usually
+  const afterRun = (s, found, rnd = Math.random) => (rnd() < (found ? 0.75 : 1) ? (rnd() < 0.6 && nextTruth(s)) || nextFrom(s, 'deuce') || nextTruth(s) || (found ? null : nextFrom(s, 'found')) : null);
+  // everything is out, and midnight hasn't come yet
+  const ready = (s) => s.solved.length === TRUTHS.length && !s.end;
+  const ties = (s) => s.got.flatMap((id) => byId[id].tie);
 
   if (typeof window !== 'undefined' && window.TCLines) Object.assign(window.TCLines.DEUCE, AFTER);
-  const api = { PIECES, QUESTIONS, ACTS, ACT_NAMES, NOPE, ENDING, AFTER, NAMES, byId, state, act, nextFrom, afterTable, afterRun, cluesFor, status, answer, allSolved, ties, known };
+  const api = { PIECES, TRUTHS, ACTS, ENDING, AFTER, NAMES, byId, state, act, nextFrom, nextTruth, heard, afterTable, afterRun, ready, ties };
   if (typeof module !== 'undefined') module.exports = api; else window.TCStory = api;
 })();
 </script>
@@ -4403,6 +4354,7 @@ void main(){
     wall: { hz: 58, wave: 'square', dur: 0.12, spread: 0.02, vol: 1.3, pace: 2.6, every: 1 }, hook: { hz: 105, wave: 'sawtooth', dur: 0.07, spread: 0.16, slide: 0.8, buzz: 28, vol: 0.8, pace: 0.95 },
     needle: { hz: 420, wave: 'sine', dur: 0.03, spread: 0.02, breath: 1, vol: 0.6, pace: 1.35 }, flint: { hz: 122, wave: 'sawtooth', dur: 0.05, spread: 0.12, buzz: 40, vol: 0.7, pace: 1 },
     mirror: { hz: 240, wave: 'sine', dur: 0.08, spread: -0.12, slide: 0.7, two: 0.5, soft: 1, pace: 1.15 }, velvetRope: { hz: 74, wave: 'triangle', dur: 0.08, spread: 0.03, soft: 1, vol: 1.3, pace: 1.25 },
+    june: { hz: 300, wave: 'triangle', dur: 0.08, spread: 0.12, slide: 1.15, soft: 1, pace: 1.6 },
     house: { hz: 62, wave: 'sine', dur: 0.14, spread: 0.02, two: 1.5, soft: 1, vol: 1.5, pace: 1.6 },
   };
 
@@ -4528,11 +4480,9 @@ void main(){
     velvetRope: { name: 'The Velvet Rope', skin: '#8a5a3a', under: [[5, 4, 10, 1, '#241712']], over: [[6, 8, 3, 2, K], [11, 8, 3, 2, K], [9, 8, 2, 1, K], [4, 9, 1, 3, '#dfe6ea']], coat: '#1b1420', shirt: '#b0202a', eyes: K },
     house: { name: 'The House', skin: '#e8d8a8', under: [[3, 4, 14, 12, '#c28a1e'], [4, 2, 2, 3, '#ffd24a'], [7, 1, 2, 4, '#ffd24a'], [11, 1, 2, 4, '#ffd24a'], [14, 2, 2, 3, '#ffd24a'], [4, 4, 12, 1, '#ffd24a'], [9, 2, 2, 1, '#d8343a']], over: [], coat: '#8e2219', shirt: '#ffd24a', eyes: '#d8343a' },
   };
-  // people from the story (story.js). They never deal, so they're not in ids
+  // from the story (story.js). She never deals, so she's not in ids
   const EXTRA = {
     june: { name: 'June', skin: '#eab48c', under: [[3, 3, 14, 12, '#5a3420'], [4, 1, 12, 3, '#6e4228'], [5, 0, 9, 2, '#6e4228']], over: [[5, 5, 10, 1, '#5a3420'], [13, 3, 3, 3, '#ff7ab8'], [14, 4, 1, 1, '#ffd24a'], [4, 11, 1, 2, '#ffd24a'], [15, 11, 1, 2, '#ffd24a']], coat: '#1f9a5a', shirt: '#eab48c', lip: '#d8343a', eyes: K },
-    ace: { name: 'Ace', skin: '#d8b088', under: [[4, 2, 12, 3, '#8a8478'], [2, 5, 16, 1, '#6a655c'], [4, 4, 12, 1, '#3a372f']], over: [[7, 12, 6, 1, '#cfc8b8']], coat: '#6a5a48', shirt: '#e8e0cc', eyes: '#2a5f9e' },
-    trey: { name: 'Trey', skin: '#e6b08a', under: [[4, 2, 12, 3, '#2a5f9e'], [2, 5, 9, 1, '#1f4a7a']], over: [[6, 11, 1, 1, '#c98a62'], [13, 11, 1, 1, '#c98a62']], coat: '#f4f1e8', shirt: '#2a5f9e', eyes: K },
   };
   const R = (a) => a.map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('');
   const REG = ['mabel', 'otis', 'vera', 'ziggy', 'nan', 'hugo'];
@@ -5672,7 +5622,7 @@ void main(){
 
   // change screens behind the card wipe
   const go = (swap, kind, icon) => SCENE.wipe(swap, { kind, icon });
-  const NEWS = ["hey, uh. if the dealers start tellin' you stuff about me? it's nothin'. don't write it down.", "...you're gonna write it down, aren't you."];
+  const NEWS = ["hey, uh. if the dealers start tellin' you stuff about me? it's nothin'. just play cards."];
   function titleScreen() {
     setTimeout(() => titleFx(true), 0);
     fxMood(0, false);
@@ -5699,7 +5649,6 @@ void main(){
         <button class="btn grey" id="coll">COLLECTION</button>
         <button class="btn grey" id="stats">STATS</button>
         <button class="btn grey" id="music">MUSIC</button>
-        ${STORY.state(profile).got.length ? `<button class="btn ${boardNews() ? 'red' : 'grey'}" id="board">THE BOARD${boardNews() ? ` <u class="nb">${boardNews()}</u>` : ''}</button>` : ''}
         <button class="btn grey" id="rules">GUIDE</button>
         <button class="btn grey" id="set">SETTINGS</button>
         ${canFullscreen() ? '<button class="btn grey" id="fs">FULL SCREEN</button>' : ''}
@@ -5718,7 +5667,6 @@ void main(){
     if ($('modes')) $('modes').onclick = () => { startMusic(); modesScreen(); };
     $('stats').onclick = () => statsScreen();
     $('music').onclick = () => { startMusic(); musicScreen(titleScreen); };
-    if ($('board')) $('board').onclick = () => { startMusic(); boardScreen(titleScreen); };
   }
   function startTutorial() { startMusic(); run = null; go(() => { hideOverlay(); window.TCTutorial.start(); }); }
   function firstTime() {
@@ -5984,7 +5932,7 @@ void main(){
     showOverlay(`
       <div class="bossintro"><div class="bface">${DLR.svg(info.bossId)}<i>${BICON[info.bossId]}</i></div><div><div class="label">BOSS TABLE · ANTE ${run.ante}</div>
       <h2>${info.name}</h2><p class="bossrule">${info.bossDesc}</p><p>Target <b>${info.target.toLocaleString()}</b> · Reward <b class="gold">$${info.reward}</b></p></div></div>
-      ${talkLevel() === 'off' ? '' : DEUCE.box(info.bossId === 'house' && STORY.allSolved(STORY.state(profile)) && !profile.story.end ? [{ who: 'house', t: 'you know what we are now, little one. sit down anyway.' }, { t: "kid. whatever happens. i'm real glad you came.", m: 'sly' }] : TALK.bossIntro(info.bossId, profile.met && profile.met[info.bossId], profile.lastKO === info.bossId), 'neutral', 'boss', true)}
+      ${talkLevel() === 'off' ? '' : DEUCE.box(info.bossId === 'house' && STORY.ready(STORY.state(profile)) ? [{ who: 'house', t: 'you know what we are now, little one. sit down anyway.' }, { t: "kid. whatever happens. i'm real glad you came.", m: 'sly' }] : TALK.bossIntro(info.bossId, profile.met && profile.met[info.bossId], profile.lastKO === info.bossId), 'neutral', 'boss', true)}
       <div class="center"><button class="btn red" id="bring">BRING IT ON</button></div>`, 'boss', 'bossmodal');
     $('bring').onclick = () => go(startRunTableUI);
   }
@@ -6025,14 +5973,14 @@ void main(){
       const won = g.phase === 'won', who = dealerId, how = !won ? 'elim' : g.roundsPlayed === 1 ? 'onehand' : tt.low ? 'comeback' : g.handsLeft === 0 ? 'narrow' : 'cleared';
       const rec = known(who); if (won) rec.w++; else { rec.l++; profile.lastKO = who; }
       saveProfile(); hushDealer();
-      // the story: one new piece now and then. The dealer's usual line still comes first
+      // the story, a little at a time: now and then a dealer's usual line is followed by something they shouldn't have said.
+      // It only counts as told once the player has seen the end of it, so skipping never loses anything
       const st = STORY.state(profile), found = run.story || 0;
-      const piece = won ? STORY.afterTable(st, { who, boss: beatInfo.boss, found }) : STORY.afterRun(st, found);
-      if (piece) { run.story = found + 1; saveProfile(); }
+      const piece = won ? STORY.afterTable(st, { who, boss: beatInfo.boss, found, quiet: talkLevel() === 'off' }) : talkLevel() === 'off' ? null : STORY.afterRun(st, found);
+      if (piece) { run.story = found + 1; if (!piece.pages) { STORY.heard(st, piece.id); saveProfile(); } }
       const pages = (kind) => {
         const usual = TALK.ending(who, how, beatInfo.boss, kind, talkLevel());
-        if (!piece || !piece.pages || !usual.length) return Object.assign(usual, { piece });
-        return Object.assign([usual[0], ...piece.pages, ...(st.got.length === 1 ? [{ who: 'deuce', t: "you're writin' that down? ...fine. it goes on THE BOARD. it's on the title screen. i never go near it." }] : [])], { piece });
+        return Object.assign(piece && piece.pages ? [...usual.slice(0, 1), ...piece.pages.map((p, i, a) => (i === a.length - 1 ? { ...p, id: piece.id } : p))] : usual, { thing: piece && !piece.pages && piece, story: !!piece });
       };
       meta({ type: 'tableEnd', run, g, boss: !!beatInfo.boss });
       pay = TC.endRunTable(run, g);
@@ -6052,14 +6000,11 @@ void main(){
     } finally { busy = false; }
   }
 
-  // something new came out: the conversation or the thing you found, and where it went
+  // something left on the table
   const thingCard = (p) => `<div class="find"><i>${TCIcons.svg(p.icon)}</i><div><b>${p.title}</b><p>${p.text}</p></div></div>`;
-  function storyBlock(p, pages) {
-    const show = p.pages ? (pages.length > 1 ? DEUCE.box(pages, 'neutral', 'story') : '') : thingCard(p);
-    return `${show}<p class="pinned">${TCIcons.svg('pin')} <b>Pinned to the Board</b>${show ? '' : ' ' + p.note}</p>`;
-  }
+  window.addEventListener('tc:page', (e) => { if (e.detail && e.detail.id) { STORY.heard(STORY.state(profile), e.detail.id); saveProfile(); } });
   // dealer and Deuce after a table. A tip Deuce still owes you comes first
-  const talkBox = (pages, tips) => { const p = pages && pages.piece, k = !p && nextTip(tips); if (p) return storyBlock(p, pages); return k ? DEUCE.box(TIPS[k], TIPMOOD[k] || 'sly') : pages && pages.length ? DEUCE.box(pages, 'happy', '', true) : ''; };
+  const talkBox = (pages, tips) => { if (pages && pages.thing) return thingCard(pages.thing); const k = !(pages && pages.story) && nextTip(tips); return k ? DEUCE.box(TIPS[k], TIPMOOD[k] || 'sly') : pages && pages.length ? DEUCE.box(pages, 'happy', '', true) : ''; };
   function cashOutScreen(pay, info, pages) {
     const rows = [
       [`Cleared ${info.boss ? info.name : 'the ' + info.name}`, pay.reward],
@@ -6262,7 +6207,7 @@ void main(){
   // the end of the story, on a stage of its own
   function midnightScreen(then) {
     if (!S().musicOff) TCMusic.select('june');
-    showOverlay(`<div class="midnight"><div class="clockface">11:59</div>${DEUCE.box(STORY.ENDING, 'happy', 'story')}<button class="btn blue" id="mdone" data-back>${STORY.state(profile).end ? 'BACK' : 'STEP OUTSIDE'}</button></div>`, 'midnight', 'wide');
+    showOverlay(`<div class="midnight"><div class="clockface">11:59</div>${DEUCE.box(STORY.ENDING, 'happy', 'story')}<button class="btn blue" id="mdone" data-back>STEP OUTSIDE</button></div>`, 'midnight', 'wide');
     // the clock turns over on its own line
     const tx = overlay.querySelector('.says .tx'), face = overlay.querySelector('.clockface');
     new MutationObserver(() => { if (tx.textContent.startsWith('TWELVE')) { if (!face.classList.contains('struck')) sfx('bossWin'); face.textContent = '12:00'; face.classList.add('struck'); } }).observe(tx, { childList: true, subtree: true, characterData: true });
@@ -6270,14 +6215,14 @@ void main(){
   }
   function victoryScreen(pages) {
     const st = run.stats, S0 = STORY.state(profile);
-    if (STORY.allSolved(S0) && !S0.end) return midnightScreen(() => { S0.end = 1; meta({ type: 'story', feat: 'midnight' }); victoryScreen(pages); });
+    if (STORY.ready(S0)) return midnightScreen(() => { STORY.state(profile).end = 1; TCMusic.unlock('june'); saveProfile(); meta({ type: 'story', feat: 'midnight' }); victoryScreen(pages); });
     showOverlay(`
       <h2 class="gold" style="font-size:34px">YOU BEAT THE CASINO!</h2>
       <p>All 8 antes on ${TC.STAKES[run.stake || 0].name} with the ${TC.DECKS_LIST[run.deckType].name}.${run.challenge ? ` Challenge beaten: <b>${TC.CHALLENGES[run.challenge].name}</b>.` : ''}</p>
       <div class="payout two"><div><span>Tables cleared</span><b>${st.tablesBeaten}</b></div><div><span>Hands won</span><b>${st.handsWon}</b></div><div><span>Best hand</span><b>${st.bestHand.toLocaleString()}</b></div></div>
       ${carried()}
       ${unlockList()}
-      ${pages && pages.piece ? storyBlock(pages.piece, pages) : pages && pages.length ? DEUCE.box(pages, 'shock', '', true) : DEUCE.says('victory')}
+      ${pages && pages.thing ? thingCard(pages.thing) : pages && pages.length ? DEUCE.box(pages, 'shock', '', true) : DEUCE.says('victory')}
       ${run.seed ? `<p class="seedshow">Seed <code>${run.seed}</code></p>` : ''}
       <div class="center"><button class="btn grey" id="again">NEW RUN</button><button class="btn orange" id="endless">KEEP GOING<small>endless · targets ×1.8 per ante</small></button></div>`, 'victory');
     $('again').onclick = runSetupScreen;
@@ -6392,67 +6337,6 @@ void main(){
   }
 
   // ---------- pause menu + settings ----------
-  // ---------- the Board: the story so far, and what you make of it ----------
-  const BPOS = { vera: [6, 12], hugo: [19, 12], needle: [31.5, 12], gambit: [44, 12], trey: [57, 12], hook: [70, 12], ziggy: [82, 12], you: [94, 12],
-    pitBoss: [6, 38], nan: [19, 38], clock: [32, 38], deuce: [47, 38], june: [62, 38], mabel: [78, 38], soft17: [94, 38],
-    ace: [6, 64], flint: [19, 64], taxman: [32, 64], collector: [47, 64], otis: [62, 64], coldDeck: [78, 64], wall: [94, 64], house: [12.5, 90], machine: [38, 90], velvetRope: [55, 90], mirror: [72, 90] };
-  const bname = (id) => STORY.NAMES[id] || DLR.name(id), bface = (id) => (id === 'you' ? '<b class="youq">YOU</b>' : id === 'deuce' ? DEUCE.PORTRAIT : DLR.svg(id));
-  const openQs = () => { const s = STORY.state(profile); return STORY.QUESTIONS.filter((q) => STORY.status(s, q) === 'open').length; };
-  const boardNews = () => STORY.state(profile).fresh.length + openQs();
-  function boardScreen(back, tab = 'board') {
-    const s = STORY.state(profile), known = STORY.known(s), ties = STORY.ties(s), oq = openQs();
-    const things = STORY.PIECES.filter((p) => p.who === 'found' && s.got.includes(p.id));
-    let body = '';
-    if (tab === 'board') {
-      const news = new Set(s.fresh.map((id) => STORY.byId[id].who));
-      body = `<div class="cork"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${ties.map(([a, b]) => `<line x1="${BPOS[a][0]}" y1="${BPOS[a][1]}" x2="${BPOS[b][0]}" y2="${BPOS[b][1]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
-        ${Object.entries(BPOS).map(([id, [x, y]]) => known.has(id) ? `<button class="bnode ${news.has(id) ? 'new' : ''}" data-p="${id}" style="left:${x}%;top:${y}%"><i>${bface(id)}</i><span>${bname(id).replace('The ', '')}</span></button>` : `<div class="bnode unk" style="left:${x}%;top:${y}%"><i>?</i></div>`).join('')}</div>
-        <p class="dimtxt">${s.got.length} of ${STORY.PIECES.length} pieces${s.got.length < STORY.PIECES.length ? ' · play to hear more' : ''}. Tap a face to read what you know.</p>`;
-    } else if (tab === 'qs') {
-      body = `<div class="qlist">${STORY.QUESTIONS.map((q) => {
-        const st = STORY.status(s, q), cl = STORY.cluesFor(s, q);
-        if (st === 'solved') return `<div class="qcard done"><b>${q.q}</b><p class="ans">${q.o[q.a]}</p></div>`;
-        if (!cl.length || (q.act || 1) > STORY.act(s)) return `<div class="qcard lock"><b>???</b><p>Something you haven't thought to ask yet.</p></div>`;
-        const notes = `<ul>${cl.map((c) => `<li>${STORY.byId[c].note}</li>`).join('')}</ul>`;
-        if (st === 'locked') return `<div class="qcard lock"><b>${q.q}</b><p>You need more to go on. ${cl.length} of ${q.need} clues.</p></div>`;
-        return `<div class="qcard ${st}"><b>${q.q}</b>${notes}${st === 'wait' ? '<p class="ans no">Deuce isn\'t buying it. Find one more piece, then try again.</p>' : `<div class="opts">${q.o.map((o, i) => `<button class="btn grey" data-q="${q.id}" data-i="${i}">${o}</button>`).join('')}</div>`}</div>`;
-      }).join('')}</div>`;
-    } else {
-      body = things.length ? `<div class="finds">${things.map(thingCard).join('')}</div>` : '<p>Nothing yet. Sometimes a table leaves something behind.</p>';
-    }
-    const banner = STORY.allSolved(s) ? `<p class="gold bfin">${s.end ? 'It is 12:04. Everybody made it. <button class="btn grey" id="bend">SEE THE ENDING</button>' : 'You know everything. One thing left: beat the House.'}</p>` : '';
-    showOverlay(`<h2>THE BOARD</h2><div class="tabs">${[['board', 'People'], ['qs', `Questions ${s.solved.length}/${STORY.QUESTIONS.length}${oq ? ` <u class="nb">${oq}</u>` : ''}`], ['things', `Things ${things.length}${things.some((p) => s.fresh.includes(p.id)) ? ' <u class="nb">new</u>' : ''}`]].map(([k, n]) => `<button class="tabbtn ${k === tab ? 'sel' : ''}" data-t="${k}">${n}</button>`).join('')}</div>
-      <div id="btalk"></div>${banner}${body}<div class="center"><button class="btn blue" id="bback" data-back>BACK</button></div>`, 'board', 'wide');
-    $('bback').onclick = back;
-    if ($('bend')) $('bend').onclick = () => midnightScreen(() => boardScreen(back));
-    if (tab === 'things') { s.fresh = s.fresh.filter((x) => STORY.byId[x].who !== 'found'); saveProfile(); }
-    overlay.querySelectorAll('.tabbtn').forEach((b) => b.onclick = () => boardScreen(back, b.dataset.t));
-    overlay.querySelectorAll('.bnode[data-p]').forEach((b) => b.onclick = () => personScreen(b.dataset.p, back));
-    overlay.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => {
-      const q = STORY.QUESTIONS.find((x) => x.id === b.dataset.q), right = STORY.answer(s, q.id, +b.dataset.i);
-      if (right == null) return;
-      saveProfile(); sfx(right ? 'unlock' : 'tableLose');
-      const last = right && STORY.allSolved(s);
-      if (last) { meta({ type: 'story', feat: 'board' }); TCMusic.unlock('june'); }
-      boardScreen(back, 'qs');
-      $('btalk').innerHTML = DEUCE.box(right ? [...q.yes, ...(last ? ["that's all of it. there's a new tune in MUSIC. go on. she finally gets to finish it.", 'one thing left, kid. beat the House.'] : [])] : STORY.NOPE[Math.floor(Math.random() * STORY.NOPE.length)], right ? 'happy' : 'smug', 'story');
-      DEUCE.play($('btalk')); overlay.scrollTop = 0; const m = overlay.querySelector('.modal'); if (m) m.scrollTop = 0;
-    });
-  }
-  // everything known about one person. Tap a line to hear it again
-  function personScreen(id, back) {
-    const s = STORY.state(profile), has = (p) => s.got.includes(p.id), mine = STORY.PIECES.filter((p) => p.who === id), got = mine.filter(has);
-    const ties = STORY.ties(s).filter(([a, b]) => a === id || b === id), low = (x) => (x === 'you' ? 'you' : bname(x));
-    const seen = STORY.PIECES.filter((p) => has(p) && p.who !== id && p.tie.some(([a, b]) => a === id || b === id));
-    showOverlay(`<div class="phead"><div class="bface">${bface(id)}</div><div><h2>${bname(id)}</h2><p class="dimtxt">${mine.length ? `${got.length} of ${mine.length} things told` : id === 'you' ? 'Sitting right here.' : 'Never here to ask.'}</p></div></div><div id="btalk"></div>
-      ${ties.length ? `<div class="tielist">${ties.map(([a, b, l]) => `<div><i>${bface(a)}</i><span><b>${bname(a)}</b> ${(l.includes('%') ? l : l + ' %').replace('%', `<b>${low(b)}</b>`)}</span><i>${bface(b)}</i></div>`).join('')}</div>` : ''}
-      <div class="notes">${got.map((p) => `<button class="note ${s.fresh.includes(p.id) ? 'new' : ''}" data-n="${p.id}">${p.note}</button>`).join('')}${seen.map((p) => `<div class="note other">${p.note}</div>`).join('')}${got.length < mine.length ? '<div class="note more">There is more. Keep playing.</div>' : ''}</div>
-      <div class="center"><button class="btn blue" id="bback" data-back>BACK</button></div>`, 'person', 'wide');
-    $('bback').onclick = () => boardScreen(back);
-    s.fresh = s.fresh.filter((x) => STORY.byId[x].who !== id); saveProfile();
-    overlay.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { $('btalk').innerHTML = DEUCE.box(STORY.byId[b.dataset.n].pages, 'neutral', 'story'); DEUCE.play($('btalk')); $('btalk').scrollIntoView({ block: 'nearest' }); });
-  }
-
   // ---------- the music player ----------
   const MODES = { cycle: ['PLAY ALL', 'plays the tracks in order'], shuffle: ['SHUFFLE', 'plays them in a random order'], one: ['REPEAT', 'stays on this track'] };
   // small: the strip in Settings and the pause menu. Otherwise the full screen with every track
@@ -6551,7 +6435,6 @@ void main(){
       <div class="center">
         <button class="btn blue" id="resume" data-back>RESUME</button>
         <button class="btn grey" id="prules">GUIDE</button>
-        ${!inTut && STORY.state(profile).got.length ? '<button class="btn grey" id="pboard">THE BOARD</button>' : ''}
         ${run ? '<button class="btn grey" id="pshoe">SHOE</button>' : '<button class="btn grey" id="restart">RESTART TABLE</button>'}
         ${run ? '' : ''}${canFullscreen() ? '<button class="btn grey" id="pfs">FULL SCREEN</button>' : ''}
         <button class="btn red" id="quit">${inTut ? 'QUIT LESSON' : 'SAVE & QUIT'}</button>
@@ -6560,7 +6443,6 @@ void main(){
     bindSettings();
     $('resume').onclick = resume;
     $('prules').onclick = () => rulesScreen(pauseMenu);
-    if ($('pboard')) $('pboard').onclick = () => boardScreen(pauseMenu);
     if ($('pfs')) $('pfs').onclick = toggleFullscreen;
     if ($('pshoe')) $('pshoe').onclick = () => shoeScreen(pauseMenu);
     if ($('restart')) $('restart').onclick = () => { unpause(); if (inTut) return startTutorial(); startTable(g.edges.slice()); };
@@ -6713,7 +6595,7 @@ void main(){
   // ---------- input: keyboard + gamepad (Retroid / controllers) ----------
   // A focus ring moves between whatever can be pressed on screen (menus or the table).
   let focusEl = null, focusKey = null, usingPad = false;
-  if (STORY.allSolved(STORY.state(profile))) TCMusic.unlock('june');
+  if (STORY.state(profile).end) TCMusic.unlock('june');
   const SEL_OVERLAY = 'button:not([disabled]), .pickcard[data-id], .pickcard2, .dcard.met, .edge, .deckcard:not(.locked), .ecgrid .ec, .perk, textarea';
   const SEL_TABLE = '#controls .btn:not([disabled]), #edges .edge, .sleight:not(.empty), .musicbtn';
   function focusables() {

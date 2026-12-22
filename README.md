@@ -1,6 +1,6 @@
 # TRUE COUNT
 
-A card-counting blackjack roguelite in the style of Balatro. Count cards, build combos with Edges, and beat the casino across 8 antes.
+A card-counting blackjack roguelite. Count cards, build combos with Edges, and beat the casino across 8 antes.
 
 **Play:** https://jhinmon3280.github.io/True-Count-/
 

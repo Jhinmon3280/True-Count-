@@ -763,6 +763,20 @@ body.lobby #app { visibility: hidden; }
 .find { display: flex; gap: 12px; align-items: center; text-align: left; background: #efe4c8; color: #2a2018; border: 3px solid #1a1424; border-radius: 6px; padding: 8px 14px 8px 8px; margin: 8px auto; max-width: 600px; } .find i { flex: none; width: 60px; height: 60px; } .find i .px { width: 100%; height: 100%; } .find b { font-size: 17px; color: #8e2219; } .find p { margin: 2px 0 0; font-size: 16px; line-height: 1.15; color: #2a2018; text-align: left; }
 @media (max-height: 500px) and (orientation: landscape) { .find { padding: 4px 10px 4px 4px; margin: 4px auto; } .find i { width: 44px; height: 44px; } .find b { font-size: 14px; } .find p { font-size: 13px; } }
 .midnight { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 0; } .midnight .says { width: 100%; min-height: 60px; } .clockface { font: 700 84px/1 var(--font); color: #5d6670; letter-spacing: 4px; } .clockface.struck { color: var(--gold); text-shadow: 0 0 24px rgba(255,210,74,.7); animation: strike .5s steps(5); } @keyframes strike { 0% { transform: scale(1.6); } 100% { transform: scale(1); } }
+
+/* ---------- what's wrong with this place (dread.js) ---------- */
+.d-void, .d-grin { display: none; } .void .d-void, .grin .d-grin { display: inline; } .void .d-eyes, .void .d-wide, .void .d-smug, .void .d-mad { display: none !important; } .grin .d-m0, .grin .d-m1, .grin .d-m2, .grin .d-m3, .grin .m-open { display: none !important; }
+body.dread1::after { content: ''; position: fixed; inset: 0; z-index: 49; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at center, transparent 52%, rgba(4,2,6,.95) 118%); }
+body.dread1::after { opacity: .25; } body.dread2::after { opacity: .5; } body.dread3::after { opacity: .75; animation: breathe 7s ease-in-out infinite; } body.dread4::after { opacity: 1; animation-duration: 4.5s; } @keyframes breathe { 50% { transform: scale(1.12); } } body.reduce::after { animation: none !important; }
+body.dread2 #dface, body.dread2 .bface { filter: saturate(.8); } body.dread3 #dface, body.dread3 .bface { filter: saturate(.6) contrast(1.08); } body.dread4 #dface, body.dread4 .bface { filter: saturate(.4) contrast(1.15); }
+#shade { position: absolute; left: 50%; top: 4%; width: 46%; max-width: 260px; transform: translateX(-50%); z-index: 0; pointer-events: none; filter: brightness(0); opacity: 0; animation: shade 3.2s steps(12); } #shade svg { width: 100%; height: auto; } @keyframes shade { 30%, 70% { opacity: .42; } 100% { opacity: 0; } }
+.wrong { color: #ff4b3e !important; letter-spacing: 1px; } .tlogo .offk { transform: rotate(180deg) !important; animation: none !important; } body:not(.dread2) .tlogo .offk { transform: rotate(9deg) translateY(5px) !important; }
+#jump { position: fixed; inset: 0; z-index: 200; background: #050205; display: flex; align-items: center; justify-content: center; overflow: hidden; } #jump > div { width: min(120vh, 90vw); animation: lunge .22s steps(4) both; } #jump svg { width: 100%; height: auto; display: block; } #jump.still > div { animation: none; } @keyframes lunge { from { transform: scale(.25); } to { transform: scale(1.25); } }
+.scnote { opacity: .6; } .clockface.bad { color: #ff4b3e; text-shadow: 0 0 24px rgba(255,40,20,.5); }
+#felt > .row, #felt > .mid { position: relative; z-index: 1; } #felt > #dsay { z-index: 7; }
+.scnote { background: none !important; border: 0 !important; padding: 0 !important; margin: 4px 0 0 !important; font-size: 13px; }
+body.dimmed::before, body.lightsout::before { content: ''; position: fixed; inset: 0; z-index: 48; pointer-events: none; opacity: 0; background: radial-gradient(ellipse var(--rx, 190px) 78px at calc(var(--hx, 50vw) - 70px) var(--hy, 20vh), transparent 55%, rgba(2,1,4,.93) 100%); }
+body.dimmed::before { opacity: .62; animation: dimin .9s; } @keyframes dimin { from { opacity: 0; } } body.lightsout::before { opacity: 1; }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071a17">
@@ -3145,7 +3159,7 @@ body.lobby #app { visibility: hidden; }
   }
 
   // ---------- what the game is doing, for the band to react to ----------
-  const mood = { tc: 0, boss: false, dealer: null, final: false, ante: 1 };
+  const mood = { tc: 0, boss: false, dealer: null, final: false, ante: 1, dread: 0 };
 
   // ---------- a deck: one playing song with its own faders ----------
   let decks = [], now = null;
@@ -3164,6 +3178,7 @@ body.lobby #app { visibility: hidden; }
     const S = D.S, bar = D.bars[D.pos], n = S.steps || 16, st = 60 / S.bpm / 4, A = settings.adaptive !== false;
     const at = (x) => t0 + (S.grid === 16 ? x * st + (x % 2 ? (S.swing - 0.5) * 2 * st : 0) : x * st + (Math.floor(x / 2) % 2 ? (S.swing - 0.5) * 4 * st * (x % 2 ? 0.5 : 1) : 0));
     const hum = () => (Math.random() - 0.5) * 0.011;
+    const dread = A ? mood.dread || 0 : 0;
     const shift = A && mood.boss ? -3 : 0, thin = A && mood.final, hot = A ? mood.tc : 0;
     const on = (k) => bar.layers.includes(k), run = (p, f) => { for (let i = 0; i < n; i++) if (p[i] && p[i] !== '.' && p[i] !== '-') { let h = i + 1; while (h < n && p[h] === '-') h++; f(p[i], i, h - i); } };
     const vel = (c) => (c === 'X' ? 1.2 : c === 'x' ? 1 : 0.45);
@@ -3192,7 +3207,9 @@ body.lobby #app { visibility: hidden; }
     const arp = S.arp && (on('a') || (A && hot >= 5)) ? S.arp : null;
     if (arp && !thin) run(arp[D.pos % arp.length], (c, i) => { const v = voAt(i); I[S.inst.arp || 'pluck'](nth(v, +c) + shift + (S.inst.arp === 'clav' ? 0 : 12), at(i) + hum(), st * 2, 0.8, D.st.a); });
     // melody
-    if ((on('l') || on('m')) && !thin) { const ins = I[on('l') ? S.inst.lead : S.inst.lead2], oct = on('m') && S.inst.lead2 === 'mute' ? -12 : 0; for (const [s, m, len] of bar.mel) ins(m + shift + oct, at(s) + hum(), len * st, 0.9, D.st.l); }
+    if ((on('l') || on('m')) && !thin) { const ins = I[on('l') ? S.inst.lead : S.inst.lead2], oct = on('m') && S.inst.lead2 === 'mute' ? -12 : 0; for (const [s, m0, len] of bar.mel) { if (dread && Math.random() < dread * 0.035) continue; const m = dread >= 3 && Math.random() < 0.05 ? m0 - 1 : m0; ins(m + shift + oct, at(s) + hum(), len * st, 0.9, D.st.l); } }
+    // the place itself, humming under the band. Two low notes that don't quite agree
+    if (dread >= 2) { const f = midi(near(bar.chords[0].root, 30) + shift), g = amp(D.st.c), v = [0, 0, 0.045, 0.075, 0.1][dread], e = t0 + n * st; g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.4); g.gain.setValueAtTime(v, e - 0.2); g.gain.linearRampToValueAtTime(0.0001, e + 0.3); osc('triangle', f, t0, e + 0.35, g); osc('sine', f * 1.035, t0, e + 0.35, g); }
     // a cold count: frost, high and far away
     if (A && hot <= -4 && !thin && D.pos % 2 === 0) I.glass(nth(vo[0], 3) + shift + 24, at(6), st * 6, 0.5, D.st.c);
     // the dealer's own color
@@ -3270,6 +3287,8 @@ body.lobby #app { visibility: hidden; }
     mood.tc = tc;
     if (ctx) mFilter.frequency.setTargetAtTime(settings.adaptive === false ? 8500 : 7600 + Math.max(-4, Math.min(8, tc)) * 850, ctx.currentTime, 0.8);
   }
+  // the music goes under water for a moment
+  function warp(sec) { if (!ctx) return; const t = ctx.currentTime, f = mFilter.frequency; f.cancelScheduledValues(t); f.setTargetAtTime(230, t, 0.12); f.setTargetAtTime(settings.adaptive === false ? 8500 : 7600, t + sec, 0.5); }
   function setBoss(on) { mood.boss = !!on; }
   function setMood(m) { Object.assign(mood, m); }
   function duck(on) { ducked = on; applyMusicGain(on ? 0.12 : 0.35); }
@@ -3284,7 +3303,7 @@ body.lobby #app { visibility: hidden; }
   // render a track to a buffer, for tools/render.py. m: mood to render with
   async function render(id, m = {}, bars = 1e9, rate = 44100) {
     const S = SONGS[id], n = Math.min(bars, score(id).length), dur = n * (S.steps || 16) * (60 / S.bpm / 4) + 3;
-    build(new OfflineAudioContext(2, Math.ceil(dur * rate), rate)); Object.assign(mood, { tc: 0, boss: false, dealer: null, final: false, ante: 1 }, m); setHeat(mood.tc);
+    build(new OfflineAudioContext(2, Math.ceil(dur * rate), rate)); Object.assign(mood, { tc: 0, boss: false, dealer: null, final: false, ante: 1, dread: 0 }, m); setHeat(mood.tc);
     musicBus.gain.value = 0.7; const D = newDeck(id, 0, 0.01); let t = 0.05; for (let i = 0; i < n; i++) { t += scheduleBar(D, t); D.pos++; }
     return ctx.startRendering();
   }
@@ -3333,6 +3352,9 @@ body.lobby #app { visibility: hidden; }
     src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.02);
   }
   const SFX = {
+    jump: (t) => { burst(t, 0.5, 'highpass', 1100, 0.3); tone(52, t, 0.7, 'sine', 0.5); [207, 220, 311, 330, 466, 494].forEach((f) => tone(f * (1 + Math.random() * 0.02), t, 0.6, 'sawtooth', 0.07)); },
+    lights: (t) => { burst(t, 0.05, 'bandpass', 900, 0.4, 2); tone(70, t + 0.02, 0.5, 'sine', 0.3); },
+    creak: (t) => { for (let k = 0; k < 9; k++) tone(210 + k * 9 + Math.random() * 22, t + k * 0.055, 0.06, 'sawtooth', 0.014); },
     card: (t) => { burst(t, 0.06, 'bandpass', 2600 + Math.random() * 600, 0.22, 1.2); tone(180, t, 0.05, 'triangle', 0.05); },
     hole: (t) => { burst(t, 0.05, 'bandpass', 1500, 0.18, 1.5); },
     flip: (t) => { burst(t, 0.05, 'highpass', 3500, 0.15); tone(520, t + 0.02, 0.06, 'triangle', 0.08); },
@@ -3392,7 +3414,7 @@ body.lobby #app { visibility: hidden; }
   }
 
   window.TCMusic = {
-    SONGS, IDS, COLORS, start, stop, setHeat, setBoss, setMood, duck, blip, set, sfx, select, next, prev, render, unlock,
+    SONGS, IDS, COLORS, start, stop, setHeat, setBoss, setMood, duck, blip, set, sfx, select, next, prev, render, unlock, warp,
     get settings() { return settings; }, get playing() { return playing; }, get track() { return settings.track; }, get mood() { return mood; }, get deck() { return now; }, get decks() { return decks; },
   };
 })();
@@ -3426,11 +3448,17 @@ void main(){
   gl_FragColor = vec4(col, 1.0);
 }`;
   let gl, prog, cv, U = {}, on = false, raf = 0, last = 0, t0 = performance.now(), still = false;
-  let heat = 0, boss = false;
+  let heat = 0, boss = false, dread = 0;
+  const SICK = [[0.02, 0.03, 0.03], [0.07, 0.1, 0.07], [0.2, 0.17, 0.09]], ROT = [[0.05, 0, 0.01], [0.2, 0.02, 0.03], [0.42, 0.05, 0.05]], DAWN = [[0.16, 0.13, 0.12], [0.3, 0.38, 0.32], [0.75, 0.55, 0.36]];
   const cur = PALETTES.neutral.map((c) => c.slice());
   let spin = 0.6, spinTarget = 0.6;
 
   function target() {
+    const base = mood0(); if (!dread) return base;
+    const to = dread < 0 ? DAWN : boss ? ROT : SICK, k = dread < 0 ? 0.35 : [0, 0.12, 0.3, 0.5, 0.7][dread];
+    return base.map((c, i) => c.map((v, j) => v + (to[i][j] - v) * k));
+  }
+  function mood0() {
     if (boss) return PALETTES.boss;
     const mix = (A, B, k) => A.map((c, i) => c.map((v, j) => v + (B[i][j] - v) * k));
     if (heat >= 1) return mix(PALETTES.neutral, PALETTES.hot, Math.min(1, (heat - 0.5) / 3));
@@ -3500,6 +3528,7 @@ void main(){
     stop() { on = false; if (cv) cv.style.display = 'none'; document.body.classList.remove('hasfx'); if (raf) cancelAnimationFrame(raf); raf = 0; },
     setHeat(tc) { heat = +tc || 0; spinTarget = 0.6 + Math.min(1.2, Math.abs(heat) * 0.18); if (still) kick(); },
     setBoss(b) { boss = !!b; spinTarget = boss ? 1.4 : 0.6; if (still) kick(); },
+    setDread(n) { dread = n; if (still) kick(); },
     get active() { return on && !!gl; },
   };
   window.TCFx = API;
@@ -4124,6 +4153,7 @@ void main(){
 //         because every debt in the room is due at midnight. Everyone helped June get away. Everyone thinks they did it alone,
 //         and that the job failed because of them.
 //   1975  Trey is born at sea. 1983: the House sends the Gambit after them. He loses to an eight-year-old and lets them go.
+//   The true count: the House holds the people who signed. Twenty-one. It wants the player, but one more and it busts.
 //   Later June is too old to come. She sends two grandchildren: Ziggy, to find Deuce, and you, who can count.
 //
 // The player is never told there is a story, and there is no screen for it: PIECES slip out one at a time after tables and runs.
@@ -4258,6 +4288,22 @@ void main(){
   p(4, `i don't get up 'cause i can't get up. i get up, the seat goes cold. seat goes cold, the clock starts.|and at midnight, everybody pays.`, `If Deuce stands up, the clock starts. At midnight, everyone's debt is due.`);
   p(4, `first night you sat down, you tapped your cards twice before you looked. nobody taught you that.|only knew one other person who did that. ...anyway. deal.`, `You tap your cards twice before you look. Deuce once knew somebody who did that.`);
 
+  // The true count. Nineteen dealers signed, Deuce, and whatever is left of Ace: the House is holding twenty-one, and has been too
+  // scared to hit and too greedy to stop ever since. Ziggy never signed. And no run ever ended: it is all one night.
+  // (These come last for each character, so older saves and the ids above don't shift.)
+  add('mabel')(4, `you ever wonder what happens when you lose, sugar?|nothin'. nothin' happens. you just sit back down.`, `Losing doesn't send you home. You sit back down.`);
+  add('machine')(4, `OCCUPANCY REPORT. TIMES YOU HAVE ENTERED: 1. TIMES YOU HAVE LEFT: 0.|I HAVE CHECKED FOR FOOTAGE OF YOU LEAVING. THERE IS NO FOOTAGE OF YOU LEAVING.`, `The player came in once and has never left.`);
+  add('taxman')(4, `i counted the staff once, for the revenue. nineteen signed. the man on the stool. whatever is in the walls.|twenty-one. the boy with the soda isn't on the books.`, `The House is holding twenty-one people. Ziggy isn't one of them.`);
+  add('collector')(4, `there's a shelf downstairs with your name on it.|i didn't put it there. i would tell you if i had. it's very good work.`, `The House has a place ready for the player.`);
+  add('clock')(4, `you say "new run," and you stand up, and you sit down! you think it's another night?!|it's THIS night! it's only ever been this night! did nobody TELL you?`, `Every run is the same night.`);
+  add('gambit')(3, `it plays twenty-one. do you follow? not the cards. us.|it has twenty-one of us, and it has not moved since. who would hit on twenty-one?`, `The House is holding twenty-one, and won't risk another.`);
+  add('soft17')(4, `when it goes dark, don't talk to whoever's got my face on, okay?!|it's not always me in here! i try to be nice when i get back!`, `When the lights go out, the House speaks through the dealers.`);
+  add('wall')(4, `it wears us. like coats.|...sorry.`, `The House wears the dealers.`);
+  add('needle')(4, `it asked me for a jacket. your size. i never measured you.|i am sewing it very, very slowly.`, `The House ordered the player a jacket like Deuce's.`, ['needle', 'you', 'is making a jacket for']);
+  add('mirror')(4, `oh, i can see you perfectly well in here.|you're not standing behind yourself. don't turn around.`, `Flip it: the Mirror can't see the player.`);
+  add('house')(4, `we have twenty-one. we've had twenty-one for so long. it's perfect. we should stay.|...but you do look like such a low card.`, `The House is tempted to take one more.`);
+  add('deuce')(4, `you ever wonder why i talk so much? it only listens to one thing at a time.|long as it's listenin' to me, it ain't listenin' to you.`, `Deuce rambles to keep the House's attention off the player.`);
+
   // things you find. Shown instead of a conversation
   const F = (id, act, icon, title, text, note, ...tie) => PIECES.push({ id, who: 'found', act, icon, title, text, note, tie });
   F('photo', 1, 'photo', 'BAND PHOTO', `Four people on a tiny stage: a bass, a horn, a drum kit, and a woman in a green dress, laughing. On the back: "Otis, the big guy, me, June."`, `A photo of the band: Otis, "the big guy," Deuce and June.`, ['deuce', 'velvetRope', 'played in a band with']);
@@ -4286,11 +4332,12 @@ void main(){
     ['out', ['mabel3', 'vera4', 'hugo5', 'pitBoss3', 'coldDeck3', 'wall2', 'velvetRope2', 'mirror2', 'gambit2', 'clock2', 'taxman2', 'otis5'], 5, `hang on. the rope, hugo, mabel, that whole crowd? every one of 'em helped her?|fifty years i been sittin' here thinkin' i did it alone.|...gimme a minute, kid.`],
     ['house', ['nan5', 'deuce4', 'flint2', 'flint3', 'house1', 'house3', 'guest'], 3, `ace. nan's old man. he sat down for one hand in '31 and the place grew around him.|i'm the second. deuce. what, you thought it was a nickname?`],
     ['stool', ['deuce9', 'marker', 'clock1', 'clock2', 'pitBoss1', 'pitBoss4', 'vera2', 'velvetRope2'], 3, `now you know why i don't dance.|long as i sit, it's 11:59. long as it's 11:59, nobody owes nothin'. her included.`, 4],
+    ['count', ['gambit3', 'taxman3', 'machine4', 'clock3', 'house5', 'deuce11'], 2, `true count. you thought that was the cards? it's us, kid. it's got twenty-one of us.|and it can't quit lookin' at you. so lemme ask you somethin'. what happens when you hit on twenty-one?|...yeah. hold onto that.`, 4],
     ['you', ['invite', 'card2', 'news', 'deuce10', 'ziggy5', 'mabel5', 'ziggy4', 'machine3', 'collector3', 'house4'], 6, `...|you got june's eyes. you got nan's hands. you got my luck. sorry about that one.|hi, kid. i'm your grandpa. i been tryin' to say that since the tutorial.`, 4],
   ].map(([id, clues, need, text, act = 1]) => ({ id, clues, need, act, pages: text.split('|').map((t) => ({ who: 'deuce', t })) }));
 
   // beating the House once Deuce has told you everything
-  const ENDING = [['house', `that was the last hand. the debt is paid. we'd forgotten it could be.`], ['clock', `is it... can i? can i STOP?`], ['deuce', `yeah, clocky. go ahead.`], ['clock', `TWELVE! IT'S TWELVE! HAPPY NEW YEAR! OH, MY SPRINGS!`],
+  const ENDING = [['house', `you've taken everything we had to bet.`], ['house', `we have twenty-one. we should stay. we always, always stay.`], ['house', `...you're right there.`], ['deuce', `kid. don't move. let it.`], ['house', `hit.`], ['house', `twenty-two.`], ['deuce', `bust.`], ['house', `...oh. oh, listen. it's so quiet. the debt is paid. we'd forgotten it could be.`], ['clock', `is it... can i? can i STOP?`], ['deuce', `yeah, clocky. go ahead.`], ['clock', `TWELVE! IT'S TWELVE! HAPPY NEW YEAR! OH, MY SPRINGS!`],
     ['velvetRope', `door's open. everybody's on the list.`], ['hook', `which way's the sea?!`], ['ziggy', `LEFT! no! MY left!`], ['nan', `hello, papa.`], ['house', `...nan. you got tall.`],
     ['otis', `we never did finish that song.`], ['taxman', `there is a taxi outside. eleven dollars. ...i'll cover it.`], ['deuce', `hey. look at that. legs.`], ['deuce', `c'mon, kid. somebody's been savin' me a dance.`], ['june', `you're late.`]].map(([who, t]) => ({ who, t }));
 
@@ -4493,6 +4540,7 @@ void main(){
       <g class="d-eyes">${R([[7, 9, 2, 1, d.eyes], [11, 9, 2, 1, d.eyes]])}</g><g class="d-wide">${R([[7, 8, 2, 2, W], [11, 8, 2, 2, W], [7, 9, 1, 1, K], [12, 9, 1, 1, K]])}</g>
       <g class="d-smug">${R([[7, 9, 2, 1, d.eyes], [11, 9, 2, 1, d.eyes], [6, 8, 3, 1, shade], [11, 8, 3, 1, shade]])}</g><g class="d-mad">${R([[7, 9, 2, 1, d.eyes], [11, 9, 2, 1, d.eyes], [6, 7, 2, 1, K], [8, 8, 1, 1, K], [12, 7, 2, 1, K], [11, 8, 1, 1, K]])}</g>
       ${R(d.over)}<rect x="10" y="10" width="1" height="2" fill="${shade}"/>
+      <g class="d-void">${R([[6, 8, 3, 3, '#0a0508'], [11, 8, 3, 3, '#0a0508'], [7, 9, 1, 1, '#ff2a1a'], [12, 9, 1, 1, '#ff2a1a'], [7, 11, 1, 2, '#0a0508'], [12, 11, 1, 1, '#0a0508']])}</g><g class="d-grin">${R([[6, 12, 8, 3, '#0a0508'], [6, 12, 1, 1, W], [8, 12, 1, 1, W], [10, 12, 1, 1, W], [12, 12, 1, 1, W], [7, 14, 1, 1, W], [9, 14, 1, 1, W], [11, 14, 1, 1, W], [13, 14, 1, 1, W]])}</g>
       <g class="d-m0">${R([[8, 13, 4, 1, m]])}</g><g class="d-m1">${R([[8, 13, 4, 1, m], [12, 12, 1, 1, m]])}</g><g class="d-m2">${R([[9, 12, 2, 2, m]])}</g><g class="d-m3">${R([[8, 12, 4, 1, m], [7, 13, 1, 1, m], [12, 13, 1, 1, m]])}</g><g class="m-open">${R([[8, 12, 4, 2, m]])}</g></svg>`;
   }
   // who works this table: bosses are themselves, the rest rotate through the regulars
@@ -4626,6 +4674,155 @@ void main(){
   window.TCScenes = { wipe, burst, beat, skip, stamp, intro, introOn: null, get locked() { return locked > 0; }, calm };
 })();
 </script>
+<script>// TRUE COUNT — what's wrong with this place. The horror layer. Spoilers below.
+//
+// It starts at nothing and follows the story (story.js): the more the dealers have let slip, the less the casino bothers to
+// pretend. Stages: 0 harmless, 1 something's off, 2 it knows you, 3 the mask slips, 4 no mask. Reaching midnight ends it for good.
+// Rules: never touches cards, count, odds or saves. Never blocks a button: any move by the player clears whatever is happening.
+// Runs only between hands. Four jump scares exist, each happens once per player, never within two runs of another, and only
+// after the player has said yes (settings.scares: 'full' | 'mild' no jumps | 'off'). No strobing: at most one flash per scare.
+(function () {
+  'use strict';
+  const AT = [5, 12, 26, 44]; // pieces of the story heard that open each stage
+  let H = {}, preview = 0; // hooks from ui.js
+  const m = /stage([1-4])/.exec(location.hash); if (m) preview = +m[1];
+  const set = () => TCMusic.settings, rnd = Math.random, pick = (a) => a[Math.floor(rnd() * a.length)], $ = (id) => document.getElementById(id);
+  const calm = () => set().reduceMotion || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function stage() {
+    if (preview) return preview;
+    if (set().scares === 'off') return 0;
+    const s = TCStory.state(H.profile());
+    return s.end ? 0 : AT.filter((n) => s.got.length >= n).length;
+  }
+  const mem = () => { const p = H.profile(); if (!p.dread || typeof p.dread !== 'object') p.dread = {}; if (!p.dread.j || typeof p.dread.j !== 'object') p.dread.j = {}; return p.dread; };
+  const runs = () => (H.profile().life && H.profile().life.runs) || 0;
+  // may this jump scare happen now?
+  const may = (id) => { if (preview) return true; const d = mem(); return set().scares === 'full' && !d.j[id] && (d.at == null || runs() - d.at >= 2); };
+
+  // ---------- the look and the sound of the room ----------
+  function refresh() {
+    const n = stage(), end = !preview && TCStory.state(H.profile()).end;
+    for (let i = 1; i < 5; i++) document.body.classList.toggle('dread' + i, n >= i);
+    if (window.TCFx && TCFx.setDread) TCFx.setDread(end ? -1 : n);
+    TCMusic.setMood({ dread: n });
+    return n;
+  }
+
+  // ---------- what it says. Spoken in the House's voice, through whoever is dealing ----------
+  const WE = {
+    2: [`you said that last night, too.`, `you always sit in that chair.`, `take your time. there's so much of it.`, `did you hear the door? no. neither did we.`, `you blinked. we waited.`, `you were humming. where did you learn that song?`, `the exit? it's just past the next table.`, `we like how you hold the cards.`],
+    3: [`we can see you better in the dark.`, `this one's asleep. talk to us.`, `he told you not to look at the carpet. why?`, `it's warm, where you're sitting. someone was just there.`, `don't look for the door. it embarrasses the door.`, `hold still. we're counting.`, `she isn't dealing anymore. we are.`, `are you tired? you can be tired here.`],
+    4: [`twenty-one. twenty-one. twenty-one.`, `you've never left. have you noticed?`, `we've had a jacket made for you.`, `he can't hear you. he's just the stool.`, `we don't want your chips, little one.`, `we should stay. we have twenty-one. we should stay.`, `what's one more?`, `count us. go on. you're so good at it.`],
+  };
+  // and things it has kept, made from the player's own record
+  function kept() {
+    const p = H.profile(), L = p.history && p.history[0], out = [];
+    if (runs() > 3) out.push(`${runs()} nights, by your count. one, by ours.`);
+    if (L && !L.won) out.push(`ante ${L.ante}. that's where you stopped. we kept the cards.`);
+    if (p.life && p.life.bestHand > 200) out.push(`${p.life.bestHand.toLocaleString()}. your best hand. we were so proud.`);
+    const h = new Date().getHours(); if (h >= 22 || h < 5) out.push(`it's late where you are, too.`, `you should be asleep. we should all be asleep.`);
+    return out;
+  }
+  let lastSaid = '';
+  function words(n) { const k = kept(), l = (rnd() < 0.4 && k.length ? k : WE[Math.max(2, n)]).filter((x) => x !== lastSaid); return (lastSaid = pick(l)); }
+  const BACK = { mabel: `...where was i, sugar?`, otis: `mm. lost the beat there.`, vera: `what are you staring at?`, ziggy: `did i fall asleep?! i NEVER fall asleep!`, nan: `forgive me, dear. i drifted.`, hugo: `one does apologize. was one... away?`, pitBoss: `what. what are you lookin' at. deal.`,
+    machine: `4 SECONDS MISSING. NOT MINE.`, taxman: `...that was not on my schedule.`, collector: `did i put something down? i never put things down.`, coldDeck: `it was colder... for a moment.`, clock: `what time is it? don't tell me.`, gambit: `that was not my move.`, soft17: `sorry! sorry! was i nice?!`, wall: `not me. it.`, hook: `where'd the sea go?`,
+    needle: `i dropped a stitch. i do not drop stitches.`, flint: `heard somethin' down there. keep playin'.`, mirror: `that was definitely me.`, velvetRope: `...somebody get in past me?`, house: `...yes. that was us.` };
+
+  // ---------- small wrong things ----------
+  let timers = [], live = false;
+  const later = (ms, f) => timers.push(setTimeout(f, ms));
+  function clear() {
+    if (!live && !timers.length) return;
+    timers.forEach(clearTimeout); timers = []; live = false;
+    document.body.classList.remove('lightsout', 'dimmed');
+    const f = $('dface'); if (f) f.classList.remove('void', 'grin');
+    const s = $('shade'); if (s) s.remove();
+    if (H.hush) H.hush();
+  }
+  // the only light left is on the dealer
+  const dark = (cls) => { const b = $('dface').getBoundingClientRect(); document.body.style.setProperty('--hx', b.left + b.width / 2 + 'px'); document.body.style.setProperty('--hy', b.top + b.height / 2 + 'px'); document.body.classList.add(cls); };
+  const face = (cls, ms, wait = 0) => { live = true; later(wait, () => { $('dface').classList.add(cls); later(ms, () => $('dface').classList.remove(cls)); }); };
+  const EV = {
+    // stage 1
+    stare: { at: 1, w: 3, f: () => face('void', calm() ? 900 : 420, 500) },
+    grin: { at: 1, w: 3, f: () => face('grin', 1100, 400) },
+    warp: { at: 1, w: 2, f: () => TCMusic.warp(1.6) },
+    // stage 2
+    shade: { at: 2, w: 3, f: () => { live = true; const d = document.createElement('div'); d.id = 'shade'; d.innerHTML = TCDealers.svg('june'); $('felt').appendChild(d); TCMusic.sfx('creak'); later(3200, () => d.remove()); } },
+    say: { at: 2, w: 4, f: (n) => { face('void', 60000); H.say(words(n), () => later(700, clear)); } },
+    dim: { at: 2, w: 2, f: () => { live = true; dark('dimmed'); TCMusic.warp(2.4); later(2400, () => document.body.classList.remove('dimmed')); } },
+    // stage 3
+    lights: { at: 3, w: 3, f: (n) => {
+      live = true; dark('lightsout'); TCMusic.warp(7); TCMusic.sfx('lights');
+      later(1000, () => { $('dface').classList.add('void'); H.say(words(n), () => later(1100, () => {
+        if (may('dealer') && (preview || rnd() < 0.5)) { const who = H.dealer(); clear(); return jump('dealer', who); }
+        clear(); TCMusic.sfx('lights'); live = true; later(700, () => { live = false; H.say(BACK[H.dealer()] || '...', null, H.dealer()); });
+      })); });
+    } },
+    count: { at: 3, w: 2, f: () => { live = true; const r = $('rc'), was = r.textContent; r.textContent = '21 of us. still here.'; r.classList.add('wrong'); TCMusic.sfx('creak'); const back = () => { r.classList.remove('wrong'); if (r.textContent.startsWith('21 of us')) r.textContent = was; }; later(1700, back); H.undo = back; } },
+  };
+  let sinceLast = 0, thisRun = 0, runKey = null, handsRun = 0, lastEv = '';
+  // after a hand, when nobody else has anything to say
+  function hand(run) {
+    const n = stage(); if (!n || live || !run) return;
+    if (runKey !== run.runId) { runKey = run.runId; thisRun = 0; handsRun = 0; sinceLast = 0; }
+    handsRun++; sinceLast++;
+    if (handsRun < 3 || sinceLast < (preview ? 2 : 4) || thisRun >= 2 + n * 2) return;
+    if (rnd() > (preview ? 0.7 : 0.06 + n * 0.05)) return;
+    sinceLast = 0; thisRun++;
+    if (n >= 2 && may('card') && rnd() < 0.3) return jump('card');
+    const l = Object.entries(EV).filter(([k, e]) => e.at <= n && k !== lastEv).flatMap(([k, e]) => Array(e.w + (e.at === n ? 2 : 0)).fill(k));
+    lastEv = pick(l); EV[lastEv].f(n);
+  }
+
+  // ---------- the four ----------
+  const CARD = `<svg viewBox="0 0 24 32" shape-rendering="crispEdges"><rect width="24" height="32" fill="#1a1424"/><rect x="1" y="1" width="22" height="30" fill="#f4f0e6"/><rect x="3" y="3" width="2" height="4" fill="#8e2219"/><rect x="19" y="25" width="2" height="4" fill="#8e2219"/>
+    <rect x="5" y="9" width="5" height="6" fill="#0a0508"/><rect x="14" y="9" width="5" height="6" fill="#0a0508"/><rect x="7" y="11" width="2" height="2" fill="#ff2a1a"/><rect x="15" y="11" width="2" height="2" fill="#ff2a1a"/><rect x="6" y="15" width="1" height="5" fill="#8e2219"/><rect x="17" y="15" width="1" height="7" fill="#8e2219"/>
+    <rect x="5" y="20" width="14" height="6" fill="#0a0508"/><path d="M6 20h2v2h-2zM10 20h2v2h-2zM14 20h2v2h-2zM8 24h2v2h-2zM12 24h2v2h-2zM16 24h2v2h-2z" fill="#f4f0e6"/></svg>`;
+  function jump(id, who) {
+    const d = mem(); if (!preview) { d.j[id] = 1; d.at = runs(); H.save(); }
+    const el = document.createElement('div'); el.id = 'jump'; el.className = calm() ? 'still' : '';
+    el.innerHTML = `<div class="void grin">${id === 'card' ? CARD : TCDealers.svg(who || 'house')}</div>`;
+    TCMusic.warp(3.5); live = true;
+    // half a second of nothing, then all of it
+    dark('lightsout');
+    later(id === 'dealer' ? 120 : 550, () => { document.body.appendChild(el); TCMusic.sfx('jump'); if (H.rumble) H.rumble(350, 1); });
+    setTimeout(() => { el.remove(); document.body.classList.remove('lightsout'); live = false; }, (id === 'dealer' ? 120 : 550) + 720);
+  }
+
+  // ---------- away from the table ----------
+  const TAG = { 2: 'Beat the dealer. Count the cards. Stay a while.', 3: 'Beat the dealer. Count the cards. Stay.', 4: 'Beat the dealer. Count the cards. Be counted.' };
+  let titleT = 0;
+  function title() {
+    clearTimeout(titleT); const n = refresh(), tag = document.querySelector('#overlay .tag'), logo = document.querySelector('#overlay .tlogo'); if (!n || !tag) return;
+    if (TAG[n] && tag.firstChild) tag.firstChild.textContent = TAG[n];
+    const l = logo.querySelectorAll('span'), x = l[Math.floor(rnd() * l.length)]; x.classList.add('offk');
+    if (n >= 4 && may('title') && rnd() < 0.4) titleT = setTimeout(() => { if (logo.isConnected && !document.hidden) jump('title', 'house'); }, 9000);
+  }
+  // the run is over. It would like you to sit back down
+  function over() {
+    const n = stage(), h = document.querySelector('#overlay h2'); if (n < 3 || !h) return;
+    setTimeout(() => {
+      if (!h.isConnected) return; h.classList.add('wrong'); h.textContent = n >= 4 ? 'IT IS STILL 11:59' : 'SIT BACK DOWN'; TCMusic.sfx('creak');
+      const b = $('again'); if (b && n >= 4) b.textContent = 'STAY';
+      if (may('over') && rnd() < 0.35) setTimeout(() => { if (h.isConnected) jump('over', H.dealer()); }, 1600);
+    }, 2600);
+  }
+  // sometimes Deuce isn't the one behind the counter. Returns pages for his box, or null
+  let shopRun = null;
+  function shop(run) {
+    if (stage() < 3 || shopRun === run.runId || rnd() > (preview ? 0.6 : 0.16)) return null;
+    shopRun = run.runId;
+    return [{ who: 'house', t: pick([`he stepped out. we can help you.`, `he's resting. what would you like?`, `take whatever you want. it all comes back to us.`]) }, { who: 'house', t: pick([`you have such good hands.`, `don't mention this to him.`, `there's no hurry. there's never any hurry.`]) }, { t: pick([`...kid? who were you talkin' to?`, `sorry, had to fix the... hey. why's it cold over here?`, `i was gone ten seconds. what'd it say to you?`]), m: 'worry' }];
+  }
+  // before anything jumps out, ask. Deuce does it
+  const mustAsk = () => !preview && stage() >= 2 && !set().scares;
+
+  window.TCDread = { init(hooks) { H = hooks; refresh(); }, stage, refresh, clear() { if (H.undo) { H.undo(); H.undo = null; } clear(); }, hand, title, over, shop, mustAsk, jump, EV, AT, set preview(v) { preview = v; refresh(); }, get preview() { return preview; }, get live() { return live; } };
+})();
+</script>
 <script>// TRUE COUNT — UI layer. Reads/writes engine state (window.TC), animates it from the
 // engine's draw log, and tracks unlocks (window.TCMeta).
 (function () {
@@ -4693,7 +4890,7 @@ void main(){
   const STAKECOL = ['#2fa95f', '#c27a1f', '#b9c4cc', '#ffc23d', '#7fd6ff', '#333', '#9b4bd6'];
   const CONFIG = { target: 400, hands: 6, burns: 3 };
   const OUTCOME = { win: 'WIN', blackjack: 'BLACKJACK!', push: 'PUSH', loss: 'CLOSE LOSS', saved: 'BUST… INSURED!' };
-  const DEUCE = window.TCDeuce, SCENE = window.TCScenes, DLR = window.TCDealers, TALK = window.TCTalk, STORY = window.TCStory;
+  const DEUCE = window.TCDeuce, SCENE = window.TCScenes, DLR = window.TCDealers, TALK = window.TCTalk, STORY = window.TCStory, DREAD = window.TCDread;
 
   let g = null;
   let run = null; // null = practice table / tutorial
@@ -4969,6 +5166,18 @@ void main(){
     clearTimeout(dsayT); el.classList.add('show');
     DEUCE.speak(el, r.text, { who: r.who, face: $('dface'), onEnd: () => { dsayT = setTimeout(hushDealer, 1300 + r.text.length * 24); } });
   }
+  DREAD.init({ profile: () => profile, save: () => saveProfile(), dealer: () => dealerId || 'mabel', rumble, hush: () => { hushDealer(); DEUCE.hush(); document.body.style.removeProperty('--rx'); const q = $('quip'); if (q) q.classList.remove('void'); },
+    // the House, talking through whoever is dealing (or the dealer, coming back)
+    say: (text, onEnd, who) => {
+      const el = $('dsay'), felt = $('felt').getBoundingClientRect(), pl = $('dface').parentElement.getBoundingClientRect(), room = px(pl.left - felt.left) - 14;
+      clearTimeout(dsayT);
+      if (room < 96) { // small screens: the bar at the top, with the dealer's face and the light on it
+        DEUCE.remark(text, '', dealerId); const q = $('quip'), b = q.getBoundingClientRect(), st = document.body.style; q.classList.toggle('void', !who);
+        st.setProperty('--hx', b.left + b.width / 2 + 70 + 'px'); st.setProperty('--hy', b.top + b.height / 2 + 'px'); st.setProperty('--rx', b.width * 0.72 + 'px');
+        if (onEnd) setTimeout(onEnd, 1600 + text.length * 60); return; }
+      el.style.maxWidth = Math.min(210, room) + 'px'; el.style.right = px(felt.right - pl.left) + 10 + 'px'; el.style.top = Math.max(0, px(pl.top - felt.top)) + 'px'; el.classList.add('show');
+      DEUCE.speak(el, text, { who: who || 'house', face: $('dface'), onEnd: () => { if (onEnd) onEnd(); else dsayT = setTimeout(hushDealer, 1300 + text.length * 24); } });
+    } });
   // what this player has been through with each dealer
   const known = (id) => { profile.met = profile.met || {}; return profile.met[id] || (profile.met[id] = { n: 0, w: 0, l: 0 }); };
   // everything about the last action worth a remark, for talk.js to choose from
@@ -5401,6 +5610,7 @@ void main(){
     if (busy || !g || SCENE.locked) return;
     const fname = forcedName || nameOf(fn);
     if (gate && !gate(fname)) return;
+    DREAD.clear();
     const before = { rounds: g.roundsPlayed, shuffles: g.shuffles, tc: TC.trueCount(g), afterBust: g.afterBust, burn: false, burns: g.burnsUsed };
     const sig = () => [g.phase, g.handsLeft, g.burnsLeft, g.logN, g.hi, g.hands.length, g.peek, !!g.scouting].join();
     const sigBefore = sig();
@@ -5444,7 +5654,9 @@ void main(){
       ['loss', g.phase === 'result' && L && L.outcome === 'loss' && !L.busted],
       ['burn2', g.phase === 'result' && g.burnsLeft > 0 && !g.burnsUsed && !looked],
     ]);
-    if (tipped) events(fn, before); else speakUp(TALK.react(events(fn, before), run ? dealerId : null, talkLevel()));
+    const said = tipped ? (events(fn, before), true) : TALK.react(events(fn, before), run ? dealerId : null, talkLevel());
+    if (!tipped) speakUp(said);
+    if (!said && !tutOn() && g.phase === 'result' && g.roundsPlayed !== before.rounds) DREAD.hand(run); // strictly between hands
   }
 
   function beginnersLuck() {
@@ -5654,7 +5866,9 @@ void main(){
         ${canFullscreen() ? '<button class="btn grey" id="fs">FULL SCREEN</button>' : ''}
         ${installPrompt ? '<button class="btn green" id="install">INSTALL APP</button>' : ''}
       </div>
-      ${iosInstallHint() ? '<p class="fsnote">Play full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open True Count from your home screen.</p>' : ''}`, 'title', 'title');
+      ${iosInstallHint() ? '<p class="fsnote">Play full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open True Count from your home screen.</p>' : ''}
+      <p class="fsnote scnote">Gets a little strange the longer you stay. Scares can be turned off in Settings.</p>`, 'title', 'title');
+    DREAD.title();
     $('rules').onclick = () => rulesScreen(titleScreen);
     if (save) $('cont').onclick = () => { startMusic(); go(continueGame); };
     $('go').onclick = () => { startMusic(); if (rookie && !profile.tut) firstTime(); else runSetupScreen(); };
@@ -5820,7 +6034,7 @@ void main(){
   }
 
   function startFx() { if (window.TCFx) TCFx.start(S().bgfx !== false, motionOK()); }
-  const fxMood = (heat, boss) => { if (window.TCFx) { TCFx.setHeat(heat); TCFx.setBoss(boss); } TCMusic.setMood({ boss: !!boss, final: false, ante: run ? run.ante : 1, dealer: run && run.phase === 'table' ? DLR.forTable(run, TC.tableInfo(run)) : null }); if (!run || run.phase !== 'table') TCMusic.setHeat(0); };
+  const fxMood = (heat, boss) => { DREAD.clear(); DREAD.refresh(); if (window.TCFx) { TCFx.setHeat(heat); TCFx.setBoss(boss); } TCMusic.setMood({ boss: !!boss, final: false, ante: run ? run.ante : 1, dealer: run && run.phase === 'table' ? DLR.forTable(run, TC.tableInfo(run)) : null }); if (!run || run.phase !== 'table') TCMusic.setHeat(0); };
   // your Edges as a row you can drag, used on the table-select screen
   const edgeRow = () => run.edges.map((id, i) => ec(id, { ed: myEd(id), badge: TC.edgeBadge(run.edgeState, id), cls: 'edge', attrs: `data-n="${i}"` })).join('');
   let selSaid = '';
@@ -5833,8 +6047,16 @@ void main(){
     const b = TALK.build(run.edges); if (b && b !== run.buildSaid && Math.random() < 0.4) { run.buildSaid = b; return DEUCE.says(b); }
     return '';
   }
+  // the one time the game asks: do you want the frights?
+  function askScares() {
+    showOverlay(`<div class="midnight">${DEUCE.box(['hey. kid. this place gets strange, this time of night.', 'you want the strange? or you want me to keep the lights on?'], 'worry', '', true)}
+      <div class="center"><button class="btn red" id="sc1">I CAN TAKE IT<small>creepy, with a few jump scares</small></button><button class="btn blue" id="sc2">KEEP THE LIGHTS ON<small>creepy, nothing jumps out</small></button></div><p class="dimtxt">You can change this any time in Settings.</p></div>`, 'scares', 'wide');
+    const pick = (v) => () => { TCMusic.set('scares', v); selectScreen(); };
+    $('sc1').onclick = pick('full'); $('sc2').onclick = pick('mild');
+  }
   function selectScreen() {
     fxMood(0, false);
+    if (DREAD.mustAsk()) return askScares();
     if (run.pending) return pendingScreen();
     const canFav = TC.systemOpen(run, 'skip');
     const cards = TC.TABLES.map((T, i) => {
@@ -6075,6 +6297,7 @@ void main(){
   function shopHello() {
     if (deuceNext) { const k = deuceNext; deuceNext = ''; return DEUCE.says(k); }
     if (talkLevel() === 'off') return '';
+    const odd = DREAD.shop(run); if (odd) return DEUCE.box(odd, 'worry', '', true);
     const b = TALK.build(run.edges), r = Math.random();
     if (b && b !== run.buildSaid && r < 0.5) { run.buildSaid = b; return DEUCE.says(b); }
     if (run.shop.offers.some((o) => !o.sold && TC.EDGES[o.id].rarity === 'rare') && r < 0.65) return DEUCE.says('rare');
@@ -6200,18 +6423,20 @@ void main(){
       ${unlockList()}
       ${run.seed ? `<p class="seedshow">Seed <code>${run.seed}</code></p>` : ''}
       <div class="center"><button class="btn grey" id="totitle" data-back>TITLE</button><button class="btn blue" id="again">NEW RUN</button></div>`, 'over', 'wide');
+    DREAD.over();
     $('again').onclick = runSetupScreen;
     $('totitle').onclick = () => { run = null; go(titleScreen); };
   }
 
   // the end of the story, on a stage of its own
   function midnightScreen(then) {
-    if (!S().musicOff) TCMusic.select('june');
-    showOverlay(`<div class="midnight"><div class="clockface">11:59</div>${DEUCE.box(STORY.ENDING, 'happy', 'story')}<button class="btn blue" id="mdone" data-back>STEP OUTSIDE</button></div>`, 'midnight', 'wide');
+    TCMusic.warp(20);
+    showOverlay(`<div class="midnight"><div class="clockface bad">21</div>${DEUCE.box(STORY.ENDING, 'happy', 'story')}<button class="btn blue" id="mdone" data-back>STEP OUTSIDE</button></div>`, 'midnight', 'wide');
     // the clock turns over on its own line
     const tx = overlay.querySelector('.says .tx'), face = overlay.querySelector('.clockface');
-    new MutationObserver(() => { if (tx.textContent.startsWith('TWELVE')) { if (!face.classList.contains('struck')) sfx('bossWin'); face.textContent = '12:00'; face.classList.add('struck'); } }).observe(tx, { childList: true, subtree: true, characterData: true });
-    $('mdone').onclick = then;
+const turn = (t, cls, snd) => { if (face.textContent === t) return; face.textContent = t; face.className = 'clockface ' + cls; if (snd) sfx(snd); };
+    new MutationObserver(() => { const s = tx.textContent; if (s.startsWith('twenty-two')) { turn('22', 'bad', 'lights'); document.body.classList.remove('dread1', 'dread2', 'dread3', 'dread4'); if (window.TCFx) TCFx.setDread(-1); TCMusic.setMood({ dread: 0 }); if (!S().musicOff) TCMusic.select('june'); } else if (s.startsWith('...oh.')) turn('11:59', ''); else if (s.startsWith('TWELVE')) turn('12:00', 'struck', 'bossWin'); }).observe(tx, { childList: true, subtree: true, characterData: true });
+    $('mdone').onclick = () => { if (!S().musicOff && TCMusic.track !== 'june') TCMusic.select('june'); then(); };
   }
   function victoryScreen(pages) {
     const st = run.stats, S0 = STORY.state(profile);
@@ -6386,6 +6611,7 @@ void main(){
         <label class="row2"><span>Sound effects</span><input type="range" id="setSfx" min="0" max="1" step="0.05" value="${st.sfx ?? 0.6}"><b id="sfxPct">${Math.round((st.sfx ?? 0.6) * 100)}%</b></label>
         <div class="row2"><span>Game speed</span><div class="songs">${speeds}</div></div>
         <div class="row2"><span>Table talk<small class="dimtxt" style="display:block;font-size:12px">dealers and Deuce</small></span><div class="songs">${[['full', 'Full'], ['less', 'Less'], ['off', 'Off']].map(([id, n]) => `<button class="btn ${(st.talk || 'full') === id ? 'blue' : 'grey'} talkbtn" data-t="${id}">${n}</button>`).join('')}</div></div>
+        <div class="row2"><span>Scares<small class="dimtxt" style="display:block;font-size:12px">builds as you play</small></span><div class="songs">${[['full', 'Full'], ['mild', 'No jumps'], ['off', 'Off']].map(([id, n]) => `<button class="btn ${(st.scares || 'mild') === id ? 'blue' : 'grey'} scarebtn" data-t="${id}">${n}</button>`).join('')}</div></div>
         <label class="row2 check"><span>Music reacts to the game</span><input type="checkbox" id="setAdapt" ${st.adaptive !== false ? 'checked' : ''}></label>
         <label class="row2 check"><span>Bust odds on HIT</span><input type="checkbox" id="setOdds" ${st.odds !== false ? 'checked' : ''}></label>
         <label class="row2 check"><span>Count tags on cards</span><input type="checkbox" id="setTags" ${st.tags ? 'checked' : ''}></label>
@@ -6411,6 +6637,7 @@ void main(){
     $('setReduce').onchange = (e) => { TCMusic.set('reduceMotion', e.target.checked); document.body.classList.toggle('reduce', e.target.checked); startFx(); };
     $('setBgfx').onchange = (e) => { TCMusic.set('bgfx', e.target.checked); startFx(); };
     $('setCrt').onchange = (e) => { TCMusic.set('crt', e.target.checked); document.body.classList.toggle('nocrt', !e.target.checked); };
+    document.querySelectorAll('.scarebtn').forEach((b) => b.onclick = () => { TCMusic.set('scares', b.dataset.t); DREAD.refresh(); document.querySelectorAll('.scarebtn').forEach((x) => x.className = 'btn scarebtn ' + (x === b ? 'blue' : 'grey')); });
     $('setAdapt').onchange = (e) => TCMusic.set('adaptive', e.target.checked);
     document.querySelectorAll('.talkbtn').forEach((b) => b.onclick = () => { TCMusic.set('talk', b.dataset.t); document.querySelectorAll('.talkbtn').forEach((x) => x.className = 'btn talkbtn ' + (x === b ? 'blue' : 'grey')); });
     bindPlayer();
@@ -6777,7 +7004,7 @@ void main(){
   if (location.hash !== '#debug') SCENE.intro(startMusic);
   // test hook for automated checks only (open the page with #debug)
   if (location.hash === "#debug") window.__setFocus = (el) => { usingPad = true; setFocus(el); };
-  if (location.hash === "#debug") window.__tc = { say: speakUp, end: (how, boss) => TALK.ending(dealerId, how, boss, how === "elim" ? "tableLost" : "tableWon", "full"), as: (id) => { dealerId = id; }, get run() { return run; }, set run(v) { run = v; }, get g() { return g; }, screens: { victoryScreen, shopScreen, selectScreen, statsScreen, modesScreen, gameOverScreen, bossIntro, collectionScreen, cashOutScreen }, view, get profile() { return profile; }, get screen() { return screenId; }, get busy() { return busy || SCENE.locked; }, save: () => saveGame(), meta: (ev) => meta(ev) };
+  if (location.hash === "#debug") window.__tc = { say: speakUp, dread: DREAD, end: (how, boss) => TALK.ending(dealerId, how, boss, how === "elim" ? "tableLost" : "tableWon", "full"), as: (id) => { dealerId = id; }, get run() { return run; }, set run(v) { run = v; }, get g() { return g; }, screens: { victoryScreen, shopScreen, selectScreen, statsScreen, modesScreen, gameOverScreen, bossIntro, collectionScreen, cashOutScreen }, view, get profile() { return profile; }, get screen() { return screenId; }, get busy() { return busy || SCENE.locked; }, save: () => saveGame(), meta: (ev) => meta(ev) };
 })();
 </script>
 <script>// TRUE COUNT — the first lesson. Two real hands: you press the buttons, Deuce talks. About a minute.

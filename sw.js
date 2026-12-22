@@ -1,6 +1,6 @@
 // TRUE COUNT offline support: the game is one file, so cache it and its icons.
 // The page itself is fetched fresh when online (so updates arrive), and from the cache when offline.
-const CACHE = 'tc-499ac1d219';
+const CACHE = 'tc-2948f28e0a';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

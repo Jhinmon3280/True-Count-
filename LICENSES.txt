@@ -1,5 +1,6 @@
 TRUE COUNT
-Game, art, words, music and sound: original to this game.
+Copyright 2026 the maker of TRUE COUNT. All rights reserved.
+Game, art, words, music and sound: original to this game. You may not copy, republish, sell or adapt them, or use them to make another game.
 
 ----------
 Font: Jersey 10

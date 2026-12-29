@@ -1,6 +1,6 @@
 // TRUE COUNT offline support: the game is one file, so cache it and its icons.
 // The page itself is fetched fresh when online (so updates arrive), and from the cache when offline.
-const CACHE = 'tc-b3ca497f9f';
+const CACHE = 'tc-f9dd9c6f6c';
 // the full game, the demo and the beta may share a site: each only tidies up after itself
 const kind = (k) => (/^tc-(demo|beta)-/.exec(k) || [0, 'full'])[1];
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
